@@ -24,6 +24,19 @@ export interface FullYearAnkiDeck {
   isAvailable: boolean;
   tag?: string;
   fileSize?: string;
+  cardCount?: number;
+}
+
+export interface SemesterAnkiDeck {
+  year: number;
+  semester: number;
+  title: string;
+  description: string;
+  downloadUrl: string;
+  provider: "gdrive" | "github" | "direct";
+  isAvailable: boolean;
+  fileSize?: string;
+  cardCount?: number;
 }
 
 export interface ModuleDeckGroup {
@@ -145,29 +158,108 @@ export const FULL_YEAR_DECKS_REGISTRY: Record<number, FullYearAnkiDeck> = {
     title: "Year 1 Complete Flashcards Bundle",
     subtitle: "All Year 1 Modules Included (Semesters 1 & 2)",
     description:
-      "All Year 1 foundational modules in a single organized Anki deck tree (Anatomy, Histology, Physiology, Biochemistry, Microbiology, Pathology, and Pharmacology). Packed with high-yield textbook figures and lecture slides.",
+      "All Year 1 foundational modules in a single organized Anki deck tree (Anatomy, Histology, Physiology, Biochemistry, Immunology, Genetics, Pathology, Pharmacology, Infection, and Locomotor). Packed with high-yield textbook figures and lecture slides.",
     downloadUrl:
-      "https://drive.google.com/file/d/1cMufcySwgAnZPbAJJZkL_2fi3zSSt1NB/view?usp=sharing",
-    provider: "gdrive",
+      "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Year.1.Anki.apkg",
+    provider: "github",
     isAvailable: true,
     tag: "Whole Year Bundle",
+    cardCount: 10191,
+    fileSize: "8.7 MB",
   },
   2: {
     year: 2,
     title: "Year 2 Complete Flashcards Bundle",
     subtitle: "All Year 2 Modules Included (Semesters 1 & 2)",
     description:
-      "Complete integrated system flashcards for Year 2 (Cardiovascular, Respiratory, Musculoskeletal, Neurosciences, Endocrine, and Renal). Features clinical pathology, anatomical diagrams, histology micrographs, and lecture highlights.",
+      "Complete integrated system flashcards for Year 2 (Blood & Lymphatic, Respiratory, Cardiovascular, Central Nervous System, Special Senses, Endocrine, and Behavioural Sciences). Features clinical pathology, anatomical diagrams, histology micrographs, and lecture highlights.",
     downloadUrl:
-      "https://drive.google.com/file/d/1m8cEDkfjMBzQWAXhhWLsiJWpXeHkOGU1/view?usp=drive_link",
-    provider: "gdrive",
+      "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Year.2.apkg",
+    provider: "github",
     isAvailable: true,
     tag: "Whole Year Bundle",
+    cardCount: 17405,
+    fileSize: "490 MB",
+  },
+};
+
+/**
+ * Per-Semester Consolidated Anki Decks (Year 1 & Year 2)
+ */
+export const SEMESTER_DECKS_REGISTRY: Record<number, Record<number, SemesterAnkiDeck>> = {
+  1: {
+    1: {
+      year: 1,
+      semester: 1,
+      title: "Year 1 · Semester 1 Flashcards",
+      description:
+        "Anatomy, Histology, Physiology, Biochemistry, Immunology & Medical Genetics.",
+      downloadUrl:
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Y1.Semester.1.apkg",
+      provider: "github",
+      isAvailable: true,
+      cardCount: 4866,
+      fileSize: "7.5 MB",
+    },
+    2: {
+      year: 1,
+      semester: 2,
+      title: "Year 1 · Semester 2 Flashcards",
+      description:
+        "Locomotor, General Pathology, Infection & Clinical Pharmacology.",
+      downloadUrl:
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Y1.Semester.2.apkg",
+      provider: "github",
+      isAvailable: true,
+      cardCount: 5325,
+      fileSize: "1.3 MB",
+    },
+  },
+  2: {
+    1: {
+      year: 2,
+      semester: 1,
+      title: "Year 2 · Semester 1 Flashcards",
+      description:
+        "Blood & Lymphatic System, Respiratory System & Cardiovascular System.",
+      downloadUrl:
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Y2.Semester.1.apkg",
+      provider: "github",
+      isAvailable: true,
+      cardCount: 9667,
+      fileSize: "95 MB",
+    },
+    2: {
+      year: 2,
+      semester: 2,
+      title: "Year 2 · Semester 2 Flashcards",
+      description:
+        "Central Nervous System, Special Senses, Endocrine & Behavioural Sciences.",
+      downloadUrl:
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Y2.Semester.2.apkg",
+      provider: "github",
+      isAvailable: true,
+      cardCount: 7738,
+      fileSize: "395 MB",
+    },
   },
 };
 
 export function getFullYearDeck(year: number): FullYearAnkiDeck | undefined {
   return FULL_YEAR_DECKS_REGISTRY[year];
+}
+
+export function getSemesterDeck(
+  year: number,
+  semester: number,
+): SemesterAnkiDeck | undefined {
+  return SEMESTER_DECKS_REGISTRY[year]?.[semester];
+}
+
+export function getYearSemesterDecks(year: number): SemesterAnkiDeck[] {
+  const map = SEMESTER_DECKS_REGISTRY[year];
+  if (!map) return [];
+  return Object.values(map).sort((a, b) => a.semester - b.semester);
 }
 
 /**
@@ -205,9 +297,13 @@ export function getModuleDeckGroups(
  */
 export function getTotalAvailableDecksCount(): number {
   const fullYearCount = Object.values(FULL_YEAR_DECKS_REGISTRY).filter((d) => d.isAvailable).length;
+  const semesterCount = Object.values(SEMESTER_DECKS_REGISTRY).reduce(
+    (acc, semMap) => acc + Object.values(semMap).filter((d) => d.isAvailable).length,
+    0,
+  );
   const moduleDecksCount = Object.values(ANKI_DECKS_REGISTRY).reduce(
     (acc, decks) => acc + decks.filter((d) => d.isAvailable).length,
     0,
   );
-  return fullYearCount + moduleDecksCount;
+  return fullYearCount + semesterCount + moduleDecksCount;
 }

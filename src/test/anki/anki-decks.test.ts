@@ -5,6 +5,8 @@ import {
   getTotalAvailableDecksCount,
   getAnkiCommunityUrl,
   getFullYearDeck,
+  getSemesterDeck,
+  getYearSemesterDecks,
   ANKI_WHATSAPP_GROUP_URL,
 } from "../../app/data/ankiDecks";
 
@@ -81,27 +83,29 @@ describe("Anki Deck Catalog & Link Engine", () => {
   });
 
   describe("getFullYearDeck", () => {
-    it("returns Year 1 complete flashcards deck with Google Drive download link", () => {
+    it("returns Year 1 complete flashcards deck with permanent GitHub Release download link", () => {
       const deck1 = getFullYearDeck(1);
       expect(deck1).toBeDefined();
       expect(deck1?.isAvailable).toBe(true);
+      expect(deck1?.provider).toBe("github");
       expect(deck1?.downloadUrl).toBe(
-        "https://drive.google.com/file/d/1cMufcySwgAnZPbAJJZkL_2fi3zSSt1NB/view?usp=sharing",
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Year.1.Anki.apkg",
       );
-      expect(resolveDirectDownloadUrl(deck1?.downloadUrl)).toContain(
-        "1cMufcySwgAnZPbAJJZkL_2fi3zSSt1NB",
+      expect(resolveDirectDownloadUrl(deck1?.downloadUrl)).toBe(
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Year.1.Anki.apkg",
       );
     });
 
-    it("returns Year 2 complete flashcards deck with Google Drive download link", () => {
+    it("returns Year 2 complete flashcards deck with permanent GitHub Release download link", () => {
       const deck2 = getFullYearDeck(2);
       expect(deck2).toBeDefined();
       expect(deck2?.isAvailable).toBe(true);
+      expect(deck2?.provider).toBe("github");
       expect(deck2?.downloadUrl).toBe(
-        "https://drive.google.com/file/d/1m8cEDkfjMBzQWAXhhWLsiJWpXeHkOGU1/view?usp=drive_link",
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Year.2.apkg",
       );
-      expect(resolveDirectDownloadUrl(deck2?.downloadUrl)).toContain(
-        "1m8cEDkfjMBzQWAXhhWLsiJWpXeHkOGU1",
+      expect(resolveDirectDownloadUrl(deck2?.downloadUrl)).toBe(
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Year.2.apkg",
       );
     });
 
@@ -110,10 +114,45 @@ describe("Anki Deck Catalog & Link Engine", () => {
     });
   });
 
+  describe("getSemesterDeck & getYearSemesterDecks", () => {
+    it("returns Year 1 Semester 1 and Semester 2 GitHub Release decks", () => {
+      const y1Sem1 = getSemesterDeck(1, 1);
+      const y1Sem2 = getSemesterDeck(1, 2);
+      expect(y1Sem1?.isAvailable).toBe(true);
+      expect(y1Sem1?.downloadUrl).toBe(
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Y1.Semester.1.apkg",
+      );
+      expect(y1Sem2?.isAvailable).toBe(true);
+      expect(y1Sem2?.downloadUrl).toBe(
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Y1.Semester.2.apkg",
+      );
+      expect(getYearSemesterDecks(1)).toHaveLength(2);
+    });
+
+    it("returns Year 2 Semester 1 and Semester 2 GitHub Release decks", () => {
+      const y2Sem1 = getSemesterDeck(2, 1);
+      const y2Sem2 = getSemesterDeck(2, 2);
+      expect(y2Sem1?.isAvailable).toBe(true);
+      expect(y2Sem1?.downloadUrl).toBe(
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Y2.Semester.1.apkg",
+      );
+      expect(y2Sem2?.isAvailable).toBe(true);
+      expect(y2Sem2?.downloadUrl).toBe(
+        "https://github.com/ohossa/ASU-Medicine/releases/download/v1.0.0-anki/Y2.Semester.2.apkg",
+      );
+      expect(getYearSemesterDecks(2)).toHaveLength(2);
+    });
+
+    it("returns empty list for years without consolidated semester decks", () => {
+      expect(getYearSemesterDecks(4)).toEqual([]);
+      expect(getSemesterDeck(4, 1)).toBeUndefined();
+    });
+  });
+
   describe("getTotalAvailableDecksCount", () => {
-    it("reports at least 4 available decks (Year 1 & 2 full bundles + MGL-3 parts 1 & 2)", () => {
+    it("reports at least 8 available decks (Year 1 & 2 full bundles + 4 semester decks + MGL-3 parts 1 & 2)", () => {
       const count = getTotalAvailableDecksCount();
-      expect(count).toBeGreaterThanOrEqual(4);
+      expect(count).toBeGreaterThanOrEqual(8);
     });
   });
 });

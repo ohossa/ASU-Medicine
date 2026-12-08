@@ -19,8 +19,10 @@ import {
   resolveDirectDownloadUrl,
   getAnkiCommunityUrl,
   getFullYearDeck,
+  getSemesterDeck,
+  getYearSemesterDecks,
 } from "../app/data/ankiDecks";
-import type { AnkiDeck, FullYearAnkiDeck } from "../app/data/ankiDecks";
+import type { AnkiDeck, FullYearAnkiDeck, SemesterAnkiDeck } from "../app/data/ankiDecks";
 
 interface AnkiDecksPageProps {
   onBack: () => void;
@@ -67,6 +69,8 @@ export function AnkiDecksPage({
 
   const moduleGroups = getModuleDeckGroups(selectedYear, selectedSemester);
   const fullYearDeck = getFullYearDeck(selectedYear);
+  const semesterDecks = getYearSemesterDecks(selectedYear);
+  const activeSemesterDeck = getSemesterDeck(selectedYear, selectedSemester);
   const totalAvailableDecks = getTotalAvailableDecksCount();
   const communityUrl = getAnkiCommunityUrl();
 
@@ -334,7 +338,12 @@ export function AnkiDecksPage({
 
         {/* ── Full Year Master Deck Hero Card (for Year 1 & Year 2) ── */}
         {fullYearDeck && (
-          <FullYearDeckHeroCard deck={fullYearDeck} year={selectedYear} />
+          <FullYearDeckHeroCard
+            deck={fullYearDeck}
+            year={selectedYear}
+            semesterDecks={semesterDecks}
+            selectedSemester={selectedSemester}
+          />
         )}
 
         {/* ── Module Cards Section ───────────────────────────────────── */}
@@ -343,13 +352,31 @@ export function AnkiDecksPage({
           className="pb-16"
         >
           {fullYearDeck && (
-            <div className="mb-4">
-              <h3 className="font-heading text-base font-bold text-zinc-900 dark:text-white">
-                Included Modules in Year {selectedYear} Deck (Semester {selectedSemester})
-              </h3>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                All of the following semester modules are bundled into the master download above. Standalone single-module decks are in preparation.
-              </p>
+            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="font-heading text-base font-bold text-zinc-900 dark:text-white">
+                  Included Modules in Year {selectedYear} Deck (Semester {selectedSemester})
+                </h3>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  All of the following semester modules are included in the Year {selectedYear} and Semester {selectedSemester} downloads above. Standalone single-module decks are in preparation.
+                </p>
+              </div>
+              {activeSemesterDeck?.isAvailable && (
+                <a
+                  href={resolveDirectDownloadUrl(activeSemesterDeck.downloadUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                  aria-label={`Download ${activeSemesterDeck.title} (.apkg)`}
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-50/90 dark:bg-emerald-950/40 px-4 py-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 active:scale-[0.98] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500"
+                >
+                  <Download size={15} />
+                  <span>
+                    Download Semester {selectedSemester} Only
+                    {activeSemesterDeck.fileSize ? ` (${activeSemesterDeck.fileSize})` : ""}
+                  </span>
+                </a>
+              )}
             </div>
           )}
 
@@ -441,9 +468,13 @@ export function AnkiDecksPage({
 function FullYearDeckHeroCard({
   deck,
   year,
+  semesterDecks,
+  selectedSemester,
 }: {
   deck: FullYearAnkiDeck;
   year: number;
+  semesterDecks: SemesterAnkiDeck[];
+  selectedSemester: number;
 }) {
   const directDownloadUrl = resolveDirectDownloadUrl(deck.downloadUrl);
 
@@ -459,6 +490,13 @@ function FullYearDeckHeroCard({
             <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 dark:bg-white/10 px-2.5 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
               Year {year} · All Semesters
             </span>
+            {(deck.cardCount || deck.fileSize) && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 dark:bg-white/10 px-2.5 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                {deck.cardCount ? `${deck.cardCount.toLocaleString()} cards` : ""}
+                {deck.cardCount && deck.fileSize ? " · " : ""}
+                {deck.fileSize || ""}
+              </span>
+            )}
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
               Ready to Download
             </span>
@@ -474,12 +512,12 @@ function FullYearDeckHeroCard({
 
           <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 pt-1">
             <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span>Contains all Year {year} modules combined into a single organized Anki deck hierarchy.</span>
+            <span>Download the complete Year {year} package or choose an individual semester deck.</span>
           </div>
         </div>
 
         {/* Action buttons (Apple HIG >= 44px touch targets) */}
-        <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+        <div className="flex flex-col gap-2.5 shrink-0">
           <a
             href={directDownloadUrl || deck.downloadUrl}
             target="_blank"
@@ -489,19 +527,43 @@ function FullYearDeckHeroCard({
             className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-500 active:scale-[0.98] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-zinc-950"
           >
             <Download size={18} />
-            <span>Download Year {year} Deck (.apkg)</span>
+            <span>
+              Download Year {year} Deck (.apkg)
+            </span>
           </a>
 
-          <a
-            href={deck.downloadUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${deck.title} in Google Drive`}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 px-5 py-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-[0.98] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500"
-          >
-            <span>Open in Google Drive</span>
-            <ExternalLink size={13} className="opacity-70" />
-          </a>
+          {semesterDecks.length > 0 && (
+            <div className="grid grid-cols-2 gap-2">
+              {semesterDecks.map((semDeck) => {
+                const isSelectedSem = semDeck.semester === selectedSemester;
+                return (
+                  <a
+                    key={`${semDeck.year}-${semDeck.semester}`}
+                    href={resolveDirectDownloadUrl(semDeck.downloadUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                    aria-label={`Download ${semDeck.title} (.apkg)`}
+                    className={`inline-flex min-h-[44px] flex-col items-center justify-center rounded-2xl border px-3 py-2 text-center transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 ${
+                      isSelectedSem
+                        ? "border-emerald-500/40 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/60"
+                        : "border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold">
+                      <Download size={13} />
+                      Semester {semDeck.semester}
+                    </span>
+                    <span className="text-[10px] opacity-80">
+                      {semDeck.cardCount ? `${semDeck.cardCount.toLocaleString()} cards` : ""}
+                      {semDeck.cardCount && semDeck.fileSize ? " · " : ""}
+                      {semDeck.fileSize || ".apkg"}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </div>
