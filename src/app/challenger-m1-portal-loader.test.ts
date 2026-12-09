@@ -13,26 +13,42 @@ import {
   bankManifest,
 } from './data';
 
+const bankBytes = readFileSync('src/imports/year-3/semester-1/MUG-3.json');
+const rawChapters = (JSON.parse(bankBytes.toString('utf8')) as {
+  chapters: Array<{
+    id: number;
+    subjects: Array<{ questions: Array<{ type: string }> }>;
+  }>;
+}).chapters;
+const chapterCounts = new Map(rawChapters.map(({ id, subjects }) =>
+  [id, subjects.reduce((count, subject) => count + subject.questions.length, 0)],
+));
+const rawQuestions = rawChapters.flatMap((chapter) =>
+  chapter.subjects.flatMap((subject) => subject.questions),
+);
+const totalCount = rawQuestions.length;
+const essayCount = rawQuestions.filter((question) => ['essay', 'case', 'casestudy'].includes(question.type)).length;
+const mcqCount = totalCount - essayCount;
+
 describe('Challenger 2 — Adversarial Loader & Boundary Tests for MUG-3', () => {
   it('verifies bankManifest.json matches MUG-3 specifications prior to load', () => {
     const manifestEntry = bankManifest['MUG-3'];
     expect(manifestEntry).toBeDefined();
     expect(manifestEntry.year).toBe(3);
     expect(manifestEntry.semester).toBe(1);
-    expect(manifestEntry.totalCount).toBe(3085);
-    expect(manifestEntry.mcqCount).toBe(1848);
-    expect(manifestEntry.essayCount).toBe(1237);
+    expect(manifestEntry.totalCount).toBe(totalCount);
+    expect(manifestEntry.mcqCount).toBe(mcqCount);
+    expect(manifestEntry.essayCount).toBe(essayCount);
     expect(manifestEntry.paths).toEqual(['../imports/year-3/semester-1/MUG-3.json']);
-    const bankBytes = readFileSync('src/imports/year-3/semester-1/MUG-3.json');
     expect(manifestEntry.revision).toBe(createHash('sha256').update(bankBytes).digest('hex'));
     expect(manifestEntry.bytes).toBe(bankBytes.length);
   });
 
   it('reports module question counts from manifest when not yet in memory', () => {
     const counts = getModuleQuestionCounts('MUG-3');
-    expect(counts.totalCount).toBe(3085);
-    expect(counts.mcqCount).toBe(1848);
-    expect(counts.essayCount).toBe(1237);
+    expect(counts.totalCount).toBe(totalCount);
+    expect(counts.mcqCount).toBe(mcqCount);
+    expect(counts.essayCount).toBe(essayCount);
   });
 
   it('resolves correct academic year for MUG-3', () => {
@@ -48,23 +64,23 @@ describe('Challenger 2 — Adversarial Loader & Boundary Tests for MUG-3', () =>
 
   it('reports exact question counts in memory matching manifest', () => {
     const counts = getModuleQuestionCounts('MUG-3');
-    expect(counts.totalCount).toBe(3085);
-    expect(counts.mcqCount).toBe(1848);
-    expect(counts.essayCount).toBe(1237);
+    expect(counts.totalCount).toBe(totalCount);
+    expect(counts.mcqCount).toBe(mcqCount);
+    expect(counts.essayCount).toBe(essayCount);
   });
 
   it('loads mixed mode chapters with exact chapter counts, schema integrity, and zero truncation', () => {
     const chapters = getChaptersForModuleAndMode('MUG-3', 'mixed');
     
-    // Total questions loaded must be exactly 3085 verified questions
     const totalLoaded = chapters.reduce(
       (sum, c) => sum + c.subjects.reduce((s, sub) => s + sub.questions.length, 0),
       0
     );
-    expect(totalLoaded).toBe(3085);
+    expect(totalLoaded).toBe(totalCount);
 
-    // Verify visiblePracticeChapters behavior (21 visible chapters in mixed mode: 25 total - 4 empty chapters: 107, 108, 204, 208)
-    expect(chapters.length).toBe(21);
+    expect(chapters.map(({ id }) => id).sort((a, b) => a - b)).toEqual(
+      [...chapterCounts.entries()].filter(([, count]) => count > 0).map(([id]) => id).sort((a, b) => a - b),
+    );
 
     for (const chapter of chapters.filter(ch => ch.id >= 101 && ch.id <= 208)) {
       expect(chapter.examPeriod, chapter.title).toBe(chapter.id < 200 ? 'ca-1' : 'ca-2');
@@ -77,29 +93,29 @@ describe('Challenger 2 — Adversarial Loader & Boundary Tests for MUG-3', () =>
     expect(ch301!.bankSection).toBe('past-exams');
 
     const c301Count = ch301!.subjects.reduce((s, sub) => s + sub.questions.length, 0);
-    expect(c301Count).toBe(494);
+    expect(c301Count).toBe(chapterCounts.get(301));
 
     // Verify Practice chapters with verified content
     const ch1 = chapters.find((c) => c.id === 1);
     expect(ch1).toBeDefined();
-    expect(ch1!.subjects[0].questions.length).toBe(715);
+    expect(ch1!.subjects[0].questions.length).toBe(chapterCounts.get(1));
 
     const ch2 = chapters.find((c) => c.id === 2);
     expect(ch2).toBeDefined();
-    expect(ch2!.subjects[0].questions.length).toBe(444);
+    expect(ch2!.subjects[0].questions.length).toBe(chapterCounts.get(2));
 
     const ch3 = chapters.find((c) => c.id === 3);
     expect(ch3).toBeDefined();
-    expect(ch3!.subjects[0].questions.length).toBe(418);
+    expect(ch3!.subjects[0].questions.length).toBe(chapterCounts.get(3));
   });
 
-  it('loads MCQ mode with exact question counts (1848 questions)', () => {
+  it('loads MCQ mode with exact question counts', () => {
     const chapters = getChaptersForModuleAndMode('MUG-3', 'mcq');
     const totalMcq = chapters.reduce(
       (sum, c) => sum + c.subjects.reduce((s, sub) => s + sub.questions.length, 0),
       0
     );
-    expect(totalMcq).toBe(1848);
+    expect(totalMcq).toBe(mcqCount);
 
     for (const c of chapters) {
       for (const s of c.subjects) {
@@ -110,13 +126,13 @@ describe('Challenger 2 — Adversarial Loader & Boundary Tests for MUG-3', () =>
     }
   });
 
-  it('loads Essay mode with exact question counts (1237 questions)', () => {
+  it('loads Essay mode with exact question counts', () => {
     const chapters = getChaptersForModuleAndMode('MUG-3', 'essay');
     const totalEssay = chapters.reduce(
       (sum, c) => sum + c.subjects.reduce((s, sub) => s + sub.questions.length, 0),
       0
     );
-    expect(totalEssay).toBe(1237);
+    expect(totalEssay).toBe(essayCount);
 
     for (const c of chapters) {
       for (const s of c.subjects) {
@@ -149,12 +165,12 @@ describe('Challenger 2 — Adversarial Loader & Boundary Tests for MUG-3', () =>
   it('resolves learning question versions for Chapter 1 and Chapter 301 without failure', async () => {
     const ch1Versions = await getLearningQuestionVersions('MUG-3', 1);
     expect(ch1Versions).toBeInstanceOf(Map);
-    expect(ch1Versions.size).toBe(715);
+    expect(ch1Versions.size).toBe(chapterCounts.get(1));
     expect(ch1Versions.has('MUG3-CH1-ANAT-0002')).toBe(true);
 
     const ch301Versions = await getLearningQuestionVersions('MUG-3', 301);
     expect(ch301Versions).toBeInstanceOf(Map);
-    expect(ch301Versions.size).toBe(494);
+    expect(ch301Versions.size).toBe(chapterCounts.get(301));
     expect(ch301Versions.has('MUG3-CH301-ANAT-0014')).toBe(true);
   });
 });

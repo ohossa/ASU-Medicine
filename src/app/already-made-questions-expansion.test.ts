@@ -29,22 +29,16 @@ const bank = importedBank as unknown as {
 };
 
 describe('MUG-3 Already-Made Question Files Expansion Suite (251 questions)', () => {
-  const ch1 = bank.chapters.find((c) => c.id === 1)!;
-  const ch2 = bank.chapters.find((c) => c.id === 2)!;
-  const ch4 = bank.chapters.find((c) => c.id === 4)!;
-  const ch5 = bank.chapters.find((c) => c.id === 5)!;
-  const ch6 = bank.chapters.find((c) => c.id === 6)!;
-  const ch7 = bank.chapters.find((c) => c.id === 7)!;
-
-  const newAnat = ch1.subjects[0].questions.filter((q) => {
-    const n = parseInt(q.id.split('-').pop() || '0');
-    return n >= 1021;
-  });
-  const newHisto = ch2.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH2-HIST-06'));
-  const newBioc = ch4.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH4-BIOC-06'));
-  const newPath = ch5.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH5-PATH-50'));
-  const newPhar = ch6.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH6-PHAR-06'));
-  const newMicr = ch7.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH7-MICR-04'));
+  // Source cohort IDs stay stable even when the tested concept belongs in another chapter.
+  const questions = bank.chapters.flatMap((chapter) =>
+    chapter.subjects.flatMap((subject) => subject.questions),
+  );
+  const newAnat = questions.filter((q) => /^MUG3-CH1-ANAT-10(?:2[1-9]|[3-9]\d)$/.test(q.id));
+  const newHisto = questions.filter((q) => q.id.startsWith('MUG3-CH2-HIST-06'));
+  const newBioc = questions.filter((q) => q.id.startsWith('MUG3-CH4-BIOC-06'));
+  const newPath = questions.filter((q) => q.id.startsWith('MUG3-CH5-PATH-50'));
+  const newPhar = questions.filter((q) => q.id.startsWith('MUG3-CH6-PHAR-06'));
+  const newMicr = questions.filter((q) => q.id.startsWith('MUG3-CH7-MICR-04'));
 
   it('verifies exact counts of newly added MCQs across all 6 disciplines', () => {
     expect(newAnat.length).toBe(41);

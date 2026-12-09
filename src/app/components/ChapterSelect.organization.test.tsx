@@ -27,7 +27,7 @@ it('hides empty past exams while preserving ordinary empty chapters',()=>{
  expect(screen.getByText('DNA Replication')).toBeInTheDocument();
 });
 
-it('shows isolated MUG-3 exam blocks for CA-1, CA-2, and finals with links to the original chapters', () => {
+it('shows one MUG-3 Past Exams block with links to the original chapters', () => {
  const past = (id: number, title: string, ids: string[]): ChapterData => ({
   ...chapter, id, title, bankSection: 'past-exams',
   subjects: [{id:'biochem',name:'Biochemistry',iconName:'',lectures:'',lectureCount:1,
@@ -40,31 +40,19 @@ it('shows isolated MUG-3 exam blocks for CA-1, CA-2, and finals with links to th
  const select = vi.fn();
  render(<MemoryRouter><ChapterSelect chapters={[chapter,ca1,ca2,empty,finals]} moduleCode="MUG-3" moduleName="Urogenital" studyModeName="MCQ" onSelectChapter={select} onBackToModeSelect={()=>{}}/></MemoryRouter>);
  const region = screen.getByRole('region', {name:'Past Exams'});
- const disclosures = region.querySelectorAll('details');
- expect(disclosures).toHaveLength(3);
- const [ca1Disclosure, ca2Disclosure, finalsDisclosure] = Array.from(disclosures);
-
- expect(ca1Disclosure.open).toBe(true);
- expect(ca1Disclosure.querySelector('summary')).toHaveTextContent('Continuous Assessment 1 (CA-1)');
- expect(ca1Disclosure.querySelector('summary')).toHaveTextContent('1 question');
-
- expect(ca2Disclosure.open).toBe(false);
- expect(ca2Disclosure.querySelector('summary')).toHaveTextContent('Continuous Assessment 2 (CA-2)');
- expect(ca2Disclosure.querySelector('summary')).toHaveTextContent('2 questions');
-
- expect(finalsDisclosure.open).toBe(false);
- expect(finalsDisclosure.querySelector('summary')).toHaveTextContent('Past Final Papers & Essays');
- expect(finalsDisclosure.querySelector('summary')).toHaveTextContent('1 question');
-
- expect(within(ca1Disclosure).getByRole('button', { name: /CA-1/ })).toBeInTheDocument();
- expect(within(region).queryByRole('button', { name: /Parasitology/ })).toBeNull();
-
- fireEvent.click(ca2Disclosure.querySelector('summary')!);
- expect(within(ca2Disclosure).getByRole('button', { name: /CA-2/ })).toBeInTheDocument();
-
- fireEvent.click(finalsDisclosure.querySelector('summary')!);
- expect(within(finalsDisclosure).getByRole('button', { name: /Past Final/ })).toBeInTheDocument();
-
+ expect(region.querySelectorAll('details')).toHaveLength(1);
+ const disclosure = region.querySelector('details')!;
+ expect(disclosure).toBeInTheDocument();
+ expect(disclosure.open).toBe(false);
+ expect(disclosure.querySelector('summary')).toHaveTextContent('4 questions');
+ expect(screen.getAllByRole('region', {name:'Past Exams'})).toHaveLength(1);
+ fireEvent.click(disclosure.querySelector('summary')!);
+ expect(disclosure.open).toBe(true);
+ const assessments = within(region).getByRole('group',{name:'Continuous Assessments'});
+ expect(within(assessments).getByRole('button',{name:/CA-1/})).toBeInTheDocument();
+ expect(within(assessments).getByRole('button',{name:/CA-2/})).toBeInTheDocument();
+ expect(within(assessments).queryByRole('button',{name:/Past Final/})).toBeNull();
+ expect(within(region).queryByRole('button',{name:/Parasitology/})).toBeNull();
  for (const original of [ca1, ca2, finals]) {
   fireEvent.click(within(region).getByRole('button',{name:new RegExp(original.title)}));
   expect(select).toHaveBeenLastCalledWith(original);

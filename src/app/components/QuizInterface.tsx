@@ -1,3 +1,4 @@
+import { examChoiceOrder } from '../preferences/examChoiceOrder';
 import { committedAnswerValue } from '../learning/committedAnswer';
 import { parseQuestionTable } from '../utils/questionTable';
 import { ShuffleSwitch } from '../preferences/ShuffleSwitch';
@@ -147,6 +148,11 @@ export function QuizInterface({ chapter, subject, questions, onBack, onFinish, u
   const { getToken } = useAuth();
   const { trigger: playSound, muted, toggleMute } = useSoundEngine();
   const { save: saveQuizSession } = useQuizSession();
+  const [examChoiceSeed] = useState(() => {
+    if (savedSession) return savedSession.examChoiceSeed;
+    if (!chapter.examPeriod || !questions.some(q => String(q.id).startsWith('MUG3-'))) return undefined;
+    return crypto.getRandomValues(new Uint32Array(1))[0];
+  });
 
   const [announcement, setAnnouncement] = useState('');
   const [direction, setDirection] = useState(1);
@@ -330,10 +336,11 @@ export function QuizInterface({ chapter, subject, questions, onBack, onFinish, u
           showEssayAnswer: d.showEssayAnswer,
           questionIds,
           questionVersions,
+          examChoiceSeed,
         });
       }
     };
-  }, [chapter?.id, subject?.name, subject?.sessionKey, saveQuizSession, questionIds, questionVersions]);
+  }, [chapter?.id, subject?.name, subject?.sessionKey, saveQuizSession, questionIds, questionVersions, examChoiceSeed]);
 
   // Debounced auto-save: saves 1500ms after user pauses without blocking keystrokes or option clicks
   useEffect(() => {
@@ -354,6 +361,7 @@ export function QuizInterface({ chapter, subject, questions, onBack, onFinish, u
           showEssayAnswer: d.showEssayAnswer,
           questionIds,
           questionVersions,
+          examChoiceSeed,
         });
       }
     }, 1500);
@@ -362,7 +370,7 @@ export function QuizInterface({ chapter, subject, questions, onBack, onFinish, u
         clearTimeout(autoSaveTimerRef.current);
       }
     };
-  }, [current, answers, flagged, timerMode, showEssayAnswer, chapter?.id, subject?.name, subject?.sessionKey, saveQuizSession, questionIds, questionVersions]);
+  }, [current, answers, flagged, timerMode, showEssayAnswer, chapter?.id, subject?.name, subject?.sessionKey, saveQuizSession, questionIds, questionVersions, examChoiceSeed]);
 
   const saveAndNavigate = React.useCallback((destination: () => void) => {
     if (autoSaveTimerRef.current) {
@@ -383,10 +391,11 @@ export function QuizInterface({ chapter, subject, questions, onBack, onFinish, u
         showEssayAnswer: d.showEssayAnswer,
         questionIds,
         questionVersions,
+        examChoiceSeed,
       });
     }
     destination();
-  }, [chapter?.id, subject?.name, subject?.sessionKey, saveQuizSession, questionIds, questionVersions]);
+  }, [chapter?.id, subject?.name, subject?.sessionKey, saveQuizSession, questionIds, questionVersions, examChoiceSeed]);
   const handleBack = React.useCallback(() => saveAndNavigate(onBack), [saveAndNavigate, onBack]);
   useEffect(() => {
     const saveBeforeRefresh = () => saveAndNavigate(() => {});
@@ -527,7 +536,7 @@ export function QuizInterface({ chapter, subject, questions, onBack, onFinish, u
         const idx = Number(e.key) - 1;
         if (question.type === 'mcq' && question.options && idx < question.options.length) {
           if (answers[current] === undefined) {
-            setAnswer(idx);
+            setAnswer(examChoiceOrder(question, examChoiceSeed)[idx]);
           }
         }
         if (question.type === 'truefalse' && idx < 2) {
@@ -564,7 +573,7 @@ export function QuizInterface({ chapter, subject, questions, onBack, onFinish, u
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [current, question, handleGoTo, toggleFlag, answers, isRTL, showEssayAnswer, revealedSubEssays, setAnswer, toggleGrid, showShortcuts, toggleShortcuts]);
+  }, [current, question, handleGoTo, toggleFlag, answers, isRTL, showEssayAnswer, revealedSubEssays, setAnswer, toggleGrid, showShortcuts, toggleShortcuts, examChoiceSeed]);
 
 
 
@@ -639,7 +648,8 @@ export function QuizInterface({ chapter, subject, questions, onBack, onFinish, u
     const hasAnswered = value !== undefined;
     return (
       <div className="space-y-2.5">
-        {(q.options ?? []).map((opt, i) => {
+        {examChoiceOrder(q, examChoiceSeed).map((i, displayIndex) => {
+          const opt = q.options![i];
           const selected = value === i;
           const isCorrect = i === q.correctIndex;
 
@@ -677,7 +687,7 @@ export function QuizInterface({ chapter, subject, questions, onBack, onFinish, u
                 ) : hasAnswered && selected && !isCorrect ? (
                   <X size={14} />
                 ) : (
-                  String.fromCharCode(65 + i)
+                  String.fromCharCode(65 + displayIndex)
                 )}
               </span>
               <span className="min-w-0 whitespace-pre-wrap text-sm leading-relaxed [overflow-wrap:anywhere]">{opt}</span>

@@ -41,25 +41,25 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
 
     expect(chapterCounts[101]).toBe(59);  // Anatomy & Embryology
     expect(chapterCounts[102]).toBe(27);  // Histology
-    expect(chapterCounts[103]).toBe(139); // Physiology (misplaced micro & BPH questions relocated and duplicate merged)
+    expect(chapterCounts[103]).toBe(138); // Physiology (misplaced micro & BPH questions relocated and duplicate merged)
     expect(chapterCounts[104]).toBe(54);  // Biochemistry
-    expect(chapterCounts[105]).toBe(40);  // Pathology
-    expect(chapterCounts[106]).toBe(36);  // Pharmacology
+    expect(chapterCounts[105]).toBe(35);  // Pathology
+    expect(chapterCounts[106]).toBe(34);  // Pharmacology
     expect(chapterCounts[107]).toBe(0);   // Microbiology (0 in CA-1, all moved to CA-2)
     expect(chapterCounts[108]).toBe(0);   // Parasitology
 
     const totalCa1 = Object.values(chapterCounts).reduce((a, b) => a + b, 0);
-    expect(totalCa1).toBe(355); // Fully deduplicated CA-1 questions (zero micro)
+    expect(totalCa1).toBe(347); // Fully deduplicated CA-1 questions (zero micro)
   });
 
   const pdfAnchoredQuestions = ca1Chapters.flatMap((c) =>
     c.subjects.flatMap((s) => s.questions.filter((q) => q.sources?.some((src) => src.includes('Urogenital Past Exams- Assessment 1.pdf')))),
   );
 
-  it('verifies 283 unique past exam questions anchored to Assessment 1 PDF are present in CA-1', () => {
-    expect(pdfAnchoredQuestions.length).toBe(283);
+  it('verifies 275 unique past exam questions anchored to Assessment 1 PDF are present in CA-1', () => {
+    expect(pdfAnchoredQuestions.length).toBe(275);
     const ids = pdfAnchoredQuestions.map((q) => q.id);
-    expect(new Set(ids).size).toBe(283);
+    expect(new Set(ids).size).toBe(275);
 
     for (const q of pdfAnchoredQuestions) {
       expect(q.id).toMatch(/^MUG3-CH\d+-[A-Z]{4}-\d{4}$/);
@@ -97,8 +97,8 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
   });
 
   it('verifies all questions in Continuous Assessment (CA-1 and CA-2) are exclusively type mcq', () => {
-    const caChapters = bank.chapters.filter((c) => (c.id >= 101 && c.id <= 108) || (c.id >= 201 && c.id <= 208));
-    expect(caChapters.length).toBe(16);
+    const caChapters = bank.chapters.filter((c) => (c.id >= 101 && c.id <= 108) || (c.id >= 201 && c.id <= 209));
+    expect(caChapters.length).toBe(17);
     for (const ch of caChapters) {
       for (const sub of ch.subjects) {
         for (const q of sub.questions) {
@@ -112,7 +112,7 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     const ch207 = bank.chapters.find((c) => c.id === 207);
     expect(ch207).toBeDefined();
     const ch207Questions = ch207!.subjects.flatMap((s) => s.questions);
-    expect(ch207Questions.length).toBe(20);
+    expect(ch207Questions.length).toBe(34);
 
     // Verify all questions are MCQ with valid options and lectures 1-3
     for (const q of ch207Questions) {

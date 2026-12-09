@@ -3,7 +3,7 @@ import { FlowBreadcrumbs } from './FlowBreadcrumbs';
 import { isPastExamSection, visiblePracticeChapters } from "../lib/practiceOrder";
 import { useSyncedHistory } from '../hooks/useSyncedHistory';
 import { ShuffleSwitch } from '../preferences/ShuffleSwitch';
-import React, { useMemo } from 'react';
+import React, { useId, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { GraduationCap, Layers, ArrowRight, Clock, Award, Trash2, ArrowLeft, Calendar, ChevronDown } from 'lucide-react';
 import type { ChapterData, SubjectColor, SubjectData, Question } from '../types';
@@ -227,9 +227,12 @@ export function ChapterSelect({
     .filter(isPastExamSection)
     .filter(c => chapterQuestionCount(c) > 0);
   const pastExamsLabel = isRTL ? 'الامتحانات السابقة' : 'Past Exams';
-  const ca1Chapters = pastChapters.filter(chapter => chapter.examPeriod === 'ca-1');
-  const ca2Chapters = pastChapters.filter(chapter => chapter.examPeriod === 'ca-2');
-  const finalChapters = pastChapters.filter(chapter => !chapter.examPeriod);
+  const assessmentsHeadingId = useId();
+  const assessmentChapters = [
+    ...pastChapters.filter(chapter => chapter.examPeriod === 'ca-1'),
+    ...pastChapters.filter(chapter => chapter.examPeriod === 'ca-2'),
+  ];
+  const otherPastChapters = pastChapters.filter(chapter => !chapter.examPeriod);
   const regularChapters = chapters.filter(c => !isPastExamSection(c));
 
   const history = useSyncedHistory().slice(0,6);
@@ -419,85 +422,31 @@ export function ChapterSelect({
             {pastChapters.length > 0 && (
               <section aria-label={pastExamsLabel} className="mb-8">
                 {moduleCode === 'MUG-3' ? (
-                  <div className="space-y-4">
-                    {/* Block 1: Continuous Assessment 1 (CA-1) */}
-                    {ca1Chapters.length > 0 && (
-                      <details className="group rounded-[28px] border border-border bg-card glass-panel" open>
-                        <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-[28px] px-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                          <Calendar aria-hidden size={20} className="shrink-0 text-clinical" />
-                          <span className="min-w-0 flex-1">
-                            <span className="flex items-center gap-2">
-                              <span className="text-base font-semibold text-foreground">
-                                {isRTL ? 'التقييم المستمر الأول (CA-1)' : 'Continuous Assessment 1 (CA-1)'}
-                              </span>
-                              <span className="rounded-full bg-clinical/10 px-2 py-0.5 text-[10px] font-semibold text-clinical">
-                                {isRTL ? 'اختيار من متعدد فقط' : 'MCQ Only'}
-                              </span>
-                            </span>
-                            <span className="block text-sm text-muted-foreground">
-                              {questionCountLabel(ca1Chapters.reduce((total, chapter) => total + chapterQuestionCount(chapter), 0), isRTL)}
-                            </span>
-                          </span>
-                          <ChevronDown aria-hidden size={18} className="shrink-0 text-muted-foreground group-open:rotate-180 transition-transform" />
-                        </summary>
-                        <div className="border-t border-border px-5 py-3">
-                          <ul className="divide-y divide-border">{ca1Chapters.map(renderPastExamRow)}</ul>
-                        </div>
-                      </details>
+                  <details className="group rounded-[28px] border border-border bg-card glass-panel">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-[28px] px-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                      <Calendar aria-hidden size={20} className="shrink-0 text-clinical" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-base font-semibold text-foreground">{pastExamsLabel}</span>
+                        <span className="block text-sm text-muted-foreground">
+                          {questionCountLabel(pastChapters.reduce((total, chapter) => total + chapterQuestionCount(chapter), 0), isRTL)}
+                        </span>
+                      </span>
+                      <ChevronDown aria-hidden size={18} className="shrink-0 text-muted-foreground group-open:rotate-180" />
+                    </summary>
+                    {assessmentChapters.length > 0 && (
+                      <div role="group" aria-labelledby={assessmentsHeadingId} className="border-t border-border px-5 py-2">
+                        <h4 id={assessmentsHeadingId} className="px-2 py-1 text-xs font-semibold text-muted-foreground">
+                          {isRTL ? 'التقييمات المستمرة' : 'Continuous Assessments'}
+                        </h4>
+                        <ul className="divide-y divide-border">{assessmentChapters.map(renderPastExamRow)}</ul>
+                      </div>
                     )}
-
-                    {/* Block 2: Continuous Assessment 2 (CA-2) */}
-                    {ca2Chapters.length > 0 && (
-                      <details className="group rounded-[28px] border border-border bg-card glass-panel">
-                        <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-[28px] px-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                          <Calendar aria-hidden size={20} className="shrink-0 text-clinical" />
-                          <span className="min-w-0 flex-1">
-                            <span className="flex items-center gap-2">
-                              <span className="text-base font-semibold text-foreground">
-                                {isRTL ? 'التقييم المستمر الثاني (CA-2)' : 'Continuous Assessment 2 (CA-2)'}
-                              </span>
-                              <span className="rounded-full bg-clinical/10 px-2 py-0.5 text-[10px] font-semibold text-clinical">
-                                {isRTL ? 'اختيار من متعدد فقط' : 'MCQ Only'}
-                              </span>
-                            </span>
-                            <span className="block text-sm text-muted-foreground">
-                              {questionCountLabel(ca2Chapters.reduce((total, chapter) => total + chapterQuestionCount(chapter), 0), isRTL)}
-                            </span>
-                          </span>
-                          <ChevronDown aria-hidden size={18} className="shrink-0 text-muted-foreground group-open:rotate-180 transition-transform" />
-                        </summary>
-                        <div className="border-t border-border px-5 py-3">
-                          <ul className="divide-y divide-border">{ca2Chapters.map(renderPastExamRow)}</ul>
-                        </div>
-                      </details>
+                    {otherPastChapters.length > 0 && (
+                      <ul className="divide-y divide-border border-t border-border px-5 pb-2">
+                        {otherPastChapters.map(renderPastExamRow)}
+                      </ul>
                     )}
-
-                    {/* Block 3: Past Final Papers & Essays */}
-                    {finalChapters.length > 0 && (
-                      <details className="group rounded-[28px] border border-border bg-card glass-panel">
-                        <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-[28px] px-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                          <GraduationCap aria-hidden size={20} className="shrink-0 text-biochem" />
-                          <span className="min-w-0 flex-1">
-                            <span className="flex items-center gap-2">
-                              <span className="text-base font-semibold text-foreground">
-                                {isRTL ? 'امتحانات الفاينل والأسئلة المقالية' : 'Past Final Papers & Essays'}
-                              </span>
-                              <span className="rounded-full bg-biochem/10 px-2 py-0.5 text-[10px] font-semibold text-biochem">
-                                {isRTL ? 'شامل + مقالي' : 'Finals & Essays'}
-                              </span>
-                            </span>
-                            <span className="block text-sm text-muted-foreground">
-                              {questionCountLabel(finalChapters.reduce((total, chapter) => total + chapterQuestionCount(chapter), 0), isRTL)}
-                            </span>
-                          </span>
-                          <ChevronDown aria-hidden size={18} className="shrink-0 text-muted-foreground group-open:rotate-180 transition-transform" />
-                        </summary>
-                        <div className="border-t border-border px-5 py-3">
-                          <ul className="divide-y divide-border">{finalChapters.map(renderPastExamRow)}</ul>
-                        </div>
-                      </details>
-                    )}
-                  </div>
+                  </details>
                 ) : (
                   <>
                     <h3 className="mb-4 text-sm font-bold tracking-wider uppercase text-muted-foreground border-s-4 border-clinical ps-3">{pastExamsLabel}</h3>
