@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(3181);
+    expect(rawQuestions.length).toBe(3184);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -112,7 +112,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     );
 
     expect(practiceCount).toBe(2166);
-    expect(pastCount).toBe(1015);
+    expect(pastCount).toBe(1018);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
 
@@ -124,6 +124,48 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
           expect(q.lecture).toBeLessThanOrEqual(subject.lectureCount);
         }
       }
+    }
+  });
+
+  it('loads the corrected owner questions and all ten deduplicated CA2 clinical MCQs', () => {
+    const clinical = bank.chapters.find((chapter) => chapter.id === 209)!;
+    expect(clinical).toMatchObject({ bankSection: 'past-exams', examPeriod: 'ca-2' });
+    const questions = clinical.subjects[0].questions;
+    expect(questions).toHaveLength(10);
+    const sourceNumbers = questions.flatMap((question) => question.sources)
+      .flatMap((source: string) => {
+        const match = /^CA2 clinical bank .* Q(\d+),/.exec(source);
+        return match ? [Number(match[1])] : [];
+      });
+    expect(sourceNumbers.sort((a: number, b: number) => a - b))
+      .toEqual(Array.from({ length: 14 }, (_, index) => index + 1));
+
+    for (const raw of questions) {
+      const found = findQuestionById(raw.id);
+      expect(found?.chapter.id).toBe(209);
+      expect(found?.question).toMatchObject({
+        lecture: raw.lecture, options: raw.options, correctIndex: raw.correctIndex, explanation: raw.explanation,
+      });
+      for (const index of raw.options!.keys()) {
+        expect(checkAnswerCorrect(found!.question, index)).toBe(index === raw.correctIndex);
+      }
+    }
+
+    const corrections = [
+      ['MUG3-CH205-PATH-9295', 205, 'Crowded small glands with prominent nucleoli and no basal layer'],
+      ['MUG3-CH205-PATH-0288', 201, 'Prostatic urethra'],
+      ['MUG3-CH208-PARA-9209', 208, 'Granulomatous inflammation and remodeling around trapped eggs'],
+      ['MUG3-CH205-PATH-0343', 207, 'Lowers vaginal pH and limits pathogen growth'],
+      ['MUG3-CH207-MICR-9260', 207, 'Encephalitis'],
+      ['MUG3-CH203-PHYS-0130', 207, 'Trichomonas trophozoites'],
+      ['MUG3-CH205-PATH-9286', 205, 'Sertoli cells'],
+    ] as const;
+    for (const [id, chapterId, answer] of corrections) {
+      const found = findQuestionById(id);
+      expect(found?.chapter.id).toBe(chapterId);
+      const question = found!.question;
+      expect(question.options?.[question.correctIndex!]).toBe(answer);
+      expect(checkAnswerCorrect(question, question.correctIndex!)).toBe(true);
     }
   });
 

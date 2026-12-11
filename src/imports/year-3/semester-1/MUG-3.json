@@ -42028,25 +42028,6 @@
               "correctIndex": 1
             },
             {
-              "id": "MUG3-CH105-PATH-0520",
-              "type": "mcq",
-              "lecture": 2,
-              "sources": [
-                "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p534-2018 / 2019 / 2020"
-              ],
-              "repetitionCount": 1,
-              "text": "Which of the following of pathological lesion associations is NOT a true match?",
-              "explanation": "**Faculty Model Answer & Core Concept:**\n**Ampicillin / Acute tubular necrosis**\n\n**Pathological Findings & Clinicopathological Correlation:**\nThis question evaluates characteristic morphological and clinical manifestations in Tubulointerstitial Diseases. **Ampicillin / Acute tubular necrosis** is the established diagnostic feature, etiology, or clinical presentation tested. Distinguishing glomerular syndromes (nephritic syndrome with hematuria, RBC casts, hypertension, and azotemia vs. nephrotic syndrome with heavy proteinuria >3.5 g/day, hypoalbuminemia, and edema) and identifying characteristic physical signs of renal failure (such as uremic asterixis and Lindsay's nails) are vital competencies.\n\n**High-Yield Pathology Pearl:**\nCorrelating light microscopic features, immunofluorescence deposit patterns, and electron microscopy ultrastructural findings is critical for differential diagnosis in renal pathology.",
-              "options": [
-                "Diabetes milletus / Acute pyelonephritis",
-                "Ampicillin / Acute tubular necrosis",
-                "Mismatched blood transfusion/ Anoxic tubular necrosis",
-                "Chronic use of aspirin / coagulative necrosis",
-                "Gentamicin / Toxic tubular necrosis"
-              ],
-              "correctIndex": 1
-            },
-            {
               "id": "MUG3-CH105-PATH-0522",
               "type": "mcq",
               "lecture": 2,
@@ -43567,7 +43548,7 @@
             {
               "id": "MUG3-CH205-PATH-0288",
               "type": "mcq",
-              "lecture": 11,
+              "lecture": 4,
               "sources": [
                 "Past Exams/practical 2018-2020.pdf-Q175",
                 "Past Exams/💥Practical UG Exam 2024.pdf-Q4",
@@ -43577,11 +43558,12 @@
                 "💥Practical UG Exam 2024.pdf-Q6",
                 "Past Exams/UG ass 2 and paper 2.pdf-Q1",
                 "Past Exams/💥Practical UG Exam 2024.pdf-Q114",
-                "CA2 recall compilation (2026-12-09), slides 71, 72"
+                "CA2 recall compilation (2026-12-09), slides 71, 72",
+                "CA2 owner corrections (2026-12-11), p. 2"
               ],
-              "repetitionCount": 9,
+              "repetitionCount": 10,
               "text": "Which part of the male urethra is normally the widest?",
-              "explanation": "The prostatic urethra is the widest and most distensible segment overall. The navicular fossa is a localized widening near the end of the spongy urethra.",
+              "explanation": "The prostatic urethra is the widest segment of the male urethra. Supplementary revision: this detail is in ASU Part 1, p. 25, outside the assigned CA2 pages.",
               "options": [
                 "Membranous urethra",
                 "Navicular fossa",
@@ -45090,11 +45072,12 @@
               "type": "mcq",
               "lecture": 7,
               "sources": [
-                "CA2 recall compilation (2026-12-09), slides 286, 287"
+                "CA2 recall compilation (2026-12-09), slides 286, 287",
+                "CA2 owner corrections (2026-12-11), p. 7"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which cells remain in seminiferous tubules after loss of spermatogenic cells in an undescended testis?",
-              "explanation": "Higher temperature impairs germ-cell survival in an undescended testis. Sertoli cells can persist within depleted seminiferous tubules.",
+              "explanation": "Sertoli cells line the seminiferous tubules and can remain after germ cells are lost. Leydig cells lie in the interstitium between the tubules.",
               "options": [
                 "Sertoli cells",
                 "Leydig cells",
@@ -45492,6 +45475,25 @@
                 "Equal proportions of squamous and urothelial carcinoma"
               ],
               "correctIndex": 3
+            },
+            {
+              "id": "MUG3-CH205-PATH-9295",
+              "type": "mcq",
+              "lecture": 8,
+              "sources": [
+                "CA2 owner corrections (2026-12-11), p. 1",
+                "CA2 recall compilation (2026-12-09), slides 295, 296"
+              ],
+              "repetitionCount": 2,
+              "text": "Which microscopic pattern most strongly supports invasive acinar adenocarcinoma of the prostate?",
+              "options": [
+                "Dilated glands containing laminated corpora amylacea",
+                "Crowded small glands with prominent nucleoli and no basal layer",
+                "Nodules of glands and stroma with a preserved basal layer",
+                "Atrophic glands with bland nuclei and intact basal cells"
+              ],
+              "correctIndex": 1,
+              "explanation": "Invasive acinar carcinoma often forms crowded, infiltrative small glands with conspicuous nucleoli and loss of basal cells. Corpora amylacea are more typical of benign glands."
             }
           ]
         }
@@ -45799,18 +45801,21 @@
               "type": "mcq",
               "lecture": 1,
               "sources": [
-                "💥Practical UG Exam 2024.pdf-Q2"
+                "💥Practical UG Exam 2024.pdf-Q2",
+                "CA2 owner corrections (2026-12-11), p. 6",
+                "CA2 recall compilation (2026-12-09), slides 268, 269"
               ],
-              "repetitionCount": 1,
-              "text": "Which protozoan parasite of the urogenital tract is characterized microscopically by jerky, non-directional motility and an undulating membrane in wet mount preparations?",
-              "explanation": "**Correct Answer: Trichomonas vaginalis**\n\n**Parasitological & Diagnostic Rationale:**\n*Trichomonas vaginalis* is a flagellated protozoan parasite responsible for trichomoniasis, one of the most common non-viral sexually transmitted infections worldwide:\n1. **Morphology:** It exists solely as an active **trophozoite** (no cyst stage exists). The trophozoite is pear-shaped (pyriform), 10–20 μm long, possessing four anterior flagella and a fifth flagellum running posteriorly along an **undulating membrane** (reaching approximately half the body length). An internal rigid axostyle protrudes through the posterior pole.\n2. **Motility:** Fresh saline wet mount microscopy of vaginal or urethral discharge reveals hallmark active, **jerky, twisting, non-directional tumbling motility**.\n3. **Clinical Presentation:** In women, it causes copius, thin, frothy, greenish-yellow, malodorous vaginal discharge with diffuse vulvar erythema and punctate cervical microhemorrhages ('strawberry cervix'). In men, it is typically asymptomatic or causes mild nongonococcal urethritis.",
+              "repetitionCount": 3,
+              "text": "A woman has vaginal irritation and malodorous discharge. A saline wet mount shows motile, pear-shaped organisms with an undulating membrane. Which form is being observed?",
+              "explanation": "Motile flagellated trophozoites point to Trichomonas vaginalis. Clue cells instead support bacterial vaginosis. The trophozoite detail is supplementary for CA2.",
               "options": [
-                "Trichomonas vaginalis",
-                "Giardia lamblia (Giardia duodenalis)",
-                "Entamoeba histolytica",
-                "Toxoplasma gondii"
+                "Candida pseudohyphae",
+                "Bacterially coated clue cells",
+                "Trichomonas trophozoites",
+                "Gram-positive cocci",
+                "Budding yeast cells"
               ],
-              "correctIndex": 0
+              "correctIndex": 2
             },
             {
               "id": "MUG3-CH207-MICR-0011",
@@ -45962,25 +45967,6 @@
                 "Uncomplicated cystitis"
               ],
               "correctIndex": 2
-            },
-            {
-              "id": "MUG3-CH107-MICR-0509",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p651"
-              ],
-              "repetitionCount": 1,
-              "text": "Which diagnostic imaging modality is specifically recommended for visualizing suspected ureteric stones?",
-              "explanation": "**Faculty Model Answer & Core Concept:**\n**Non-contrast computed tomography**\n\n**Microbiological Characteristics & Diagnostic Criteria:**\nThis question assesses core urogenital microbiology principles in Urinary Tract Infections. **Non-contrast computed tomography** represents the proven microbiological etiology, diagnostic cutoff, or pathogenesis factor. Uropathogenic *Escherichia coli* (UPEC) accounts for 75–95% of uncomplicated UTIs via ascending infection facilitated by P fimbriae and adhesins. Laboratory diagnosis relies on significant colony count thresholds (≥10^5 CFU/mL in clean-catch midstream urine) and rapid screening markers (leukocyte esterase for pyuria and nitrite reduction for Gram-negative bacteria).\n\n**High-Yield Microbiology Pearl:**\nDistinguishing relapse (recurrent infection within 2 weeks with the same bacterial strain) from reinfection (infection with a new strain or organism occurring later) guides appropriate antimicrobial stewardship and workup for anatomical urinary tract abnormalities.",
-              "options": [
-                "Plain abdominal radiography (KUB)",
-                "Contrast-enhanced CT urography",
-                "Renal duplex ultrasonography",
-                "Intravenous pyelography (IVP)",
-                "Non-contrast computed tomography"
-              ],
-              "correctIndex": 4
             },
             {
               "id": "MUG3-CH207-MICR-0007",
@@ -46330,11 +46316,12 @@
               "sources": [
                 "Past Exams/ug paper 2 - 2020.pdf-Q13",
                 "ug paper 2 - 2020.pdf-Q13",
-                "CA2 recall compilation (2026-12-09), slides 252, 253"
+                "CA2 recall compilation (2026-12-09), slides 252, 253",
+                "CA2 owner corrections (2026-12-11), p. 4"
               ],
-              "repetitionCount": 3,
+              "repetitionCount": 4,
               "text": "How does lactate produced by vaginal lactobacilli contribute to mucosal defense?",
-              "explanation": "Vaginal lactobacilli produce lactic acid that keeps pH low and helps suppress overgrowth of other microbes.",
+              "explanation": "Vaginal lactobacilli produce lactic acid. The resulting low pH helps suppress overgrowth of potential pathogens.",
               "options": [
                 "Increases vaginal pH",
                 "Stimulates estrogen secretion",
@@ -46390,11 +46377,12 @@
               "type": "mcq",
               "lecture": 3,
               "sources": [
-                "CA2 recall compilation (2026-12-09), slides 260, 261"
+                "CA2 recall compilation (2026-12-09), slides 260, 261",
+                "CA2 owner corrections (2026-12-11), p. 5"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "A newborn with confirmed HSV infection develops seizures and lethargy. Which HSV complication best explains these neurological findings?",
-              "explanation": "Neonatal HSV can involve the central nervous system and cause encephalitis. Skin vesicles may occur with CNS or disseminated infection.",
+              "explanation": "Neonatal HSV can infect the central nervous system, causing encephalitis with seizures or lethargy. Supplementary revision: ASU Part 2, p. 257, is outside the assigned pages.",
               "options": [
                 "Gastroenteritis",
                 "Osteomyelitis",
@@ -46452,7 +46440,7 @@
       "subtitle": "Continuous Assessment 2 · Parasitology",
       "emoji": "📝",
       "page": 208,
-      "lectureRange": "Lectures 1–2",
+      "lectureRange": "Lectures 1–3",
       "accentColor": "parasitology",
       "bankSection": "past-exams",
       "examPeriod": "ca-2",
@@ -46467,11 +46455,12 @@
           "id": "parasitology",
           "name": "Parasitology",
           "iconName": "Bug",
-          "lectures": "Lectures 1–2",
-          "lectureCount": 2,
+          "lectures": "Lectures 1–3",
+          "lectureCount": 3,
           "lectureNames": [
             "Urinary Schistosomiasis (Schistosoma haematobium)",
-            "Parasites Affecting the Genital System (Trichomonas vaginalis)"
+            "Parasites Affecting the Genital System (Trichomonas vaginalis)",
+            "Pulmonary Complications of Schistosomiasis"
           ],
           "questions": [
             {
@@ -46549,6 +46538,26 @@
                 "Filariform larvae penetration"
               ],
               "correctIndex": 2
+            },
+            {
+              "id": "MUG3-CH208-PARA-9209",
+              "type": "mcq",
+              "lecture": 3,
+              "sources": [
+                "CA2 owner corrections (2026-12-11), p. 3",
+                "CA2 recall compilation (2026-12-09), slides 209, 210, 211, 212"
+              ],
+              "repetitionCount": 2,
+              "text": "Which process contributes to pulmonary arterial hypertension in chronic hepatosplenic schistosomiasis?",
+              "options": [
+                "Direct blockage of the pulmonary trunk by adult worms",
+                "Exotoxin-mediated injury to cardiac muscle",
+                "Autoimmune damage to the pulmonic valve",
+                "Granulomatous inflammation and remodeling around trapped eggs",
+                "Intravascular hemolysis with severe anemia"
+              ],
+              "correctIndex": 3,
+              "explanation": "Eggs can reach the pulmonary vessels through portosystemic shunts. The resulting inflammation and vascular remodeling increase pulmonary vascular resistance."
             }
           ]
         }
@@ -46560,7 +46569,7 @@
       "subtitle": "Continuous Assessment 2 · Clinical",
       "emoji": "📝",
       "page": 209,
-      "lectureRange": "Lectures 1–2",
+      "lectureRange": "Lectures 1–3",
       "accentColor": "clinical",
       "bankSection": "past-exams",
       "examPeriod": "ca-2",
@@ -46575,11 +46584,12 @@
           "id": "clinical",
           "name": "Clinical",
           "iconName": "Stethoscope",
-          "lectures": "Lectures 1–2",
-          "lectureCount": 2,
+          "lectures": "Lectures 1–3",
+          "lectureCount": 3,
           "lectureNames": [
             "Chronic Kidney Disease",
-            "Acute Kidney Injury"
+            "Acute Kidney Injury",
+            "Urinary Stones and Obstruction"
           ],
           "questions": [
             {
@@ -46590,11 +46600,14 @@
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p494-2018 / 2019 / 2020",
                 "CA2 recall compilation (2026-12-09), slides 353, 354",
                 "CA2 recall compilation (2026-12-09), slides 355, 356",
-                "CA2 recall compilation (2026-12-09), slides 357, 358"
+                "CA2 recall compilation (2026-12-09), slides 357, 358",
+                "CA2 clinical bank (2026-12-11), Q2, pp. 5–6",
+                "CA2 clinical bank (2026-12-11), Q3, pp. 7–8",
+                "CA2 clinical bank (2026-12-11), Q4, pp. 9–10"
               ],
-              "repetitionCount": 4,
+              "repetitionCount": 7,
               "text": "A 10-year-old child develops hematuria, hypertension, oliguria and periorbital edema two weeks after confirmed group A streptococcal pharyngitis. Which diagnosis best fits?",
-              "explanation": "Hematuria, hypertension and edema beginning after a latent period following streptococcal pharyngitis suggest poststreptococcal glomerulonephritis.",
+              "explanation": "The delay after streptococcal pharyngitis and the combination of hematuria, edema and hypertension point to poststreptococcal glomerulonephritis.",
               "options": [
                 "Diabetic glomerulosclerosis",
                 "Poststreptococcal glomerulonephritis",
@@ -46610,11 +46623,12 @@
               "lecture": 2,
               "sources": [
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p540-2018 / 2019 / 2020",
-                "CA2 recall compilation (2026-12-09), slides 359, 360"
+                "CA2 recall compilation (2026-12-09), slides 359, 360",
+                "CA2 clinical bank (2026-12-11), Q5, pp. 11–12"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "A child develops oliguric acute kidney injury after a crush injury to both legs. Urine microscopy shows muddy brown granular casts. Which renal lesion best explains the findings?",
-              "explanation": "A crush injury can release myoglobin, which contributes to acute tubular injury. Muddy brown granular casts support tubular injury.",
+              "explanation": "Crushed muscle releases myoglobin, which can damage renal tubules. Muddy brown granular casts support acute tubular injury.",
               "options": [
                 "Renal cortical necrosis",
                 "Rapidly progressive glomerulonephritis",
@@ -46632,11 +46646,13 @@
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p536-2018 / 2019 / 2020",
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p544-2024",
                 "CA2 recall compilation (2026-12-09), slides 363, 364",
-                "CA2 recall compilation (2026-12-09), slides 365, 366"
+                "CA2 recall compilation (2026-12-09), slides 365, 366",
+                "CA2 clinical bank (2026-12-11), Q6, pp. 13–14",
+                "CA2 clinical bank (2026-12-11), Q7, pp. 15–16"
               ],
-              "repetitionCount": 4,
+              "repetitionCount": 6,
               "text": "Ten days after starting intravenous penicillin, a patient develops fever, a maculopapular rash, eosinophilia and a rising serum creatinine. Urinalysis shows white blood cell casts. Which diagnosis best fits?",
-              "explanation": "Beta-lactam exposure followed by AKI with rash and eosinophilia suggests drug-induced acute interstitial nephritis. The reaction injures the tubulointerstitium.",
+              "explanation": "Penicillin can trigger an immune reaction in the renal interstitium. Delayed AKI with rash, eosinophilia and white cell casts supports acute interstitial nephritis.",
               "options": [
                 "Acute interstitial nephritis",
                 "Acute tubular necrosis",
@@ -46652,11 +46668,12 @@
               "lecture": 1,
               "sources": [
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p628",
-                "CA2 recall compilation (2026-12-09), slides 368, 369"
+                "CA2 recall compilation (2026-12-09), slides 368, 369",
+                "CA2 clinical bank (2026-12-11), Q12, pp. 27–28"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "Which nail finding is associated with advanced chronic kidney disease?",
-              "explanation": "Half-and-half nails have a pale proximal portion and a darker distal band. They are associated with advanced kidney disease.",
+              "explanation": "Half-and-half nails have a pale proximal portion and a darker distal band. They can occur in advanced CKD. The specific sign is supplementary for CA2.",
               "options": [
                 "Clubbing of fingers",
                 "Splinter hemorrhages",
@@ -46672,11 +46689,12 @@
               "lecture": 1,
               "sources": [
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p630",
-                "CA2 recall compilation (2026-12-09), slides 370, 371"
+                "CA2 recall compilation (2026-12-09), slides 370, 371",
+                "CA2 clinical bank (2026-12-11), Q13, pp. 29–30"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "Which of the following uremic manifestations is evaluated during the neurological examination of a renal patient?",
-              "explanation": "Uremic encephalopathy can cause impaired motor control, including asterixis and myoclonus.",
+              "explanation": "Uremic encephalopathy can cause brief lapses of sustained posture (asterixis) and sudden muscle jerks (myoclonus). These specific signs are supplementary for CA2.",
               "options": [
                 "Shifting abdominal dullness",
                 "Pleuritic friction rub",
@@ -46693,11 +46711,13 @@
               "sources": [
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p157-2018 / 2019 / 2020",
                 "CA2 recall compilation (2026-12-09), slides 372, 373",
-                "CA2 recall compilation (2026-12-09), slides 374, 375"
+                "CA2 recall compilation (2026-12-09), slides 374, 375",
+                "CA2 clinical bank (2026-12-11), Q8, pp. 18–19",
+                "CA2 clinical bank (2026-12-11), Q9, pp. 20–21"
               ],
-              "repetitionCount": 3,
+              "repetitionCount": 5,
               "text": "Which acid-base and electrolyte abnormalities can develop in advanced chronic kidney disease?",
-              "explanation": "Advanced CKD can reduce acid and potassium excretion, leading to metabolic acidosis and hyperkalemia.",
+              "explanation": "In advanced CKD, the kidneys can excrete less acid and potassium. This can lead to metabolic acidosis and hyperkalemia.",
               "options": [
                 "Metabolic alkalosis and hyperkalemia",
                 "Metabolic alkalosis and hypokalemia",
@@ -46713,11 +46733,12 @@
               "lecture": 1,
               "sources": [
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p590-2018 / 2019 / 2020",
-                "CA2 recall compilation (2026-12-09), slides 378, 379"
+                "CA2 recall compilation (2026-12-09), slides 378, 379",
+                "CA2 clinical bank (2026-12-11), Q10, pp. 22–23"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "A patient on maintenance hemodialysis has persistent hyperphosphatemia despite dietary restriction and adequate dialysis. Which listed drug lowers phosphate by binding it in the gut?",
-              "explanation": "Sevelamer binds dietary phosphate in the gut and reduces its absorption. It can help control persistent hyperphosphatemia in patients on dialysis.",
+              "explanation": "Sevelamer binds dietary phosphate in the intestinal lumen, reducing absorption. This helps lower serum phosphate in patients on dialysis.",
               "options": [
                 "Furosemide",
                 "Zoledronic acid",
@@ -46726,6 +46747,65 @@
                 "IV isotonic saline"
               ],
               "correctIndex": 3
+            },
+            {
+              "id": "MUG3-CH209-CLIN-9401",
+              "type": "mcq",
+              "lecture": 2,
+              "sources": [
+                "CA2 clinical bank (2026-12-11), Q1, pp. 3–4"
+              ],
+              "repetitionCount": 1,
+              "text": "Using the fixed 24-hour volume cutoff taught in the AKI lecture, below what urine output is an adult considered oliguric?",
+              "options": [
+                "100 mL per day",
+                "400 mL per day",
+                "1,000 mL per day",
+                "1,500 mL per day",
+                "3,000 mL per day"
+              ],
+              "correctIndex": 1,
+              "explanation": "The lecture uses 400 mL per day as a fixed cutoff. Clinical AKI criteria use urine output per kilogram per hour and the duration of low output."
+            },
+            {
+              "id": "MUG3-CH105-PATH-0520",
+              "type": "mcq",
+              "lecture": 2,
+              "sources": [
+                "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p534-2018 / 2019 / 2020",
+                "CA2 clinical bank (2026-12-11), Q11, pp. 25–26"
+              ],
+              "repetitionCount": 2,
+              "text": "Which exposure is incorrectly matched with its typical mechanism of acute kidney injury?",
+              "explanation": "Ampicillin is classically associated with acute interstitial nephritis. Gentamicin directly injures tubules. Ischemia, myoglobin and free hemoglobin can also cause tubular injury.",
+              "options": [
+                "Severe hemorrhage — ischemic tubular injury",
+                "Gentamicin — direct tubular toxicity",
+                "Ampicillin — direct tubular toxicity",
+                "Crush injury — myoglobin-associated tubular injury",
+                "Acute hemolytic transfusion reaction — hemoglobin-associated tubular injury"
+              ],
+              "correctIndex": 2
+            },
+            {
+              "id": "MUG3-CH107-MICR-0509",
+              "type": "mcq",
+              "lecture": 3,
+              "sources": [
+                "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p651",
+                "CA2 clinical bank (2026-12-11), Q14, pp. 31–32"
+              ],
+              "repetitionCount": 2,
+              "text": "A nonpregnant adult has acute flank pain and a suspected ureteric stone. What is the preferred initial imaging test among these options?",
+              "explanation": "Noncontrast CT of the abdomen and pelvis can locate a ureteric stone and show upstream obstruction. The specific imaging protocol is supplementary for CA2.",
+              "options": [
+                "Plain abdominal radiography (KUB)",
+                "Contrast-enhanced CT urography",
+                "Renal duplex ultrasonography",
+                "Intravenous pyelography (IVP)",
+                "Non-contrast computed tomography"
+              ],
+              "correctIndex": 4
             }
           ]
         }
