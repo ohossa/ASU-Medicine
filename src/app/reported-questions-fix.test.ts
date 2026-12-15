@@ -210,23 +210,9 @@ describe('Reported Questions Verification & Integrity Regression Tests', () => {
     expect(q.options.some((o: string) => /PAGE|DATE/i.test(o))).toBe(false);
   });
 
-  it('verifies MUG3-CH207-MICR-0010 (HPV oncogenesis p53 and Rb) is authentic and clean', () => {
-    const q = findQuestion(mug3Bank, 'MUG3-CH207-MICR-0010');
-    expect(q).toBeDefined();
-    expect(q.type).toBe('mcq');
-    expect(q.text).toContain('HPV types 16 and 18');
-    expect(q.options[0]).toContain('p53');
-    expect(q.options[0]).toContain('Retinoblastoma');
-    expect(q.correctIndex).toBe(0);
-  });
-
-  it('verifies MUG3-CH105-PATH-0095 (GFR dynamics) has clean essay model answer without exam cover dump', () => {
-    const q = findQuestion(mug3Bank, 'MUG3-CH105-PATH-0095');
-    expect(q).toBeDefined();
-    expect(q.type).toBe('essay');
-    expect(q.text).toContain('glomerular filtration rate');
-    expect(q.modelAnswer).toContain('hypoalbuminemia');
-    expect(q.modelAnswer).not.toContain('Write your name and ID');
+  it('excludes reported items held for source attribution or incomplete rubrics', () => {
+    expect(findQuestion(mug3Bank, 'MUG3-CH207-MICR-0010')).toBeNull();
+    expect(findQuestion(mug3Bank, 'MUG3-CH105-PATH-0095')).toBeNull();
   });
 
   it('enforces zero questions in MUG-3 have OCR debris (PAGE/DATE/ANSWERS) or dangling single letters', () => {

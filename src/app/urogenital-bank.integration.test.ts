@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(3184);
+    expect(rawQuestions.length).toBe(2848);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -111,8 +111,8 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       0,
     );
 
-    expect(practiceCount).toBe(2166);
-    expect(pastCount).toBe(1018);
+    expect(practiceCount).toBe(1957);
+    expect(pastCount).toBe(891);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
 
@@ -150,6 +150,13 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
         expect(checkAnswerCorrect(found!.question, index)).toBe(index === raw.correctIndex);
       }
     }
+
+    const inferiorVesical = findQuestionById('MUG3-CH1-ANAT-0361')?.question;
+    expect(inferiorVesical?.correctIndex).toBe(1);
+    const ischioanal = findQuestionById('MUG3-CH1-ANAT-0459')?.question;
+    expect(ischioanal?.options?.[ischioanal.correctIndex!]).toBe('Obturator internus');
+    expect(ischioanal?.explanation).toContain('lateral wall');
+    expect(findQuestionById('MUG3-CH105-PATH-0520')?.chapter.id).toBe(209);
 
     const corrections = [
       ['MUG3-CH205-PATH-9295', 205, 'Crowded small glands with prominent nucleoli and no basal layer'],

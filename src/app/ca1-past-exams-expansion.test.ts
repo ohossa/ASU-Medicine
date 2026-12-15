@@ -42,24 +42,24 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     expect(chapterCounts[101]).toBe(59);  // Anatomy & Embryology
     expect(chapterCounts[102]).toBe(27);  // Histology
     expect(chapterCounts[103]).toBe(138); // Physiology (misplaced micro & BPH questions relocated and duplicate merged)
-    expect(chapterCounts[104]).toBe(54);  // Biochemistry
-    expect(chapterCounts[105]).toBe(34);  // Pathology (drug injury recall moved to CA2 Clinical)
+    expect(chapterCounts[104]).toBe(53);  // Biochemistry
+    expect(chapterCounts[105]).toBe(33);  // Pathology (drug injury recall moved to CA2 Clinical)
     expect(chapterCounts[106]).toBe(34);  // Pharmacology
     expect(chapterCounts[107]).toBe(0);   // Microbiology (0 in CA-1, all moved to CA-2)
     expect(chapterCounts[108]).toBe(0);   // Parasitology
 
     const totalCa1 = Object.values(chapterCounts).reduce((a, b) => a + b, 0);
-    expect(totalCa1).toBe(346); // Fully deduplicated CA-1 questions (zero micro)
+    expect(totalCa1).toBe(344); // Fully deduplicated CA-1 questions (zero micro)
   });
 
   const pdfAnchoredQuestions = ca1Chapters.flatMap((c) =>
     c.subjects.flatMap((s) => s.questions.filter((q) => q.sources?.some((src) => src.includes('Urogenital Past Exams- Assessment 1.pdf')))),
   );
 
-  it('verifies 274 unique past exam questions anchored to Assessment 1 PDF are present in CA-1', () => {
-    expect(pdfAnchoredQuestions.length).toBe(274);
+  it('verifies 272 unique past exam questions anchored to Assessment 1 PDF are present in CA-1', () => {
+    expect(pdfAnchoredQuestions.length).toBe(272);
     const ids = pdfAnchoredQuestions.map((q) => q.id);
-    expect(new Set(ids).size).toBe(274);
+    expect(new Set(ids).size).toBe(272);
 
     for (const q of pdfAnchoredQuestions) {
       expect(q.id).toMatch(/^MUG3-CH\d+-[A-Z]{4}-\d{4}$/);
@@ -112,7 +112,7 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     const ch207 = bank.chapters.find((c) => c.id === 207);
     expect(ch207).toBeDefined();
     const ch207Questions = ch207!.subjects.flatMap((s) => s.questions);
-    expect(ch207Questions.length).toBe(33);
+    expect(ch207Questions.length).toBe(32);
 
     // Verify all questions are MCQ with valid options and lectures 1-3
     for (const q of ch207Questions) {

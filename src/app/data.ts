@@ -4,6 +4,7 @@ import {captureLearningSourceBank,resolveLearningQuestionVersions,type LearningR
 import manifestJson from './generated/bankManifest.json';
 import {createResourceLoader} from './loading/resources';
 import { cleanQuestionStem } from './utils/questionStem';
+import { urogenitalExplanation } from './utils/urogenitalExplanation';
 import { applyPublishedEdits } from './lib/publishedEdits';
 import type { ChapterData, Question, SubjectColor, SubjectData, SubQuestion } from './types';
 import { assignDefaultDifficulty, assignDefaultBloomLevel } from './lib/assignDefaultDifficulty';
@@ -524,7 +525,8 @@ function cleanCircledC(str: string): string {
   return str.replace(/©/g, '(c)').replace(/Ⓒ/g, '(c)').replace(/ⓒ/g, '(c)');
 }
 
-function transformV2Question(q: V2RawQuestion, subjectColor: SubjectColor): Question {
+function transformV2Question(q: V2RawQuestion, subjectColor: SubjectColor, moduleCode: string): Question {
+  const explanation = moduleCode === 'MUG-3' ? urogenitalExplanation : (value: string) => value;
   const base = {
     id: q.id,
     contentVersion: q.contentVersion,
@@ -536,7 +538,7 @@ function transformV2Question(q: V2RawQuestion, subjectColor: SubjectColor): Ques
     correctIndex: q.correctIndex,
     pairs: q.pairs,
     modelAnswer: q.modelAnswer ? cleanCircledC(q.modelAnswer) : undefined,
-    explanation: cleanCircledC(q.explanation || ''),
+    explanation: explanation(cleanCircledC(q.explanation || '')),
     keyConcept: q.keyConcept ? cleanCircledC(q.keyConcept) : undefined,
     subQuestions: q.subQuestions ? q.subQuestions.map((sq) => ({
       id: sq.id,
@@ -545,7 +547,7 @@ function transformV2Question(q: V2RawQuestion, subjectColor: SubjectColor): Ques
       options: sq.options ? sq.options.map(cleanCircledC) : undefined,
       correctIndex: sq.correctIndex,
       modelAnswer: sq.modelAnswer ? cleanCircledC(sq.modelAnswer) : undefined,
-      explanation: cleanCircledC(sq.explanation || ''),
+      explanation: explanation(cleanCircledC(sq.explanation || '')),
       keyConcept: sq.keyConcept ? cleanCircledC(sq.keyConcept) : undefined
     })) : undefined,
     blanks: q.blanks,
@@ -1007,7 +1009,7 @@ function buildChaptersForModuleAndMode(
               }
               return true;
             })
-            .map((q: V2RawQuestion) => transformV2Question(q, subjectColor));
+            .map((q: V2RawQuestion) => transformV2Question(q, subjectColor, moduleCode));
 
           return {
             id: subjectColor,

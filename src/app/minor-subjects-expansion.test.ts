@@ -43,16 +43,16 @@ describe('MUG-3 Minor Subjects MCQ Expansion Suite', () => {
     const paraMCQs = ch8.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH8-PARA-01'));
 
     expect(bioMCQs.length).toBe(60);
-    expect(pathMCQs.length).toBe(100);
-    expect(pharMCQs.length).toBe(50);
+    expect(pathMCQs.length).toBe(95);
+    expect(pharMCQs.length).toBe(49);
     expect(micrMCQs.length).toBe(40);
     expect(paraMCQs.length).toBe(20);
 
     const totalNew = bioMCQs.length + pathMCQs.length + pharMCQs.length + micrMCQs.length + paraMCQs.length;
-    expect(totalNew).toBe(270);
+    expect(totalNew).toBe(264);
   });
 
-  it('guarantees 4 options, deterministic answers, and non-empty explanations for all 270 new questions', () => {
+  it('guarantees reviewed option counts, deterministic answers, and explanations for the retained questions', () => {
     const allNewQuestions = [
       ...ch4.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH4-BIOC-05')),
       ...ch5.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH5-PATH-4')),
@@ -61,25 +61,26 @@ describe('MUG-3 Minor Subjects MCQ Expansion Suite', () => {
       ...ch8.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH8-PARA-01')),
     ];
 
-    expect(allNewQuestions.length).toBe(270);
+    expect(allNewQuestions.length).toBe(264);
 
     for (const q of allNewQuestions) {
       expect(q.type).toBe('mcq');
       expect(Array.isArray(q.options)).toBe(true);
-      expect(q.options!.length).toBe(4);
+      const fiveOptionIds = ['MUG3-CH5-PATH-4043', 'MUG3-CH5-PATH-4095', 'MUG3-CH5-PATH-4096'];
+      expect(q.options!.length).toBe(fiveOptionIds.includes(q.id) ? 5 : 4);
 
       // Verify no duplicate options within any question
       const uniqueOpts = new Set(q.options!.map((o) => o.trim().toLowerCase()));
-      expect(uniqueOpts.size).toBe(4);
+      expect(uniqueOpts.size).toBe(q.options!.length);
 
       // Verify correctIndex within bounds
       expect(Number.isInteger(q.correctIndex)).toBe(true);
       expect(q.correctIndex!).toBeGreaterThanOrEqual(0);
-      expect(q.correctIndex!).toBeLessThan(4);
+      expect(q.correctIndex!).toBeLessThan(q.options!.length);
 
       // Verify grading function
       expect(checkAnswerCorrect(q as any, q.correctIndex!)).toBe(true);
-      const wrongIdx = (q.correctIndex! + 1) % 4;
+      const wrongIdx = (q.correctIndex! + 1) % q.options!.length;
       expect(checkAnswerCorrect(q as any, wrongIdx)).toBe(false);
 
       // Verify rich medical explanation
