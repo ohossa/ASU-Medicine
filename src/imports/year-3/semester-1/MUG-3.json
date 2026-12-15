@@ -13702,9 +13702,9 @@
                 "Histology/Histology URO.pdf-Q19"
               ],
               "repetitionCount": 2,
-              "text": "List cells that have endocrine function in the kidney.",
-              "explanation": "Renal endocrine cells maintain dual blood-pressure and hematologic control through renin release by juxtaglomerular cells, medullipin release by medullary interstitial cells, and erythropoietin production.",
-              "modelAnswer": "1. Juxtaglomerular (JG) cells: Secrete renin, increasing arterial blood pressure via angiotensin II and aldosterone.\n2. Medullary interstitial cells: Secrete medullipin, reducing arterial blood pressure.\n3. Peritubular capillary endothelial/interstitial cells: Secrete erythropoietin (stimulating erythropoiesis) and hydroxylate vitamin D3 into its active form."
+              "text": "Which kidney cells produce renin and erythropoietin, and which cells activate vitamin D?",
+              "explanation": "Granular cells respond to perfusion signals by releasing renin. The renal interstitium senses oxygen availability, and the proximal tubule activates vitamin D.",
+              "modelAnswer": "Juxtaglomerular granular cells produce renin. Fibroblast-like cells in the renal interstitium produce erythropoietin. Proximal tubular cells use 1α-hydroxylase to convert 25-hydroxyvitamin D to calcitriol."
             },
             {
               "id": "MUG3-CH2-HIST-0022",
@@ -13715,9 +13715,9 @@
                 "Histology/Histology URO.pdf-Q22"
               ],
               "repetitionCount": 2,
-              "text": "Discuss: not all renal blood filtered.",
-              "explanation": "Roughly one-tenth of renal blood flow bypasses the glomeruli through capsular branches, terminal interlobular twigs, arteriolar shunts, and direct arteriolae rectae.",
-              "modelAnswer": "Approximately 10% of total renal blood flow constitutes a non-glomerular circulation that bypasses glomerular filtration via:\n1. Shunts between afferent and efferent arterioles.\n2. Terminal branches of interlobular arteries.\n3. Capsular arteries supplying the renal capsule.\n4. Arteriolae rectae arising directly from arcuate or interlobular arteries."
+              "text": "Why is only a fraction of the plasma entering glomerular capillaries filtered into Bowman space?",
+              "explanation": "The filtration barrier retains cells and most large proteins. Filtration fraction compares the volume of plasma filtered with the volume delivered to the kidneys.",
+              "modelAnswer": "Glomerular filtration depends on the net filtration pressure and the filtration coefficient. About 20% of renal plasma flow normally becomes filtrate. The remaining plasma, blood cells and most large proteins leave through the efferent arteriole."
             },
             {
               "id": "MUG3-CH2-HIST-0026",
@@ -13784,9 +13784,9 @@
                 "Histology URO.pdf-Q4"
               ],
               "repetitionCount": 1,
-              "text": "Which structure prevents circulating anti-sperm immunoglobulins from entering the lumen of the seminiferous tubules, and how is it formed?",
-              "explanation": "Tight (occluding) junctions between adjacent Sertoli cells form the blood-testis barrier, sealing off the adluminal compartment from blood-borne anti-sperm antibodies. Spermatogonia remain protected in the basal compartment, whereas maturing haploid germ cells reside luminally.",
-              "modelAnswer": "The blood-testis barrier (BTB), formed by specialized tight junctions (zonulae occludentes) between adjacent Sertoli cells near the basal lamina. It isolates haploid germ cells in the adluminal compartment from circulating IgG/IgM antibodies and immune cells.",
+              "text": "Which barrier limits the entry of circulating antibodies into the adluminal compartment of seminiferous tubules, and how is it formed?",
+              "explanation": "Sertoli cell tight junctions help shield developing germ cells in the adluminal compartment from circulating antibodies.",
+              "modelAnswer": "The blood–testis barrier is formed by tight junctions between adjacent Sertoli cells near the basal lamina. It separates the basal and adluminal compartments.",
               "topic": "Histology of Testis & Spermatogenesis"
             },
             {
@@ -14067,7 +14067,7 @@
               ],
               "repetitionCount": 4,
               "text": "The juxtaglomerular cells are formed of:",
-              "explanation": "Juxtaglomerular cells are specialized myoepithelial cells derived from smooth muscle fibers primarily in the tunica media of the afferent arteriole that synthesize and secrete renin granules.",
+              "explanation": "Renin-producing granular cells are modified vascular smooth muscle cells found mainly in the wall of the afferent arteriole.",
               "options": [
                 "Podocytes.",
                 "Modified smooth muscles mainly in afferent arteriole.",
@@ -29178,8 +29178,8 @@
                 "Pharmacology/MCQs urogenital qesm.pdf-p2-Item1"
               ],
               "repetitionCount": 1,
-              "text": "Primary syphilis in a patient with HIV is treated with a single IM injection of benzathine penicillin G.",
-              "explanation": "Uncomplicated primary or secondary syphilis—even in HIV-infected patients—receives a single 2.4 million-unit IM dose of benzathine penicillin G, whereas three weekly doses are reserved for late latent or HIV early latent infection.",
+              "text": "Uncomplicated primary syphilis in a person with HIV is treated with a single intramuscular dose of benzathine penicillin G.",
+              "explanation": "HIV status alone does not change the regimen for uncomplicated primary syphilis. The recommended dose is 2.4 million units of benzathine penicillin G intramuscularly once.",
               "options": [
                 "True",
                 "False"
