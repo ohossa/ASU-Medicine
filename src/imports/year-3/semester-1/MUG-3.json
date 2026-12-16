@@ -6830,6 +6830,19 @@
               "correctIndex": 1
             },
             {
+              "id": "MUG3-CH1-ANAT-0118",
+              "type": "essay",
+              "lecture": 12,
+              "sources": [
+                "Anatomy URO.pdf-Q7",
+                "Anatomy/Anatomy URO.pdf-Q118"
+              ],
+              "repetitionCount": 2,
+              "text": "Name the main nerves carrying cutaneous sensation from the labia and clitoris.",
+              "explanation": "The anterior labial skin receives inguinal nerve branches. Pudendal branches supply the posterior labia and clitoris.",
+              "modelAnswer": "The ilioinguinal nerve and genital branch of the genitofemoral nerve contribute anteriorly. Posteriorly, the posterior labial branches of the pudendal nerve and the perineal branch of the posterior femoral cutaneous nerve contribute. The dorsal nerve of the clitoris, a pudendal branch, carries clitoral sensation."
+            },
+            {
               "id": "MUG3-CH1-ANAT-0758",
               "type": "mcq",
               "lecture": 8,
@@ -7707,6 +7720,19 @@
               "correctIndex": 3
             },
             {
+              "id": "MUG3-CH1-ANAT-0202",
+              "type": "essay",
+              "lecture": 10,
+              "sources": [
+                "Essay anatomy_.docx-Item7",
+                "Anatomy/Essay anatomy_.docx-Item7"
+              ],
+              "repetitionCount": 2,
+              "text": "Name the arteries and cutaneous nerves supplying the scrotal wall.",
+              "explanation": "The scrotal wall and the testis have distinct blood supplies. The scrotal skin receives both inguinal and perineal nerve branches.",
+              "modelAnswer": "Arterial supply comes from the external pudendal branches of the femoral artery, posterior scrotal branches of the internal pudendal artery, and the cremasteric branch of the inferior epigastric artery. The ilioinguinal nerve and genital branch of the genitofemoral nerve supply the anterior skin. Posteriorly, the posterior scrotal branches of the pudendal nerve and the perineal branch of the posterior femoral cutaneous nerve supply the skin."
+            },
+            {
               "id": "MUG3-CH1-ANAT-0950",
               "type": "essay",
               "lecture": 3,
@@ -8025,6 +8051,18 @@
               "correctIndex": 1
             },
             {
+              "id": "MUG3-CH1-ANAT-0705",
+              "type": "essay",
+              "lecture": 4,
+              "sources": [
+                "Anatomy/anatomy -genital essay.pdf-Q11"
+              ],
+              "repetitionCount": 1,
+              "text": "After a spongy urethral rupture with disrupted Buck fascia, where can urine spread from the superficial perineal pouch?",
+              "explanation": "The superficial perineal fascia is continuous with dartos and Scarpa fascia, providing a path into the scrotum and lower abdominal wall.",
+              "modelAnswer": "Urine can spread into the scrotum, around the penile shaft, and into the lower anterior abdominal wall deep to Scarpa fascia. Fascial attachments limit spread into the thighs and anal triangle."
+            },
+            {
               "id": "MUG3-CH1-ANAT-0997",
               "type": "mcq",
               "lecture": 14,
@@ -8253,6 +8291,46 @@
               "topic": "Anatomy of Ureter"
             },
             {
+              "id": "MUG3-CH1-ANAT-0421",
+              "type": "mcq",
+              "lecture": 2,
+              "sources": [
+                "anatomy renal.pdf-p9-Q51",
+                "Anatomy/anatomy renal.pdf-Q33"
+              ],
+              "repetitionCount": 2,
+              "text": "In an adult female, how does the abdominal ureter pass in relation to the ovarian vessels at their crossing?",
+              "explanation": "The gonadal vessels cross in front of the abdominal ureter as they descend toward the pelvis.",
+              "options": [
+                "It passes medial to them without crossing",
+                "It passes anterior to them",
+                "It passes posterior to them",
+                "It runs within their vascular sheath",
+                "It passes inferior to them without crossing"
+              ],
+              "correctIndex": 2
+            },
+            {
+              "id": "MUG3-CH1-ANAT-0807",
+              "type": "mcq",
+              "lecture": 2,
+              "sources": [
+                "Anatomy/anatomy renal.pdf-Q42",
+                "anatomy renal.pdf-p10-Q58"
+              ],
+              "repetitionCount": 2,
+              "text": "Which posterior abdominal wall muscle lies behind the descending abdominal ureter?",
+              "explanation": "The abdominal ureter descends on the anterior surface of psoas major before crossing the pelvic brim.",
+              "options": [
+                "Quadratus lumborum",
+                "Iliacus",
+                "Transversus abdominis",
+                "Psoas major",
+                "Rectus abdominis"
+              ],
+              "correctIndex": 3
+            },
+            {
               "id": "MUG3-CH1-ANAT-1018",
               "type": "mcq",
               "lecture": 3,
@@ -8270,6 +8348,26 @@
               ],
               "correctIndex": 0,
               "topic": "Anatomy of Urinary Bladder"
+            },
+            {
+              "id": "MUG3-CH1-ANAT-0590",
+              "type": "mcq",
+              "lecture": 3,
+              "sources": [
+                "Anatomy/MCQ Anatomy  (1).pdf-Q70",
+                "Anatomy/anatomy renal.pdf-Q71"
+              ],
+              "repetitionCount": 1,
+              "text": "Which ridge joins the two ureteric orifices on the internal surface of the bladder?",
+              "explanation": "The interureteric ridge forms the upper border of the trigone and runs between its two ureteric openings.",
+              "options": [
+                "Urethral crest",
+                "Interureteric ridge",
+                "Uvula of the bladder",
+                "Neck of the bladder",
+                "Median umbilical fold"
+              ],
+              "correctIndex": 1
             },
             {
               "id": "MUG3-CH1-ANAT-1020",
@@ -8346,6 +8444,19 @@
               ],
               "correctIndex": 1,
               "explanation": "As the testis and spermatic cord traverse the abdominal wall, the transversalis fascia at the deep inguinal ring continues over the cord as the innermost tubular coat, the internal spermatic fascia. Internal oblique forms the cremasteric layer, and external oblique aponeurosis forms external spermatic fascia."
+            },
+            {
+              "id": "MUG3-CH1-ANAT-0482",
+              "type": "essay",
+              "lecture": 9,
+              "sources": [
+                "Anatomy/Anatomy URO.pdf-Q75",
+                "Anatomy URO.pdf-Q2"
+              ],
+              "repetitionCount": 2,
+              "text": "What is the principal sensory distribution of the dorsal nerve of the penis and its homologous branch in females?",
+              "explanation": "The dorsal nerves convey genital sensation. Autonomic cavernous nerves regulate the vascular response during erection.",
+              "modelAnswer": "The dorsal nerve of the penis carries somatic sensation from the penis, especially the glans. The homologous dorsal nerve of the clitoris carries somatic sensation from the clitoris. Both are branches of the pudendal nerve."
             },
             {
               "id": "MUG3-CH1-ANAT-1024",
@@ -8986,6 +9097,19 @@
               ],
               "correctIndex": 2,
               "explanation": "Tamsulosin is a selective alpha-1A adrenoceptor blocker that relaxes smooth muscle in the prostate, prostatic urethra, and bladder neck to relieve dynamic lower urinary tract obstruction in benign prostatic hyperplasia with minimal postural hypotension."
+            },
+            {
+              "id": "MUG3-CH1-ANAT-0504",
+              "type": "essay",
+              "lecture": 13,
+              "sources": [
+                "Anatomy/Anatomy URO.pdf-Q141"
+              ],
+              "repetitionCount": 1,
+              "text": "Which anatomical axes define uterine anteversion and uterine anteflexion?",
+              "explanation": "Anteversion uses the vagina as its reference. Anteflexion describes the bend at the junction of the body and cervix.",
+              "modelAnswer": "Anteversion describes the forward tilt of the cervix relative to the vaginal axis. Anteflexion describes the forward bend of the uterine body relative to the cervical axis.",
+              "topic": "Female Internal Genital Organs"
             },
             {
               "id": "MUG3-CH5-PATH-5014",
@@ -19413,6 +19537,26 @@
               "correctIndex": 1
             },
             {
+              "id": "MUG3-CH3-PHYS-2381",
+              "type": "mcq",
+              "lecture": 3,
+              "sources": [
+                "2027- Renal Revision Questions- 2.pdf-p23-Q7"
+              ],
+              "repetitionCount": 1,
+              "text": "Which channel accounts for water movement in the water-permeable portions of the thin descending limb?",
+              "explanation": "Aquaporin-1 permits water to follow the osmotic gradient into the medullary interstitium, concentrating the tubular fluid.",
+              "options": [
+                "Apical insertion of aquaporin-2 by vasopressin",
+                "Active Na⁺–K⁺–2Cl⁻ transport",
+                "Constitutive aquaporin-1 expression",
+                "Vasopressin-sensitive urea transport",
+                "An apical epithelial sodium channel"
+              ],
+              "correctIndex": 2,
+              "topic": "Loop of Henle & Countercurrent Mechanism"
+            },
+            {
               "id": "MUG3-CH3-PHYS-2540",
               "type": "mcq",
               "lecture": 2,
@@ -19987,6 +20131,26 @@
               "topic": "Tubular Reabsorption & Secretion Mechanisms"
             },
             {
+              "id": "MUG3-CH3-PHYS-2394",
+              "type": "mcq",
+              "lecture": 2,
+              "sources": [
+                "2027- Renal Revision Questions- 2.pdf-p28-Q20"
+              ],
+              "repetitionCount": 1,
+              "text": "Which apical transporter mediates sodium chloride reabsorption in the early distal convoluted tubule?",
+              "explanation": "The thiazide-sensitive Na⁺–Cl⁻ cotransporter reabsorbs salt in the early distal tubule. Low water permeability lets the tubular fluid dilute.",
+              "options": [
+                "Na⁺–glucose cotransporter",
+                "Na⁺–K⁺–2Cl⁻ cotransporter",
+                "Epithelial sodium channel",
+                "Na⁺–Cl⁻ cotransporter",
+                "Na⁺–H⁺ exchanger"
+              ],
+              "correctIndex": 3,
+              "topic": "Urine Concentration & Dilution"
+            },
+            {
               "id": "MUG3-CH3-PHYS-2706",
               "type": "mcq",
               "lecture": 5,
@@ -20340,6 +20504,26 @@
               "correctIndex": 3
             },
             {
+              "id": "MUG3-CH3-PHYS-2388",
+              "type": "mcq",
+              "lecture": 4,
+              "sources": [
+                "2027- Renal Revision Questions- 2.pdf-p21-Q14"
+              ],
+              "repetitionCount": 1,
+              "text": "After supervised water deprivation, a patient with polyuria still has a urine osmolality of 180 mOsm/kg. It rises to 430 mOsm/kg after desmopressin. What best explains the dilute urine before desmopressin?",
+              "explanation": "A marked response to desmopressin shows that the collecting duct can respond. It supports deficient endogenous vasopressin as the cause.",
+              "options": [
+                "Excess aldosterone release",
+                "Insufficient endogenous vasopressin action",
+                "Collecting-duct resistance to vasopressin",
+                "An increased filtered glucose load",
+                "Excess vasopressin release"
+              ],
+              "correctIndex": 1,
+              "topic": "Urine Concentration & Dilution"
+            },
+            {
               "id": "MUG3-CH3-PHYS-2795",
               "type": "mcq",
               "lecture": 5,
@@ -20495,6 +20679,46 @@
                 "Physiology URO.pdf-Q15"
               ],
               "repetitionCount": 1
+            },
+            {
+              "id": "MUG3-CH3-PHYS-2702",
+              "type": "mcq",
+              "lecture": 5,
+              "sources": [
+                "2027- Renal Revision Questions- 3.pdf-p11-Q8"
+              ],
+              "repetitionCount": 1,
+              "text": "What accounts for the early reduction in thirst immediately after drinking water, before plasma osmolality falls?",
+              "explanation": "Sensory input from the mouth and pharynx rapidly reduces thirst. Absorbed water lowers plasma osmolality later.",
+              "options": [
+                "Anticipatory signals from the mouth and pharynx",
+                "An immediate fall in plasma sodium",
+                "An immediate rise in circulating blood volume",
+                "Water reabsorption in the collecting duct",
+                "A delayed rise in gastrointestinal osmolarity"
+              ],
+              "correctIndex": 0,
+              "topic": "Renal Regulation of Extracellular Volume & Osmolarity"
+            },
+            {
+              "id": "MUG3-CH3-PHYS-2714",
+              "type": "mcq",
+              "lecture": 5,
+              "sources": [
+                "2027- Renal Revision Questions- 3.pdf-p18-Q20"
+              ],
+              "repetitionCount": 1,
+              "text": "In a healthy adult, what is the expected response to expansion of extracellular volume by isotonic saline?",
+              "explanation": "Isotonic saline expands extracellular volume with little initial change in osmolality. Volume expansion suppresses renin and promotes sodium excretion.",
+              "options": [
+                "Lower renin activity and increased sodium excretion",
+                "Higher renin activity and increased sodium retention",
+                "An increase in plasma osmolality and water movement out of cells",
+                "A decrease in plasma osmolality and water movement into cells",
+                "Higher renal sympathetic activity and reduced sodium excretion"
+              ],
+              "correctIndex": 0,
+              "topic": "Renal Regulation of Extracellular Volume & Osmolarity"
             },
             {
               "id": "MUG3-CH3-PHYS-0120",
@@ -26715,6 +26939,24 @@
               "explanation": "Tumor cells can obstruct dermal lymphatics, causing skin edema. The swollen skin pits around tethered hair follicles, producing the orange-peel appearance."
             },
             {
+              "id": "MUG3-CH5-PATH-4100",
+              "type": "mcq",
+              "lecture": 14,
+              "sources": [
+                "Pathology/Urogenital Module - MCQ and CASES in Pathology - Dr. Thanaa Helal.pdf-pX-Q1598"
+              ],
+              "repetitionCount": 1,
+              "text": "Which histologic grading categories are used for phyllodes tumors of the breast?",
+              "options": [
+                "In situ, invasive, and metastatic",
+                "Benign, borderline, and malignant",
+                "Typical, atypical, and in situ",
+                "Low grade and high grade only"
+              ],
+              "correctIndex": 1,
+              "explanation": "Grading considers stromal cellularity, atypia, mitotic activity, overgrowth, and tumor margins."
+            },
+            {
               "id": "MUG3-CH7-MICR-0424",
               "type": "mcq",
               "lecture": 2,
@@ -26745,6 +26987,24 @@
               "modelAnswer": "Injury disrupts the glomerular capillary wall. Fibrin accumulates in Bowman space, where parietal epithelial cells proliferate and inflammatory cells collect, forming a cellular crescent."
             },
             {
+              "id": "MUG3-CH5-PATH-4019",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Pathology/Urogenital Module - MCQ and CASES in Pathology - Dr. Thanaa Helal.pdf-pX-Q1263"
+              ],
+              "repetitionCount": 1,
+              "text": "In the ISN/RPS classification, which biopsy finding distinguishes class IV lupus nephritis from class III?",
+              "options": [
+                "Mesangial deposits without any proliferative lesions",
+                "Membranous lesions without diffuse proliferative involvement",
+                "Active or chronic lesions in at least half of glomeruli",
+                "Active or chronic lesions in fewer than half of glomeruli"
+              ],
+              "correctIndex": 2,
+              "explanation": "Class IV is diffuse lupus nephritis because qualifying lesions involve at least 50% of glomeruli. Class III involves fewer than 50%."
+            },
+            {
               "id": "MUG3-CH5-PATH-9002",
               "type": "mcq",
               "sources": [
@@ -26762,6 +27022,24 @@
               ],
               "correctIndex": 0,
               "explanation": "The renal pelvis is lined by urothelium. A pelvic filling defect with suspicious urothelial cells and no visible bladder lesion favors a renal pelvic primary."
+            },
+            {
+              "id": "MUG3-CH5-PATH-4030",
+              "type": "mcq",
+              "lecture": 5,
+              "sources": [
+                "Pathology/Urogenital Module - MCQ and CASES in Pathology - Dr. Thanaa Helal.pdf-pX-Q1288"
+              ],
+              "repetitionCount": 1,
+              "text": "What typically gives clear cell renal cell carcinoma its golden-yellow cut surface?",
+              "options": [
+                "Intracellular lipid in tumor cells",
+                "Hemosiderin in tumor macrophages",
+                "Extracellular calcium deposits",
+                "Thick bands of stromal collagen"
+              ],
+              "correctIndex": 0,
+              "explanation": "The tumor cells contain abundant lipid. Lipid and glycogen also contribute to the clear cytoplasm seen on routine sections."
             }
           ]
         }

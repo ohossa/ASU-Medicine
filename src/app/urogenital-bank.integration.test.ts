@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(2522);
+    expect(rawQuestions.length).toBe(2538);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -111,7 +111,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       0,
     );
 
-    expect(practiceCount).toBe(1798);
+    expect(practiceCount).toBe(1814);
     expect(pastCount).toBe(724);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
@@ -147,6 +147,17 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bun?.chapter.id).toBe(301);
     expect(bun?.subjectName).toBe('Biochemistry');
     expect(bun?.question.lecture).toBe(3);
+  });
+
+  it('loads the corrected bladder landmark and keeps its duplicate absent', async () => {
+    await ensureDataLoaded();
+    const landmark = findQuestionById('MUG3-CH1-ANAT-0590');
+    const question = landmark?.question;
+    expect(question?.options?.[question.correctIndex!]).toBe('Interureteric ridge');
+    expect(checkAnswerCorrect(question!, 1)).toBe(true);
+    expect(checkAnswerCorrect(question!, 0)).toBe(false);
+    expect(landmark?.chapter.id).toBe(1);
+    expect(findQuestionById('MUG3-CH1-ANAT-0828')).toBeNull();
   });
 
   it('keeps unresolved review holds out of the student bank', () => {
