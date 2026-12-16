@@ -205,6 +205,49 @@
       .crawl-shell li a:hover { border-color: #2743ff; }
       .crawl-shell .stats { display: flex; gap: 24px; margin: 20px 0; font-weight: bold; }
     </style>
+    <script id="asset-recovery">
+      (() => {
+        // Register before the entry module so recovery also works when that module is gone.
+        const marker = "asu_reload";
+        const recoveryKey = "asu:last-asset-recovery";
+        let recovering = false;
+        function recover(event) {
+          if (recovering) return;
+          const url = new URL(location.href);
+          const now = Date.now();
+          if (navigator.onLine === false || now - Number(url.searchParams.get(marker)) < 30000) {
+            if (event.type === "error" && !document.documentElement.hasAttribute("data-app-entry-loaded")) {
+              const showRecovery = () => {
+                const fallback = document.getElementById("asset-recovery-fallback");
+                if (fallback) document.getElementById("root")?.replaceChildren(fallback.content.cloneNode(true));
+              };
+              if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showRecovery, { once: true });
+              else showRecovery();
+            }
+            return;
+          }
+          try {
+            if (now - Number(sessionStorage.getItem(recoveryKey)) < 30000) return;
+            sessionStorage.setItem(recoveryKey, String(now));
+          } catch { /* The URL marker still limits early boot retries. */ }
+          recovering = true;
+          if (event.type === "vite:preloadError") event.preventDefault();
+          window.dispatchEvent(new Event("asu:save-before-refresh"));
+          url.searchParams.set(marker, String(now));
+          location.replace(url);
+        }
+        window.addEventListener("vite:preloadError", recover);
+        window.addEventListener("error", (event) => {
+          const target = event.target;
+          const source = target instanceof HTMLScriptElement && target.type === "module" ? target.src
+            : target instanceof HTMLLinkElement && ["stylesheet", "modulepreload"].includes(target.rel) ? target.href
+            : null;
+          if (!source) return;
+          const asset = new URL(source);
+          if (asset.origin === location.origin && asset.pathname.startsWith("/assets/")) recover(event);
+        }, true);
+      })();
+    </script>
     <script id="theme-bootstrap">
       (function () {
         if (document.documentElement.classList && typeof document.documentElement.classList.add === 'function') {
@@ -368,6 +411,13 @@
         </footer>
       </article>
     </div>
+    <template id="asset-recovery-fallback">
+      <main class="crawl-shell" style="display:block; padding:1.5rem">
+        <h1>Page could not load</h1>
+        <p>Try refreshing this page, or go to the homepage.</p>
+        <a href="/" style="display:inline-flex; align-items:center; min-height:44px">Go to homepage</a>
+      </main>
+    </template>
     <script type="module" src="/src/main.tsx" defer></script>
   </body>
 </html>

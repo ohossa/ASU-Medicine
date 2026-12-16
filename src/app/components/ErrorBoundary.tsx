@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { AlertTriangle, RefreshCw, Trash2 } from 'lucide-react';
+import { AlertTriangle, House, RefreshCw } from 'lucide-react';
+import { applyAppUpdate } from '../hooks/useVersionCheck';
 
 interface Props {
   children: ReactNode;
@@ -28,20 +29,6 @@ export class ErrorBoundary extends Component<Props, State> {
     console.error("Uncaught error:", error, errorInfo);
   }
 
-  private handleReset = () => {
-    try {
-      localStorage.clear();
-      sessionStorage.clear();
-      window.location.href = '/';
-    } catch {
-      window.location.reload();
-    }
-  };
-
-  private handleReload = () => {
-    window.location.reload();
-  };
-
   public render() {
     if (this.state.hasError) {
       if (this.props.fallback !== undefined) return this.props.fallback;
@@ -61,7 +48,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
 
             <p className="text-sm text-gray-400 font-medium leading-relaxed mb-6">
-              The application crashed due to an unexpected runtime error. This might be due to corrupted local cache or a sync conflict. You can try reloading or resetting the application data.
+              Reload this page to try again, or return to the homepage.
             </p>
 
             {this.state.error && (
@@ -77,20 +64,20 @@ export class ErrorBoundary extends Component<Props, State> {
 
             <div className="flex flex-col sm:flex-row gap-3">
               <button
-                onClick={this.handleReload}
-                className="flex-1 flex items-center justify-center gap-2 px-5 py-3.5 bg-gray-800 hover:bg-gray-700 text-white rounded-full text-xs font-bold transition-all border border-gray-700"
+                onClick={applyAppUpdate}
+                className="min-h-11 flex-1 flex items-center justify-center gap-2 px-5 py-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 bg-gray-800 hover:bg-gray-700 text-white rounded-full text-xs font-bold transition-all border border-gray-700"
               >
                 <RefreshCw size={14} />
                 Reload Page
               </button>
               
-              <button
-                onClick={this.handleReset}
-                className="flex-1 flex items-center justify-center gap-2 px-5 py-3.5 bg-red-500 hover:bg-red-650 text-white rounded-full text-xs font-bold transition-all shadow-lg shadow-red-500/10"
+              <a
+                href="/"
+                className="min-h-11 flex-1 flex items-center justify-center gap-2 px-5 py-3.5 bg-gray-800 hover:bg-gray-700 text-white rounded-full text-xs font-bold transition-all border border-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2"
               >
-                <Trash2 size={14} />
-                Reset Cache & Restart
-              </button>
+                <House size={14} aria-hidden="true" />
+                Go to homepage
+              </a>
             </div>
           </div>
         </div>

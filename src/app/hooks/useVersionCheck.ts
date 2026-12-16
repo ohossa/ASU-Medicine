@@ -51,27 +51,13 @@ export function applyAppUpdate(): void {
   // 1. Dispatch save event for any uncommitted quiz/study progress
   window.dispatchEvent(new CustomEvent("asu:save-before-refresh"));
 
-  // 2. Clear navigation & workbox precaches so fresh index.html + entry chunk load
-  if ("caches" in window) {
-    caches
-      .keys()
-      .then((names) => {
-        for (const name of names) {
-          if (name.includes("asu-navigation") || name.includes("workbox-precache")) {
-            caches.delete(name).catch(() => {});
-          }
-        }
-      })
-      .catch(() => {});
-  }
-
-  // 3. Post skip waiting to any waiting service worker
+  // Keep the current worker's assets available to other open tabs.
   window.dispatchEvent(new CustomEvent("asu:apply-update"));
 
-  // 4. Smooth reload
-  setTimeout(() => {
-    window.location.reload();
-  }, 100);
+  // A distinct URL bypasses any cached document from an older service worker.
+  const url = new URL(window.location.href);
+  url.searchParams.set("asu_reload", String(Date.now()));
+  window.location.replace(url);
 }
 
 const POLL_INTERVAL_MS = 3 * 60 * 1000;

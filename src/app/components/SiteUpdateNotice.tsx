@@ -19,7 +19,7 @@ function readStoredQuizActive(): boolean {
  * quizzes with an accessible, non-disruptive floating capsule.
  */
 export function SiteUpdateNotice({
-  reload = () => applyAppUpdate(),
+  reload = applyAppUpdate,
   isQuizActive,
 }: {
   reload?: () => void;
@@ -59,7 +59,6 @@ export function SiteUpdateNotice({
   const triggerReload = useCallback(() => {
     if (reloadedRef.current) return;
     reloadedRef.current = true;
-    window.dispatchEvent(new Event("asu:save-before-refresh"));
     reload();
   }, [reload]);
 

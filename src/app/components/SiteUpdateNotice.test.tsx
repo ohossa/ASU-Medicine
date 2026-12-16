@@ -15,24 +15,17 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
-it("offers a refresh for a replaced controller and saves first", () => {
+it("offers a refresh for a replaced controller and invokes the update handler", () => {
   const worker = Object.assign(new EventTarget(), { controller: {} });
   vi.stubGlobal("navigator", { serviceWorker: worker });
-  const reload = vi.fn(),
-    saved = vi.fn();
-  window.addEventListener("asu:save-before-refresh", saved);
+  const reload = vi.fn();
   render(<SiteUpdateNotice reload={reload} />);
   expect(
     screen.queryByRole("button", { name: "Save and refresh" }),
   ).not.toBeInTheDocument();
   act(() => worker.dispatchEvent(new Event("controllerchange")));
   fireEvent.click(screen.getByRole("button", { name: "Save and refresh" }));
-  expect(saved).toHaveBeenCalledOnce();
   expect(reload).toHaveBeenCalledOnce();
-  expect(saved.mock.invocationCallOrder[0]).toBeLessThan(
-    reload.mock.invocationCallOrder[0],
-  );
-  window.removeEventListener("asu:save-before-refresh", saved);
 });
 it("does not interrupt first-time installation", () => {
   const worker = Object.assign(new EventTarget(), { controller: null });

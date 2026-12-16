@@ -15,26 +15,13 @@ initWebVitals((metric) => {
   trackWebVitalsTelemetry(metric);
 });
 
-// 1. Dynamic chunk loading recovery: If a new deployment removes old chunk hashes,
-// Vite fires 'vite:preloadError'. Soft-reload once to fetch fresh assets.
-window.addEventListener("vite:preloadError", () => {
-  const RECOVERY_KEY = "asu:last-preload-recovery";
-  const lastRecovery = Number(sessionStorage.getItem(RECOVERY_KEY) || 0);
-  const now = Date.now();
-  if (now - lastRecovery > 15000) {
-    sessionStorage.setItem(RECOVERY_KEY, String(now));
-    if ("caches" in window) {
-      caches.keys().then((names) => {
-        for (const name of names) {
-          if (name.includes("asu-navigation") || name.includes("workbox-precache")) {
-            caches.delete(name).catch(() => {});
-          }
-        }
-      }).catch(() => {});
-    }
-    window.location.reload();
-  }
-});
+// Remove the update marker once the app entry and its dependencies have loaded.
+document.documentElement.setAttribute("data-app-entry-loaded", "");
+const entryUrl = new URL(window.location.href);
+if (entryUrl.searchParams.has("asu_reload")) {
+  entryUrl.searchParams.delete("asu_reload");
+  window.history.replaceState(window.history.state, "", entryUrl);
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

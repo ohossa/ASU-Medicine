@@ -125,79 +125,37 @@ describe("Version Invalidation & Auto-Update Engine", () => {
   });
 
   describe("applyAppUpdate execution", () => {
-    it("dispatches asu:save-before-refresh and asu:apply-update before reloading", async () => {
-      vi.useFakeTimers();
-      const saveSpy = vi.fn();
-      const applySpy = vi.fn();
-      const reloadSpy = vi.fn();
+    it("saves progress before refreshing the exact study URL and leaves shared assets intact", () => {
+      const replace = vi.fn();
+      const deleted = vi.fn();
+      vi.stubGlobal("caches", { delete: deleted });
+      const originalReplace = window.location.replace;
+      const originalUrl = window.location.href;
+      Object.defineProperty(window.location, "replace", { value: replace, configurable: true });
+      history.replaceState(null, "", "/year-3/mug-3/mcq?question=MUG3-CH101-ANAT-0029#practice");
+      const save = vi.fn();
+      const apply = vi.fn();
+      window.addEventListener("asu:save-before-refresh", save);
+      window.addEventListener("asu:apply-update", apply);
+      try {
+        applyAppUpdate();
 
-      window.addEventListener("asu:save-before-refresh", saveSpy);
-      window.addEventListener("asu:apply-update", applySpy);
-
-      // Mock window.location.reload
-      const originalReload = window.location.reload;
-      Object.defineProperty(window.location, "reload", {
-        value: reloadSpy,
-        writable: true,
-        configurable: true,
-      });
-
-      applyAppUpdate();
-
-      expect(saveSpy).toHaveBeenCalledOnce();
-      expect(applySpy).toHaveBeenCalledOnce();
-
-      vi.advanceTimersByTime(150);
-      expect(reloadSpy).toHaveBeenCalledOnce();
-
-      window.removeEventListener("asu:save-before-refresh", saveSpy);
-      window.removeEventListener("asu:apply-update", applySpy);
-      Object.defineProperty(window.location, "reload", {
-        value: originalReload,
-        writable: true,
-        configurable: true,
-      });
-      vi.useRealTimers();
-    });
-
-    it("clears asu-navigation and workbox-precache caches while keeping hashed banks", async () => {
-      const deleted: string[] = [];
-      vi.stubGlobal("caches", {
-        keys: vi.fn().mockResolvedValue([
-          "asu-navigation-v2",
-          "workbox-precache-v2-https://asu.codes/",
-          "asu-visited-banks-v2",
-        ]),
-        delete: vi.fn((name: string) => {
-          deleted.push(name);
-          return Promise.resolve(true);
-        }),
-      });
-      const reloadSpy = vi.fn();
-      const originalReload = window.location.reload;
-      Object.defineProperty(window.location, "reload", {
-        value: reloadSpy,
-        writable: true,
-        configurable: true,
-      });
-
-      vi.useFakeTimers();
-      applyAppUpdate();
-      await Promise.resolve();
-      await Promise.resolve();
-      vi.advanceTimersByTime(150);
-
-      expect(deleted).toContain("asu-navigation-v2");
-      expect(deleted).toContain("workbox-precache-v2-https://asu.codes/");
-      expect(deleted).not.toContain("asu-visited-banks-v2");
-      expect(reloadSpy).toHaveBeenCalledOnce();
-
-      Object.defineProperty(window.location, "reload", {
-        value: originalReload,
-        writable: true,
-        configurable: true,
-      });
-      vi.useRealTimers();
+        expect(save).toHaveBeenCalledOnce();
+        expect(apply).toHaveBeenCalledOnce();
+        expect(replace).toHaveBeenCalledOnce();
+        expect(save.mock.invocationCallOrder[0]).toBeLessThan(replace.mock.invocationCallOrder[0]);
+        const target = replace.mock.calls[0][0] as URL;
+        expect(target.pathname).toBe("/year-3/mug-3/mcq");
+        expect(target.searchParams.get("question")).toBe("MUG3-CH101-ANAT-0029");
+        expect(target.searchParams.get("asu_reload")).toMatch(/^\d+$/);
+        expect(target.hash).toBe("#practice");
+        expect(deleted).not.toHaveBeenCalled();
+      } finally {
+        window.removeEventListener("asu:save-before-refresh", save);
+        window.removeEventListener("asu:apply-update", apply);
+        Object.defineProperty(window.location, "replace", { value: originalReplace, configurable: true });
+        history.replaceState(null, "", originalUrl);
+      }
     });
   });
 });

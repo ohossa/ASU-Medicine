@@ -33,9 +33,11 @@ const config: UserConfig & { test: InlineConfig } = {
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
+      injectRegister: null,
       workbox: {
         cleanupOutdatedCaches: true,
+        clientsClaim: true,
         navigateFallback: null,
         globPatterns: ['**/*.{js,css,png,svg,ico,woff2,mp3}'],
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
@@ -51,7 +53,7 @@ const config: UserConfig & { test: InlineConfig } = {
             handler: 'NetworkFirst',
             options: {
               cacheName: 'asu-navigation-v3',
-              networkTimeoutSeconds: 4,
+              fetchOptions: { cache: 'no-store' },
             },
           },
           {
