@@ -53,3 +53,22 @@ it("never auto-reloads while a quiz is active, but auto-reloads idle tabs after 
   act(() => vi.advanceTimersByTime(1600));
   expect(reload).toHaveBeenCalledOnce();
 });
+
+it("waits for connectivity before applying an update", () => {
+  vi.useFakeTimers();
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
+  const worker = Object.assign(new EventTarget(), { controller: {} });
+  const connection = { serviceWorker: worker, onLine: false };
+  vi.stubGlobal("navigator", connection);
+  const reload = vi.fn();
+  render(<SiteUpdateNotice reload={reload} isQuizActive={false} />);
+  act(() => worker.dispatchEvent(new Event("controllerchange")));
+  act(() => vi.advanceTimersByTime(2000));
+  expect(reload).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "Save and refresh" })).toBeDisabled();
+
+  connection.onLine = true;
+  act(() => window.dispatchEvent(new Event("online")));
+  act(() => vi.advanceTimersByTime(1600));
+  expect(reload).toHaveBeenCalledOnce();
+});

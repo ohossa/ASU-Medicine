@@ -53,7 +53,6 @@ const config: UserConfig & { test: InlineConfig } = {
             handler: 'NetworkFirst',
             options: {
               cacheName: 'asu-navigation-v3',
-              fetchOptions: { cache: 'no-store' },
             },
           },
           {
