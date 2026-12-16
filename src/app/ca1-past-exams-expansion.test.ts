@@ -70,11 +70,7 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     for (const q of pdfAnchoredQuestions) {
       expect(q.type).toBe('mcq');
       expect(Array.isArray(q.options)).toBe(true);
-      if (q.id === 'MUG3-CH106-PHAR-0504') {
-        expect(q.options).toEqual(['Euvolemia', 'Hypovolemia', 'Hypervolemia']);
-      } else {
-        expect(q.options!.length).toBeGreaterThanOrEqual(4);
-      }
+      expect(q.options!.length).toBeGreaterThanOrEqual(4);
       expect(new Set(q.options!).size).toBe(q.options!.length); // No duplicates
       expect(Number.isInteger(q.correctIndex)).toBe(true);
       expect(q.correctIndex).toBeGreaterThanOrEqual(0);
@@ -124,11 +120,7 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
       expect(q.lecture).toBeGreaterThanOrEqual(1);
       expect(q.lecture).toBeLessThanOrEqual(3);
       expect(Array.isArray(q.options)).toBe(true);
-      if (q.id === 'MUG3-CH106-PHAR-0504') {
-        expect(q.options).toEqual(['Euvolemia', 'Hypovolemia', 'Hypervolemia']);
-      } else {
-        expect(q.options!.length).toBeGreaterThanOrEqual(4);
-      }
+      expect(q.options!.length).toBeGreaterThanOrEqual(4);
     }
 
     // Verify the nine micro questions from Assessment 1 PDF are present in CA-2

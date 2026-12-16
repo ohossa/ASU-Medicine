@@ -18639,7 +18639,8 @@
               "type": "mcq",
               "lecture": 7,
               "sources": [
-                "2027- Renal Revision Questions- 2.pdf-p21-Q9"
+                "2027- Renal Revision Questions- 2.pdf-p21-Q9",
+                "Physiology/2027- Renal Revision Questions- 2.pdf — PDF p. 23, Q9"
               ],
               "repetitionCount": 1,
               "text": "Which nephron cells adjust urinary potassium excretion by secreting potassium into the tubular lumen?",
@@ -19034,7 +19035,8 @@
               "type": "mcq",
               "lecture": 1,
               "sources": [
-                "2027- Renal Revision Questions- 2.pdf-p46-Q179"
+                "2027- Renal Revision Questions- 2.pdf-p46-Q179",
+                "Physiology/2027- Renal Revision Questions- 2.pdf — PDF p. 45, Q179"
               ],
               "repetitionCount": 1,
               "text": "Which ratio estimates filtration fraction from clearance measurements?",
@@ -19569,7 +19571,8 @@
               "type": "mcq",
               "lecture": 4,
               "sources": [
-                "2027- Renal Revision Questions- 3.pdf-p1-Q4"
+                "2027- Renal Revision Questions- 3.pdf-p1-Q4",
+                "Physiology/2027- Renal Revision Questions- 3.pdf — PDF p. 2, Q4"
               ],
               "repetitionCount": 1,
               "text": "A person filters 180 L of water and excretes 1.5 L of urine per day. Approximately what percentage of the filtered water is reabsorbed?",
@@ -20264,7 +20267,8 @@
               "type": "mcq",
               "lecture": 4,
               "sources": [
-                "2027- Renal Revision Questions- 3.pdf-p33-Q316"
+                "2027- Renal Revision Questions- 3.pdf-p33-Q316",
+                "Physiology/2027- Renal Revision Questions- 3.pdf — PDF pp. 32–33, Q316"
               ],
               "repetitionCount": 1,
               "text": "In a simplified renal physiology model, 80% of 180 L of daily glomerular filtrate is reabsorbed by the proximal tubule and descending limb together. What volume is reabsorbed by those segments per day?",
@@ -36897,12 +36901,13 @@
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p554-2018 / 2019 / 2020"
               ],
               "repetitionCount": 1,
-              "text": "Which volume status is a contraindication to conivaptan in a patient with hyponatremia?",
+              "text": "Why is conivaptan contraindicated in hypovolemic hyponatremia?",
               "explanation": "Conivaptan increases free-water excretion, which can worsen existing volume depletion.",
               "options": [
-                "Euvolemia",
-                "Hypovolemia",
-                "Hypervolemia"
+                "It increases collecting-duct water reabsorption.",
+                "It increases urinary free-water loss.",
+                "It blocks sodium reabsorption in the thick ascending limb.",
+                "It reduces renal perfusion by blocking angiotensin II."
               ],
               "correctIndex": 1
             },
@@ -42049,7 +42054,8 @@
               "lecture": 2,
               "sources": [
                 "💥Urogenital Assessment 1 MCQ.pdf-Q44",
-                "Past Exams/💥Urogenital Assessment 1 MCQ.pdf-Q107"
+                "Past Exams/💥Urogenital Assessment 1 MCQ.pdf-Q107",
+                "Past Exams/💥Urogenital Assessment 1 MCQ.pdf — PDF p. 10, Q44"
               ],
               "repetitionCount": 2,
               "text": "Explain the concept of glomerulotubular balance and how changes in peritubular capillary oncotic pressure maintain fractional reabsorption.",
@@ -42091,7 +42097,8 @@
               "lecture": 5,
               "sources": [
                 "practical 2018-2020.pdf-Q3",
-                "Past Exams/practical 2018-2020.pdf-Q195"
+                "Past Exams/practical 2018-2020.pdf-Q195",
+                "Past Exams/practical 2018-2020.pdf — PDF p. 11, Biochemistry Q3"
               ],
               "repetitionCount": 2,
               "text": "How can severe liver dysfunction lower blood urea nitrogen?",

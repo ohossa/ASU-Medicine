@@ -138,7 +138,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(checkAnswerCorrect(syphilis!, 1)).toBe(false);
 
     const conivaptan = findQuestionById('MUG3-CH106-PHAR-0504')?.question;
-    expect(conivaptan?.options?.[conivaptan.correctIndex!]).toBe('Hypovolemia');
+    expect(conivaptan?.options?.[conivaptan.correctIndex!]).toBe('It increases urinary free-water loss.');
     const ca1 = bank.chapters.find((chapter) => chapter.id === 106);
     expect(ca1?.examPeriod).toBe('ca-1');
     expect(ca1?.subjects.flatMap((subject) => subject.questions).some(
