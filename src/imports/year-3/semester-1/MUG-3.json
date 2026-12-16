@@ -3353,6 +3353,19 @@
               "modelAnswer": "The penis (specifically the corpora cavernosa and glans)."
             },
             {
+              "id": "MUG3-CH1-ANAT-0115",
+              "type": "essay",
+              "lecture": 12,
+              "sources": [
+                "Anatomy URO.pdf-Q4",
+                "Anatomy/Anatomy URO.pdf-Q115"
+              ],
+              "repetitionCount": 2,
+              "text": "Describe the structure and attachments of the clitoris.",
+              "explanation": "The crura are the paired roots that anchor the clitoris to the pubic arch. The glans lies at the distal end of the common body.",
+              "modelAnswer": "The paired corpora cavernosa form the clitoral body, which ends in the glans. Proximally, the two crura attach to the ischiopubic rami and are covered by the ischiocavernosus muscles."
+            },
+            {
               "id": "MUG3-CH1-ANAT-0117",
               "type": "essay",
               "lecture": 12,
@@ -3483,6 +3496,19 @@
               "modelAnswer": "Each uterine tube is about 10 cm long and lies within the medial four-fifths of the anterior (free) upper border of the broad ligament."
             },
             {
+              "id": "MUG3-CH1-ANAT-0133",
+              "type": "essay",
+              "lecture": 13,
+              "sources": [
+                "Anatomy URO.pdf-Q8",
+                "Anatomy/Anatomy URO.pdf-Q133"
+              ],
+              "repetitionCount": 2,
+              "text": "Where does the abdominal ostium of the uterine tube open?",
+              "explanation": "The open infundibulum lets the fimbriae guide the ovulated oocyte from the peritoneal cavity into the tube.",
+              "modelAnswer": "It opens from the infundibulum directly into the peritoneal cavity, near the ovary."
+            },
+            {
               "id": "MUG3-CH1-ANAT-0136",
               "type": "essay",
               "lecture": 13,
@@ -3496,6 +3522,19 @@
               "modelAnswer": "Infundibulum (with fimbriae), ampulla (longest and widest, usual site of fertilization), isthmus (narrow, thick-walled), and intramural (uterine) part."
             },
             {
+              "id": "MUG3-CH1-ANAT-0137",
+              "type": "essay",
+              "lecture": 13,
+              "sources": [
+                "Anatomy URO.pdf-Q12",
+                "Anatomy/Anatomy URO.pdf-Q137"
+              ],
+              "repetitionCount": 2,
+              "text": "What is the mesosalpinx, and which arteries anastomose within it?",
+              "explanation": "The anastomosis supplies the uterine tube from both the uterine and ovarian arterial systems.",
+              "modelAnswer": "The mesosalpinx is the part of the broad ligament that suspends the uterine tube. The tubal branches of the uterine and ovarian arteries anastomose within it."
+            },
+            {
               "id": "MUG3-CH1-ANAT-0138",
               "type": "essay",
               "lecture": 13,
@@ -3507,6 +3546,19 @@
               "text": "What is the arterial blood supply of the uterine tube?",
               "explanation": "Uterine and ovarian branches anastomose within the mesosalpinx along the length of the uterine tube.",
               "modelAnswer": "The medial two-thirds is supplied by tubal branches of the uterine artery, and the lateral one-third by branches of the ovarian artery."
+            },
+            {
+              "id": "MUG3-CH1-ANAT-0139",
+              "type": "essay",
+              "lecture": 13,
+              "sources": [
+                "Anatomy URO.pdf-Q14",
+                "Anatomy/Anatomy URO.pdf-Q139"
+              ],
+              "repetitionCount": 2,
+              "text": "In the course's anatomical description, which lymph nodes receive most lymph from the uterine tube, and which additional route can drain its uterine end?",
+              "explanation": "The main pathway accompanies the ovarian vessels. The additional inguinal pathway follows the round ligament through the inguinal canal.",
+              "modelAnswer": "Most lymph drains to lateral aortic and preaortic nodes. Lymph from the isthmus and uterotubal junction can follow the round ligament to superficial inguinal nodes."
             },
             {
               "id": "MUG3-CH1-ANAT-0143",
@@ -3611,6 +3663,19 @@
               "modelAnswer": "Uterine tube; round ligament of uterus and ovarian ligament; uterine and ovarian vessels; uterovaginal and ovarian autonomic plexuses; embryonic remnants (epoophoron, paroophoron, Gartner's duct); lymphatics; and extraperitoneal connective tissue (parametrium)."
             },
             {
+              "id": "MUG3-CH1-ANAT-0156",
+              "type": "essay",
+              "lecture": 13,
+              "sources": [
+                "Anatomy URO.pdf-Q31",
+                "Anatomy/Anatomy URO.pdf-Q156"
+              ],
+              "repetitionCount": 2,
+              "text": "Which pelvic floor structures and fascial ligaments provide support to the uterus?",
+              "explanation": "Levator ani supports the pelvic organs from below. The fascial attachments stabilize the cervix and upper vagina.",
+              "modelAnswer": "The levator ani muscles of the pelvic diaphragm and the perineal body support the pelvic organs. The cardinal (transverse cervical), uterosacral and pubocervical ligaments help maintain uterine and cervical position."
+            },
+            {
               "id": "MUG3-CH1-ANAT-0158",
               "type": "essay",
               "lecture": 13,
@@ -3673,6 +3738,19 @@
               "text": "List the arteries supplying the vagina.",
               "explanation": "The upper vagina shares uterine and vaginal branches, while the lower vagina receives middle rectal and internal pudendal twigs.",
               "modelAnswer": "Vaginal branches of the uterine artery and branches of the vaginal artery (which form anterior and posterior midline azygos arteries), plus branches from the middle rectal and internal pudendal arteries."
+            },
+            {
+              "id": "MUG3-CH1-ANAT-0165",
+              "type": "essay",
+              "lecture": 13,
+              "sources": [
+                "Anatomy URO.pdf-Q40",
+                "Anatomy/Anatomy URO.pdf-Q165"
+              ],
+              "repetitionCount": 2,
+              "text": "Describe the nerve supply of the upper and lower parts of the vagina.",
+              "explanation": "The pudendal nerve carries somatic sensation from the distal vagina, while the uterovaginal plexus supplies the upper vagina.",
+              "modelAnswer": "The upper vagina receives visceral innervation via the uterovaginal plexus of the inferior hypogastric plexus. The distal vagina receives somatic sensory innervation via branches of the pudendal nerve."
             },
             {
               "id": "MUG3-CH1-ANAT-0166",
@@ -3802,6 +3880,19 @@
               "text": "List the possible sites of a maldescended (ectopic) testis.",
               "explanation": "Unlike cryptorchidism, an ectopic testis deviates away from the normal inguinal-scrotal pathway and requires surgical orchidopexy to prevent trauma.",
               "modelAnswer": "Root of the penis, perineum, femoral triangle, or the opposite scrotal compartment (due to abnormal gubernacular tails)."
+            },
+            {
+              "id": "MUG3-CH1-ANAT-0181",
+              "type": "essay",
+              "lecture": 15,
+              "sources": [
+                "Anatomy URO.pdf-Q16",
+                "Anatomy/Anatomy URO.pdf-Q181"
+              ],
+              "repetitionCount": 2,
+              "text": "What embryological defect causes a congenital inguinal hernia?",
+              "explanation": "A patent processus vaginalis can transmit fluid as a communicating hydrocele. A communication large enough for abdominal contents allows an indirect inguinal hernia.",
+              "modelAnswer": "Failure of the processus vaginalis to obliterate (a wide-necked patent processus vaginalis), allowing abdominal contents to herniate into the inguinal canal/scrotum."
             },
             {
               "id": "MUG3-CH1-ANAT-0183",
@@ -12345,6 +12436,19 @@
               "modelAnswer": "ADH, aldosterone, ANF"
             },
             {
+              "id": "MUG3-CH2-HIST-0022",
+              "type": "essay",
+              "lecture": 4,
+              "sources": [
+                "Histology URO.pdf-Q22",
+                "Histology/Histology URO.pdf-Q22"
+              ],
+              "repetitionCount": 2,
+              "text": "Why is only a fraction of the plasma entering glomerular capillaries filtered into Bowman space?",
+              "explanation": "Filtration concentrates plasma proteins, so oncotic pressure rises along the glomerular capillary and opposes further filtration.",
+              "modelAnswer": "Glomerular capillary hydrostatic pressure drives filtration. Pressure in Bowman space and the oncotic pressure of plasma oppose it. Oncotic pressure rises along the capillary as water is filtered and most plasma proteins remain. Together with the filtration coefficient and renal plasma flow, these forces determine the filtration fraction, normally about 20%."
+            },
+            {
               "id": "MUG3-CH2-HIST-0026",
               "type": "essay",
               "lecture": 5,
@@ -12387,6 +12491,19 @@
                 "Secretes testosterone directly into the testicular veins"
               ],
               "correctIndex": 0
+            },
+            {
+              "id": "MUG3-CH2-HIST-0051",
+              "type": "essay",
+              "lecture": 6,
+              "sources": [
+                "Histology URO.pdf-Q4"
+              ],
+              "repetitionCount": 1,
+              "text": "Which barrier limits the entry of circulating antibodies into the adluminal compartment of seminiferous tubules, and how is it formed?",
+              "explanation": "Sertoli cell tight junctions help shield developing germ cells in the adluminal compartment from circulating antibodies.",
+              "modelAnswer": "The blood–testis barrier is formed by tight junctions between adjacent Sertoli cells near the basal lamina. It separates the basal and adluminal compartments.",
+              "topic": "Histology of Testis & Spermatogenesis"
             },
             {
               "id": "MUG3-CH2-HIST-0056",
@@ -12639,6 +12756,29 @@
                 "Possesses a narrow, stellate lumen"
               ],
               "correctIndex": 2
+            },
+            {
+              "id": "MUG3-CH2-HIST-0170",
+              "type": "mcq",
+              "lecture": 4,
+              "sources": [
+                "Q.pdf-p1-Q1",
+                "renal mcq histology.pdf-p4-Q26",
+                "Histology/renal mcq histology.pdf-Q26",
+                "Histology/Q.pdf-Q1",
+                "Histology Department Renal MCQ Pool (Dr. Hegazy)"
+              ],
+              "repetitionCount": 4,
+              "text": "The juxtaglomerular cells are formed of:",
+              "explanation": "Renin-producing granular cells are modified vascular smooth muscle cells found mainly in the wall of the afferent arteriole.",
+              "options": [
+                "Podocytes.",
+                "Modified smooth muscles mainly in afferent arteriole.",
+                "Intraglomerular mesangial cells.",
+                "Principal cells.",
+                "Lacis cells"
+              ],
+              "correctIndex": 1
             },
             {
               "id": "MUG3-CH2-HIST-0171",
@@ -13376,6 +13516,25 @@
               "correctIndex": 0
             },
             {
+              "id": "MUG3-CH2-HIST-0335",
+              "type": "mcq",
+              "lecture": 6,
+              "sources": [
+                "Histology/Male histo mcq.pdf-Page5"
+              ],
+              "repetitionCount": 1,
+              "text": "An 8-year-old boy develops facial hair and enlargement of the external genitalia. His testosterone is elevated. A testosterone-secreting testicular tumor most likely arises from which cells?",
+              "explanation": "Leydig cells in the testicular interstitium produce testosterone. A Leydig cell tumor can cause early virilization.",
+              "options": [
+                "Chief cells",
+                "Follicular cells",
+                "Granulosa cells",
+                "Leydig cells",
+                "Sertoli cells"
+              ],
+              "correctIndex": 3
+            },
+            {
               "id": "MUG3-CH2-HIST-0336",
               "type": "mcq",
               "lecture": 6,
@@ -13447,6 +13606,42 @@
                 "Cilia"
               ],
               "correctIndex": 0
+            },
+            {
+              "id": "MUG3-CH2-HIST-0340",
+              "type": "mcq",
+              "lecture": 6,
+              "sources": [
+                "Histology/Male histo mcq.pdf-Page10"
+              ],
+              "repetitionCount": 1,
+              "text": "Which statement describes a function of mature Sertoli cells?",
+              "explanation": "Mature Sertoli cells nourish developing germ cells. Tight junctions between adjacent Sertoli cells form the blood–testis barrier.",
+              "options": [
+                "They divide during each wave of spermatogenesis.",
+                "They pair one-to-one with developing germ cells.",
+                "They lack junctions with neighboring Sertoli cells.",
+                "They support and nourish developing germ cells."
+              ],
+              "correctIndex": 3
+            },
+            {
+              "id": "MUG3-CH2-HIST-0341",
+              "type": "mcq",
+              "lecture": 6,
+              "sources": [
+                "Histology/Male histo mcq.pdf-Page11"
+              ],
+              "repetitionCount": 1,
+              "text": "Which sequence correctly orders germ cell differentiation in the seminiferous tubules?",
+              "explanation": "Spermatocytes complete meiosis to form haploid spermatids. Spermatids then mature into spermatozoa through spermiogenesis.",
+              "options": [
+                "Round spermatids → spermatozoa → spermatocytes → spermatogonia",
+                "Spermatocytes → round spermatids → spermatozoa → spermatogonia",
+                "Spermatogonia → spermatocytes → round spermatids → spermatozoa",
+                "Spermatogonia → spermatocytes → spermatozoa → round spermatids"
+              ],
+              "correctIndex": 2
             },
             {
               "id": "MUG3-CH2-HIST-0344",
@@ -18440,6 +18635,26 @@
               "topic": "Loop of Henle & Countercurrent Mechanism"
             },
             {
+              "id": "MUG3-CH3-PHYS-2383",
+              "type": "mcq",
+              "lecture": 7,
+              "sources": [
+                "2027- Renal Revision Questions- 2.pdf-p21-Q9"
+              ],
+              "repetitionCount": 1,
+              "text": "Which nephron cells adjust urinary potassium excretion by secreting potassium into the tubular lumen?",
+              "explanation": "Principal cells secrete potassium through apical channels. Aldosterone and distal sodium delivery help regulate this secretion.",
+              "options": [
+                "Proximal tubular epithelial cells",
+                "Principal cells in the aldosterone-sensitive distal nephron",
+                "Macula densa cells",
+                "Podocytes",
+                "Cells of the thin descending limb"
+              ],
+              "correctIndex": 1,
+              "topic": "Potassium, Calcium & Phosphate Homeostasis"
+            },
+            {
               "id": "MUG3-CH3-PHYS-2384",
               "type": "mcq",
               "lecture": 3,
@@ -18813,6 +19028,25 @@
                 "1000 mL/min"
               ],
               "correctIndex": 2
+            },
+            {
+              "id": "MUG3-CH3-PHYS-2457",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "2027- Renal Revision Questions- 2.pdf-p46-Q179"
+              ],
+              "repetitionCount": 1,
+              "text": "Which ratio estimates filtration fraction from clearance measurements?",
+              "explanation": "Inulin clearance measures GFR. PAH clearance estimates effective renal plasma flow, so the ratio approximates filtration fraction.",
+              "options": [
+                "Creatinine clearance ÷ urea clearance",
+                "Inulin clearance ÷ PAH clearance",
+                "PAH clearance ÷ inulin clearance",
+                "Glucose clearance ÷ inulin clearance",
+                "Urea clearance ÷ PAH clearance"
+              ],
+              "correctIndex": 1
             },
             {
               "id": "MUG3-CH3-PHYS-2461",
@@ -19328,6 +19562,26 @@
                 "2 L/day"
               ],
               "correctIndex": 0,
+              "topic": "Urine Concentration & Dilution"
+            },
+            {
+              "id": "MUG3-CH3-PHYS-2667",
+              "type": "mcq",
+              "lecture": 4,
+              "sources": [
+                "2027- Renal Revision Questions- 3.pdf-p1-Q4"
+              ],
+              "repetitionCount": 1,
+              "text": "A person filters 180 L of water and excretes 1.5 L of urine per day. Approximately what percentage of the filtered water is reabsorbed?",
+              "explanation": "The kidneys reabsorb 178.5 of the 180 L filtered. Dividing 178.5 by 180 gives about 99.2%.",
+              "options": [
+                "65 %",
+                "80 %",
+                "90 %",
+                "99.2 %",
+                "99.99 %"
+              ],
+              "correctIndex": 3,
               "topic": "Urine Concentration & Dilution"
             },
             {
@@ -20002,6 +20256,25 @@
                 "900 mOsm/L",
                 "1400 mOsm/L",
                 "50 mOsm/L"
+              ],
+              "correctIndex": 3
+            },
+            {
+              "id": "MUG3-CH3-PHYS-2772",
+              "type": "mcq",
+              "lecture": 4,
+              "sources": [
+                "2027- Renal Revision Questions- 3.pdf-p33-Q316"
+              ],
+              "repetitionCount": 1,
+              "text": "In a simplified renal physiology model, 80% of 180 L of daily glomerular filtrate is reabsorbed by the proximal tubule and descending limb together. What volume is reabsorbed by those segments per day?",
+              "explanation": "Multiply 180 L/day by the stated fraction of 0.80 to obtain 144 L/day.",
+              "options": [
+                "36 L/day",
+                "72 L/day",
+                "108 L/day",
+                "144 L/day",
+                "170 L/day"
               ],
               "correctIndex": 3
             },
@@ -26556,6 +26829,22 @@
               "text": "State the recommended infusion duration and dosing for intravenous bisphosphonates (e.g., zoledronic acid and pamidronate) in the emergency management of severe hypercalcemia of malignancy:",
               "explanation": "In severe hypercalcemia of malignancy, zoledronic acid 4 mg is infused IV over at least 15 minutes (or pamidronate 60-90 mg IV over 2 hours) alongside hydration to inhibit osteoclastic bone resorption within 2-4 days while limiting nephrotoxicity.",
               "modelAnswer": "1. Zoledronic Acid: 4 mg diluted in 100 mL normal saline or 5% dextrose, infused intravenously over at least 15 minutes (rapid bolus is contraindicated due to risk of acute renal tubular necrosis and renal failure).\n2. Pamidronate: 60 to 90 mg infused intravenously over 2 to 4 hours."
+            },
+            {
+              "id": "MUG3-CH6-PHAR-0334",
+              "type": "truefalse",
+              "lecture": 5,
+              "sources": [
+                "Pharmacology/MCQs urogenital qesm.pdf-p2-Item1"
+              ],
+              "repetitionCount": 1,
+              "text": "Uncomplicated primary syphilis in a person with HIV is treated with a single intramuscular dose of benzathine penicillin G.",
+              "explanation": "HIV status alone does not change the regimen for uncomplicated primary syphilis. The recommended dose is 2.4 million units of benzathine penicillin G intramuscularly once.",
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctIndex": 0
             },
             {
               "id": "MUG3-CH6-PHAR-0354",
@@ -36601,6 +36890,23 @@
               "correctIndex": 1
             },
             {
+              "id": "MUG3-CH106-PHAR-0504",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p554-2018 / 2019 / 2020"
+              ],
+              "repetitionCount": 1,
+              "text": "Which volume status is a contraindication to conivaptan in a patient with hyponatremia?",
+              "explanation": "Conivaptan increases free-water excretion, which can worsen existing volume depletion.",
+              "options": [
+                "Euvolemia",
+                "Hypovolemia",
+                "Hypervolemia"
+              ],
+              "correctIndex": 1
+            },
+            {
               "id": "MUG3-CH106-PHAR-0505",
               "type": "mcq",
               "lecture": 1,
@@ -41738,6 +42044,20 @@
               "topic": "Loop of Henle & Countercurrent Mechanism"
             },
             {
+              "id": "MUG3-CH103-PHYS-0099",
+              "type": "essay",
+              "lecture": 2,
+              "sources": [
+                "💥Urogenital Assessment 1 MCQ.pdf-Q44",
+                "Past Exams/💥Urogenital Assessment 1 MCQ.pdf-Q107"
+              ],
+              "repetitionCount": 2,
+              "text": "Explain the concept of glomerulotubular balance and how changes in peritubular capillary oncotic pressure maintain fractional reabsorption.",
+              "explanation": "Filtration fraction is GFR divided by renal plasma flow. A rise in GFR raises peritubular oncotic pressure through this mechanism only if the filtration fraction rises.",
+              "modelAnswer": "The proximal tubule tends to reabsorb a nearly constant fraction of the filtered sodium and water. If the filtration fraction rises, the filtrate removes more water relative to renal plasma flow. The retained proteins raise efferent and peritubular capillary oncotic pressure, which favors uptake from the interstitium and helps sustain proximal reabsorption.",
+              "topic": "Tubular Reabsorption & Secretion Mechanisms"
+            },
+            {
               "id": "MUG3-CH203-PHYS-0027",
               "type": "essay",
               "lecture": 1,
@@ -41764,6 +42084,20 @@
               "explanation": "During prolonged fasting and metabolic acidosis, the renal cortex upregulates PEPCK and glutaminase to synthesize glucose from glutamine and lactate. This renal gluconeogenesis contributes up to half of systemic glucose while simultaneously generating ammonium and new bicarbonate.",
               "modelAnswer": "1. Renal Gluconeogenic Capacity:\n- While the liver is the primary site of gluconeogenesis during short-term fasting, the renal cortex (specifically proximal convoluted tubule cells) possesses the complete enzymatic machinery for gluconeogenesis, including glucose-6-phosphatase, fructose-1,6-bisphosphatase, and phosphoenolpyruvate carboxykinase (PEPCK).\n\n2. Role in Prolonged Fasting & Starvation (>48 hours):\n- During prolonged fasting or starvation, hepatic glycogen stores are exhausted, and hepatic gluconeogenesis slows to conserve amino acids.\n- Renal gluconeogenesis increases progressively, contributing up to 40 to 50% of total endogenous glucose production.\n- Primary substrates utilized by the kidney include glutamine, glycerol, and lactate.\n\n3. Dual Role in Metabolic Acidosis:\n- Systemic acidosis strongly induces renal cortical PEPCK and glutaminase gene transcription.\n- Proximal tubular cells take up circulating glutamine and metabolize it into alpha-ketoglutarate, which enters the gluconeogenic pathway to synthesize glucose.\n- In this process, the deamination of glutamine generates ammonium (NH_4^+) for acid excretion and bicarbonate (HCO_3^-) to restore systemic buffer reserves.\n- Thus, renal gluconeogenesis uniquely couples systemic glucose production with acid-base homeostasis.",
               "topic": "Renal Mechanisms in Acid-Base Balance"
+            },
+            {
+              "id": "MUG3-CH203-PHYS-0066",
+              "type": "essay",
+              "lecture": 5,
+              "sources": [
+                "practical 2018-2020.pdf-Q3",
+                "Past Exams/practical 2018-2020.pdf-Q195"
+              ],
+              "repetitionCount": 2,
+              "text": "How can severe liver dysfunction lower blood urea nitrogen?",
+              "explanation": "Blood urea nitrogen reflects both hepatic urea production and renal clearance. Reduced production can lower it even if clearance is preserved.",
+              "modelAnswer": "The liver normally converts nitrogen from amino acid metabolism into urea. Severe hepatocyte dysfunction can reduce urea synthesis and lower blood urea nitrogen. Concurrent factors such as reduced kidney function or gastrointestinal bleeding can raise the measured concentration.",
+              "topic": "Renal Regulation of Extracellular Volume & Osmolarity"
             },
             {
               "id": "MUG3-CH203-PHYS-0089",

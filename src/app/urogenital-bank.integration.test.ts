@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(2501);
+    expect(rawQuestions.length).toBe(2522);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -111,8 +111,8 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       0,
     );
 
-    expect(practiceCount).toBe(1780);
-    expect(pastCount).toBe(721);
+    expect(practiceCount).toBe(1798);
+    expect(pastCount).toBe(724);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
 
@@ -125,6 +125,25 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
         }
       }
     }
+  });
+
+  it('loads restored practice and past-exam versions with the reviewed keys and rubric', async () => {
+    await ensureDataLoaded();
+    const filtration = findQuestionById('MUG3-CH2-HIST-0022')?.question;
+    expect(filtration?.modelAnswer).toContain('Oncotic pressure rises along the capillary');
+
+    const syphilis = findQuestionById('MUG3-CH6-PHAR-0334')?.question;
+    expect(syphilis).toMatchObject({ type: 'truefalse', correctIndex: 0 });
+    expect(checkAnswerCorrect(syphilis!, 0)).toBe(true);
+    expect(checkAnswerCorrect(syphilis!, 1)).toBe(false);
+
+    const conivaptan = findQuestionById('MUG3-CH106-PHAR-0504')?.question;
+    expect(conivaptan?.options?.[conivaptan.correctIndex!]).toBe('Hypovolemia');
+    const ca1 = bank.chapters.find((chapter) => chapter.id === 106);
+    expect(ca1?.examPeriod).toBe('ca-1');
+    expect(ca1?.subjects.flatMap((subject) => subject.questions).some(
+      (question) => question.id === 'MUG3-CH106-PHAR-0504',
+    )).toBe(true);
   });
 
   it('keeps unresolved review holds out of the student bank', () => {
