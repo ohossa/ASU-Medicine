@@ -44,22 +44,22 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     expect(chapterCounts[103]).toBe(136); // Physiology (misplaced micro & BPH questions relocated and duplicate merged)
     expect(chapterCounts[104]).toBe(52);  // Biochemistry
     expect(chapterCounts[105]).toBe(32);  // Pathology (drug injury recall moved to CA2 Clinical)
-    expect(chapterCounts[106]).toBe(33);  // Pharmacology
+    expect(chapterCounts[106]).toBe(32);  // Pharmacology
     expect(chapterCounts[107]).toBe(0);   // Microbiology (0 in CA-1, all moved to CA-2)
     expect(chapterCounts[108]).toBe(0);   // Parasitology
 
     const totalCa1 = Object.values(chapterCounts).reduce((a, b) => a + b, 0);
-    expect(totalCa1).toBe(338); // Fully deduplicated CA-1 questions (zero micro)
+    expect(totalCa1).toBe(337); // Fully deduplicated CA-1 questions (zero micro)
   });
 
   const pdfAnchoredQuestions = ca1Chapters.flatMap((c) =>
     c.subjects.flatMap((s) => s.questions.filter((q) => q.sources?.some((src) => src.includes('Urogenital Past Exams- Assessment 1.pdf')))),
   );
 
-  it('verifies 266 unique past exam questions anchored to Assessment 1 PDF are present in CA-1', () => {
-    expect(pdfAnchoredQuestions.length).toBe(266);
+  it('verifies 265 unique past exam questions anchored to Assessment 1 PDF are present in CA-1', () => {
+    expect(pdfAnchoredQuestions.length).toBe(265);
     const ids = pdfAnchoredQuestions.map((q) => q.id);
-    expect(new Set(ids).size).toBe(266);
+    expect(new Set(ids).size).toBe(265);
 
     for (const q of pdfAnchoredQuestions) {
       expect(q.id).toMatch(/^MUG3-CH\d+-[A-Z]{4}-\d{4}$/);

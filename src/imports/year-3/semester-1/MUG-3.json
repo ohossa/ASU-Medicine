@@ -36894,24 +36894,6 @@
               "correctIndex": 1
             },
             {
-              "id": "MUG3-CH106-PHAR-0504",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p554-2018 / 2019 / 2020"
-              ],
-              "repetitionCount": 1,
-              "text": "Why is conivaptan contraindicated in hypovolemic hyponatremia?",
-              "explanation": "Conivaptan increases free-water excretion, which can worsen existing volume depletion.",
-              "options": [
-                "It increases collecting-duct water reabsorption.",
-                "It increases urinary free-water loss.",
-                "It blocks sodium reabsorption in the thick ascending limb.",
-                "It reduces renal perfusion by blocking angiotensin II."
-              ],
-              "correctIndex": 1
-            },
-            {
               "id": "MUG3-CH106-PHAR-0505",
               "type": "mcq",
               "lecture": 1,
@@ -42092,21 +42074,6 @@
               "topic": "Renal Mechanisms in Acid-Base Balance"
             },
             {
-              "id": "MUG3-CH203-PHYS-0066",
-              "type": "essay",
-              "lecture": 5,
-              "sources": [
-                "practical 2018-2020.pdf-Q3",
-                "Past Exams/practical 2018-2020.pdf-Q195",
-                "Past Exams/practical 2018-2020.pdf — PDF p. 11, Biochemistry Q3"
-              ],
-              "repetitionCount": 2,
-              "text": "How can severe liver dysfunction lower blood urea nitrogen?",
-              "explanation": "Blood urea nitrogen reflects both hepatic urea production and renal clearance. Reduced production can lower it even if clearance is preserved.",
-              "modelAnswer": "The liver normally converts nitrogen from amino acid metabolism into urea. Severe hepatocyte dysfunction can reduce urea synthesis and lower blood urea nitrogen. Concurrent factors such as reduced kidney function or gastrointestinal bleeding can raise the measured concentration.",
-              "topic": "Renal Regulation of Extracellular Volume & Osmolarity"
-            },
-            {
               "id": "MUG3-CH203-PHYS-0089",
               "type": "essay",
               "lecture": 1,
@@ -42354,6 +42321,21 @@
               ],
               "correctIndex": 0,
               "topic": "Biosynthesis & Metabolism of Steroid Hormones"
+            },
+            {
+              "id": "MUG3-CH203-PHYS-0066",
+              "type": "essay",
+              "lecture": 3,
+              "sources": [
+                "practical 2018-2020.pdf-Q3",
+                "Past Exams/practical 2018-2020.pdf-Q195",
+                "Past Exams/practical 2018-2020.pdf — PDF p. 11, Biochemistry Q3"
+              ],
+              "repetitionCount": 2,
+              "text": "How can severe liver dysfunction lower blood urea nitrogen?",
+              "explanation": "Blood urea nitrogen reflects both hepatic urea production and renal clearance. Reduced production can lower it even if clearance is preserved.",
+              "modelAnswer": "The liver normally converts nitrogen from amino acid metabolism into urea. Severe hepatocyte dysfunction can reduce urea synthesis and lower blood urea nitrogen. Concurrent factors such as reduced kidney function or gastrointestinal bleeding can raise the measured concentration.",
+              "topic": "Renal Regulation of Extracellular Volume & Osmolarity"
             }
           ]
         },
@@ -44548,6 +44530,24 @@
               "text": "Explain why phosphodiesterase-5 (PDE-5) inhibitors (such as sildenafil and tadalafil) are absolutely contraindicated with organic nitrates.",
               "explanation": "Co-administration of organic nitrates (NO donors raising cGMP synthesis) and PDE-5 inhibitors (blocking cGMP degradation) synergistically accumulates vascular smooth muscle cGMP, causing profound, refractory systemic hypotension and fatal cardiovascular collapse.",
               "modelAnswer": "1. Absolute Contraindication:\n- PDE-5 inhibitors (e.g., Sildenafil, Tadalafil, Vardenafil) are strictly contraindicated in patients taking organic nitrates (such as Nitroglycerin, Isosorbide dinitrate, Isosorbide mononitrate) or soluble guanylyl cyclase stimulators (Riociguat).\n\n2. Pharmacodynamic Mechanism of Lethal Interaction:\n- Nitrate Mechanism: Organic nitrates donate exogenous nitric oxide (NO), which stimulates vascular soluble guanylyl cyclase to convert GTP to cyclic guanosine monophosphate (cGMP).\n- PDE-5 Inhibitor Mechanism: PDE-5 inhibitors competitively block the phosphodiesterase-5 enzyme that degrades cGMP into 5'-GMP.\n- Synergistic Amplification: Co-administration produces a massive, unchecked accumulation of intracellular cGMP in vascular smooth muscle cells.\n- Clinical Consequence: This causes profound, generalized vascular smooth muscle relaxation, resulting in catastrophic, refractory systemic hypotension, severe coronary hypoperfusion, myocardial infarction, and fatal cardiovascular collapse.\n\n3. Mandatory Safety Washout Periods:\n- After taking sildenafil or vardenafil: At least 24 hours must elapse before administering nitrates.\n- After taking tadalafil (due to its prolonged half-life of 17.5 hours): At least 48 hours must elapse before nitrates can be considered in emergency cardiac settings."
+            },
+            {
+              "id": "MUG3-CH106-PHAR-0504",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p554-2018 / 2019 / 2020"
+              ],
+              "repetitionCount": 1,
+              "text": "Why is conivaptan contraindicated in hypovolemic hyponatremia?",
+              "explanation": "Conivaptan increases free-water excretion, which can worsen existing volume depletion.",
+              "options": [
+                "It increases collecting-duct water reabsorption.",
+                "It increases urinary free-water loss.",
+                "It blocks sodium reabsorption in the thick ascending limb.",
+                "It reduces renal perfusion by blocking angiotensin II."
+              ],
+              "correctIndex": 1
             }
           ]
         },

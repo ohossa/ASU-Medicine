@@ -137,13 +137,16 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(checkAnswerCorrect(syphilis!, 0)).toBe(true);
     expect(checkAnswerCorrect(syphilis!, 1)).toBe(false);
 
-    const conivaptan = findQuestionById('MUG3-CH106-PHAR-0504')?.question;
-    expect(conivaptan?.options?.[conivaptan.correctIndex!]).toBe('It increases urinary free-water loss.');
-    const ca1 = bank.chapters.find((chapter) => chapter.id === 106);
-    expect(ca1?.examPeriod).toBe('ca-1');
-    expect(ca1?.subjects.flatMap((subject) => subject.questions).some(
-      (question) => question.id === 'MUG3-CH106-PHAR-0504',
-    )).toBe(true);
+    const conivaptan = findQuestionById('MUG3-CH106-PHAR-0504');
+    const question = conivaptan?.question;
+    expect(question?.options?.[question.correctIndex!]).toBe('It increases urinary free-water loss.');
+    expect(conivaptan?.chapter.id).toBe(301);
+    expect(conivaptan?.subjectName).toBe('Pharmacology');
+
+    const bun = findQuestionById('MUG3-CH203-PHYS-0066');
+    expect(bun?.chapter.id).toBe(301);
+    expect(bun?.subjectName).toBe('Biochemistry');
+    expect(bun?.question.lecture).toBe(3);
   });
 
   it('keeps unresolved review holds out of the student bank', () => {
