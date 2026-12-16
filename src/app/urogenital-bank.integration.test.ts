@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(2848);
+    expect(rawQuestions.length).toBe(2501);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -111,8 +111,8 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       0,
     );
 
-    expect(practiceCount).toBe(1957);
-    expect(pastCount).toBe(891);
+    expect(practiceCount).toBe(1780);
+    expect(pastCount).toBe(721);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
 
@@ -124,6 +124,18 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
           expect(q.lecture).toBeLessThanOrEqual(subject.lectureCount);
         }
       }
+    }
+  });
+
+  it('keeps unresolved review holds out of the student bank', () => {
+    for (const id of [
+      'MUG3-CH1-ANAT-0055',
+      'MUG3-CH6-PHAR-0603',
+      'MUG3-CH105-PATH-0056',
+      'MUG3-CH205-PATH-0077',
+    ]) {
+      expect(rawQuestions.some((question) => question.id === id)).toBe(false);
+      expect(findQuestionById(id)).toBeNull();
     }
   });
 
