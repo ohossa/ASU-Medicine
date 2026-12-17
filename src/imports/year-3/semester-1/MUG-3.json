@@ -7776,6 +7776,25 @@
               "modelAnswer": "Arterial supply comes from the external pudendal branches of the femoral artery, posterior scrotal branches of the internal pudendal artery, and the cremasteric branch of the inferior epigastric artery. The ilioinguinal nerve and genital branch of the genitofemoral nerve supply the anterior skin. Posteriorly, the posterior scrotal branches of the pudendal nerve and the perineal branch of the posterior femoral cutaneous nerve supply the skin."
             },
             {
+              "id": "MUG3-CH1-ANAT-0718",
+              "type": "mcq",
+              "lecture": 10,
+              "sources": [
+                "Anatomy/anatomy MCQs 1.pdf, PDF p. 2 Q8",
+                "Anatomy/anatomy MCQs 1.pdf, PDF p. 3 Q8"
+              ],
+              "repetitionCount": 1,
+              "text": "Which branches of the femoral artery contribute to the blood supply of the penile skin?",
+              "explanation": "External pudendal branches from the femoral artery contribute to cutaneous supply. The internal pudendal artery provides the main supply to the erectile tissues.",
+              "options": [
+                "Superficial epigastric arteries",
+                "External pudendal arteries",
+                "Superficial circumflex iliac arteries",
+                "Lateral circumflex femoral arteries"
+              ],
+              "correctIndex": 1
+            },
+            {
               "id": "MUG3-CH1-ANAT-0950",
               "type": "essay",
               "lecture": 3,
@@ -15619,6 +15638,24 @@
               "text": "Distinguish a renal lobe from a renal lobule by naming the structures that make up each.",
               "explanation": "A lobe is organized around a medullary pyramid, whereas a lobule is organized around a medullary ray in the cortex.",
               "modelAnswer": "A renal lobe consists of one medullary pyramid and its associated cortex. A renal lobule consists of a central medullary ray and the adjacent cortical labyrinth."
+            },
+            {
+              "id": "MUG3-CH2-HIST-0382",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Histology/Renal Histo Mcq.pdf, PDF p. 5 Q26"
+              ],
+              "repetitionCount": 1,
+              "text": "Where is the subpodocyte space in the renal glomerulus?",
+              "explanation": "This is a small urinary compartment beneath the podocyte body and its major processes. The foot processes anchor the podocyte to the glomerular basement membrane.",
+              "options": [
+                "Between endothelial cells and the glomerular basement membrane",
+                "Between the parietal capsule and the surrounding interstitium",
+                "Between the glomerular endothelial cells and circulating blood",
+                "Between the underside of a podocyte cell body and the underlying filtration surface"
+              ],
+              "correctIndex": 3
             }
           ]
         }
@@ -25962,6 +25999,24 @@
               ],
               "correctIndex": 0,
               "explanation": "Mature cystic teratoma (dermoid cyst) is a benign germ cell tumor composed of well-differentiated tissues derived from all three germ cell layers (ectoderm, mesoderm, endoderm), characteristically containing hair, sebaceous material, teeth, and keratinaceous debris."
+            },
+            {
+              "id": "MUG3-CH5-PATH-4090",
+              "type": "mcq",
+              "lecture": 13,
+              "sources": [
+                "Pathology/Urogenital Module - MCQ and CASES in Pathology - Dr. Thanaa Helal.pdf, PDF p. 35 Q1493"
+              ],
+              "repetitionCount": 1,
+              "text": "Which interpretation is most accurate when psammoma bodies are seen in an ovarian serous tumor?",
+              "options": [
+                "They establish stromal invasion.",
+                "They identify a benign cystadenoma.",
+                "They can occur in benign and malignant serous tumors.",
+                "They distinguish low-grade from high-grade serous carcinoma."
+              ],
+              "correctIndex": 2,
+              "explanation": "These laminated calcifications can occur in benign and malignant serous lesions. Assess the architecture, cytology and evidence of invasion to classify the tumor."
             },
             {
               "id": "MUG3-CH5-PATH-4094",
