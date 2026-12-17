@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(2557);
+    expect(rawQuestions.length).toBe(2560);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -111,7 +111,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       0,
     );
 
-    expect(practiceCount).toBe(1832);
+    expect(practiceCount).toBe(1835);
     expect(pastCount).toBe(725);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
@@ -158,6 +158,30 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(checkAnswerCorrect(question!, 0)).toBe(false);
     expect(landmark?.chapter.id).toBe(1);
     expect(findQuestionById('MUG3-CH1-ANAT-0828')).toBeNull();
+  });
+
+  it('loads the restored anatomy and histology questions in their reviewed topics', async () => {
+    await ensureDataLoaded();
+    const reviewed = [
+      ['MUG3-CH1-ANAT-0748', 1, 12, 'The number varies. Direct studies commonly report 5–9 openings.'],
+      ['MUG3-CH2-HIST-0546', 2, 4, 'Gap junctions'],
+    ] as const;
+    for (const [id, chapterId, lecture, answer] of reviewed) {
+      const found = findQuestionById(id);
+      expect(found?.chapter.id).toBe(chapterId);
+      expect(found?.question.lecture).toBe(lecture);
+      const question = found!.question;
+      expect(question.options?.[question.correctIndex!]).toBe(answer);
+      for (const index of question.options!.keys()) {
+        expect(checkAnswerCorrect(question, index)).toBe(index === question.correctIndex);
+      }
+    }
+    const anomaly = findQuestionById('MUG3-CH1-ANAT-0521');
+    expect(anomaly?.chapter.id).toBe(1);
+    expect(anomaly?.question).toMatchObject({ type: 'essay', lecture: 15 });
+    expect(anomaly?.question.modelAnswer).toBe(
+      'Bicornuate uterus results from incomplete fusion of the paired Müllerian ducts. In septate uterus the ducts fuse, but the intervening septum is incompletely resorbed.',
+    );
   });
 
   it('keeps unresolved review holds out of the student bank', () => {

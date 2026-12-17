@@ -3957,6 +3957,18 @@
               "modelAnswer": "A retractile testis can be brought into the scrotum without tension and stays there at least temporarily after release. Recheck its position regularly, typically yearly until puberty, to detect secondary ascent."
             },
             {
+              "id": "MUG3-CH1-ANAT-0521",
+              "type": "essay",
+              "lecture": 15,
+              "sources": [
+                "Anatomy/Anatomy URO.pdf, PDF p. 20 Q25"
+              ],
+              "repetitionCount": 1,
+              "text": "How do the developmental mechanisms of a bicornuate uterus and a septate uterus differ?",
+              "explanation": "Incomplete fusion affects the outer fundal contour. Incomplete septal resorption leaves a partition inside the uterine cavity.",
+              "modelAnswer": "Bicornuate uterus results from incomplete fusion of the paired Müllerian ducts. In septate uterus the ducts fuse, but the intervening septum is incompletely resorbed."
+            },
+            {
               "id": "MUG3-CH1-ANAT-0195",
               "type": "essay",
               "lecture": 6,
@@ -6865,6 +6877,24 @@
               "text": "Name the main nerves carrying cutaneous sensation from the labia and clitoris.",
               "explanation": "The anterior labial skin receives inguinal nerve branches. Pudendal branches supply the posterior labia and clitoris.",
               "modelAnswer": "The ilioinguinal nerve and genital branch of the genitofemoral nerve contribute anteriorly. Posteriorly, the posterior labial branches of the pudendal nerve and the perineal branch of the posterior femoral cutaneous nerve contribute. The dorsal nerve of the clitoris, a pudendal branch, carries clitoral sensation."
+            },
+            {
+              "id": "MUG3-CH1-ANAT-0748",
+              "type": "mcq",
+              "lecture": 12,
+              "sources": [
+                "Anatomy/anatomy MCQs 1.pdf, PDF p. 10 Q40"
+              ],
+              "repetitionCount": 1,
+              "text": "Which statement best describes the number of lactiferous duct openings on the surface of the human nipple?",
+              "explanation": "Lactiferous ducts carry milk to the nipple surface. The number of openings varies between nipples.",
+              "options": [
+                "Each nipple has the same number of duct openings.",
+                "There are usually more than 20 visible duct openings.",
+                "The number varies. Direct studies commonly report 5–9 openings.",
+                "The number equals the total number of terminal duct lobular units."
+              ],
+              "correctIndex": 2
             },
             {
               "id": "MUG3-CH1-ANAT-0758",
@@ -15230,6 +15260,24 @@
               "text": "Give reason: Macula densa cells lack a continuous basement membrane beneath their basal surface:",
               "explanation": "Absence or extreme thinness of the basement membrane beneath macula densa cells lets basal cell processes contact lacis and juxtaglomerular cells directly for rapid paracrine tubuloglomerular feedback and renin regulation.",
               "modelAnswer": "Macula densa cells lack a continuous basal lamina so that their basal cytoplasmic processes can make immediate, direct intercellular contacts and gap junctions with the adjacent extraglomerular mesangial (lacis) cells and juxtaglomerular cells. This intimate anatomical arrangement eliminates physical diffusion barriers, allowing rapid paracrine and gap-junction transmission of signaling molecules (ATP, adenosine, nitric oxide, and prostaglandins) in response to changes in luminal NaCl delivery to execute tubuloglomerular feedback and regulate renin release."
+            },
+            {
+              "id": "MUG3-CH2-HIST-0546",
+              "type": "mcq",
+              "lecture": 4,
+              "sources": [
+                "Histology/renal mcq histology.pdf, PDF p. 4 Q21"
+              ],
+              "repetitionCount": 2,
+              "text": "Which junctions allow small signaling molecules to pass directly between neighboring renin-producing juxtaglomerular cells?",
+              "explanation": "Gap junction channels built from connexins connect the cytoplasm of neighboring cells, allowing small molecules and ions to pass directly between them.",
+              "options": [
+                "Gap junctions",
+                "Tight junctions",
+                "Desmosomes",
+                "Adherens junctions"
+              ],
+              "correctIndex": 0
             },
             {
               "id": "MUG3-CH2-HIST-0528",
