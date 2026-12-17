@@ -8459,6 +8459,18 @@
               "correctIndex": 2
             },
             {
+              "id": "MUG3-CH1-ANAT-0466",
+              "type": "essay",
+              "lecture": 3,
+              "sources": [
+                "Anatomy/Anatomy URO.pdf, PDF p. 2 Q22"
+              ],
+              "repetitionCount": 2,
+              "text": "In the module's classification, name the peritoneal folds classed as false ligaments of the urinary bladder. What structures lie beneath them?",
+              "explanation": "These are peritoneal reflections without a supporting role in the course classification. The lateral umbilical folds cover the inferior epigastric vessels and are outside this list.",
+              "modelAnswer": "The median umbilical fold overlies the median umbilical ligament, the remnant of the urachus. The paired medial umbilical folds overlie the obliterated distal portions of the umbilical arteries."
+            },
+            {
               "id": "MUG3-CH1-ANAT-1020",
               "type": "mcq",
               "lecture": 9,
@@ -26657,6 +26669,19 @@
               ],
               "correctIndex": 3,
               "explanation": "Corpora amylacea are concentric eosinophilic or calcified glycoprotein concretions inside prostatic glandular acini that are commonly observed in benign prostatic hyperplasia and aging prostates."
+            },
+            {
+              "id": "MUG3-CH5-PATH-3191",
+              "type": "essay",
+              "lecture": 8,
+              "sources": [
+                "Pathology/patho genital.pdf, PDF p. 3 Q6",
+                "Pathology/patho genital.pdf, PDF p. 4 Q6"
+              ],
+              "repetitionCount": 1,
+              "text": "A prostate biopsy shows conventional acinar adenocarcinoma with predominant Gleason pattern 4 and secondary pattern 3. Give the Gleason score and ISUP Grade Group, and explain why the grade group differs from a tumor scored 3 + 4.",
+              "explanation": "The order records which pattern predominates in this example. Predominant pattern 4 has a higher grade group even though both scores add to 7.",
+              "modelAnswer": "Gleason score 7 (4 + 3), ISUP Grade Group 3. A tumor scored 3 + 4 is also Gleason 7 but is Grade Group 2 because pattern 3 predominates and pattern 4 is secondary."
             },
             {
               "id": "MUG3-CH5-PATH-5040",
