@@ -6911,6 +6911,25 @@
               "correctIndex": 2
             },
             {
+              "id": "MUG3-CH1-ANAT-0349",
+              "type": "mcq",
+              "lecture": 9,
+              "sources": [
+                "anatomy mcq .pdf-p4-Q18",
+                "Anatomy/anatomy mcq .pdf-Q18"
+              ],
+              "repetitionCount": 2,
+              "text": "Where are the anal sinuses located relative to the anal valves?",
+              "explanation": "The valves form the lower boundaries of the recesses between adjacent anal columns. Anal gland ducts open into these recesses.",
+              "options": [
+                "Immediately inferior to the valves",
+                "Immediately superior to the valves",
+                "Within the external anal sphincter",
+                "At the junction of the anoderm and perianal skin"
+              ],
+              "correctIndex": 1
+            },
+            {
               "id": "MUG3-CH1-ANAT-0767",
               "type": "mcq",
               "lecture": 13,
