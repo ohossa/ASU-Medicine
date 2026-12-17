@@ -3933,6 +3933,18 @@
               "modelAnswer": "Glandular, coronal, penile, penoscrotal, and perineal hypospadias (opening on the ventral aspect of the penis or perineum due to incomplete fusion of urethral folds)."
             },
             {
+              "id": "MUG3-CH1-ANAT-0190",
+              "type": "essay",
+              "lecture": 15,
+              "sources": [
+                "Anatomy URO.pdf-Q25"
+              ],
+              "repetitionCount": 1,
+              "text": "Which uterine anomaly results when both paramesonephric ducts develop but do not fuse at all where fusion normally occurs?",
+              "explanation": "The ducts develop on both sides, but complete nonfusion leaves two separate uterine bodies.",
+              "modelAnswer": "Uterus didelphys. The two uterine bodies remain separate and usually have separate cervices. A longitudinal vaginal septum may also be present."
+            },
+            {
               "id": "MUG3-CH1-ANAT-0195",
               "type": "essay",
               "lecture": 6,
@@ -7921,6 +7933,26 @@
               "modelAnswer": "1. Patent urachus (urachal fistula): Complete failure of lumen obliteration; continuous leakage of urine from the umbilicus.\n2. Urachal cyst: Partial obliteration where the middle part remains patent and accumulates secretions, presenting as a midline infraumbilical cystic swelling.\n3. Urachal sinus: Failure of closure at the umbilical end, presenting with intermittent discharge of mucus from the umbilicus.\n4. Urachal diverticulum: Failure of closure at the vesical end, presenting as an outpouching of the anterosuperior bladder wall."
             },
             {
+              "id": "MUG3-CH1-ANAT-0323",
+              "type": "mcq",
+              "lecture": 5,
+              "sources": [
+                "MCQ Anatomy .pdf-p11-Q55",
+                "Anatomy/MCQ Anatomy .pdf-Q56"
+              ],
+              "repetitionCount": 2,
+              "text": "Which embryonic region gives rise to most of the epithelium of the urinary bladder?",
+              "explanation": "The upper, vesical part of the urogenital sinus forms the bladder lining. Its epithelium is endodermal.",
+              "options": [
+                "Pelvic part of the urogenital sinus",
+                "Metanephric mesenchyme",
+                "Paramesonephric duct",
+                "Vesical part of the urogenital sinus",
+                "Phallic part of the urogenital sinus"
+              ],
+              "correctIndex": 3
+            },
+            {
               "id": "MUG3-CH1-ANAT-0980",
               "type": "essay",
               "lecture": 3,
@@ -8368,6 +8400,26 @@
                 "Median umbilical fold"
               ],
               "correctIndex": 1
+            },
+            {
+              "id": "MUG3-CH1-ANAT-0315",
+              "type": "mcq",
+              "lecture": 3,
+              "sources": [
+                "MCQ Anatomy .pdf-p8-Q39",
+                "Anatomy/MCQ Anatomy .pdf-Q43"
+              ],
+              "repetitionCount": 2,
+              "text": "Which landmark is the small midline elevation just posterior to the internal urethral orifice in the male bladder?",
+              "explanation": "The uvula of the bladder lies at the lower end of the trigone. The interureteric ridge lies higher, between the ureteric orifices.",
+              "options": [
+                "Interureteric ridge",
+                "Median umbilical fold",
+                "Uvula of the bladder",
+                "Ureteric papilla",
+                "Urethral crest"
+              ],
+              "correctIndex": 2
             },
             {
               "id": "MUG3-CH1-ANAT-1020",
@@ -14747,6 +14799,19 @@
               "modelAnswer": "1. Structure: A modified lysosome derived from the Golgi apparatus, forming a cap over the anterior two-thirds of the condensed sperm nucleus. Contains specialized hydrolytic enzymes including hyaluronidase, acrosin, acid phosphatase, and neuraminidase.\n2. Function: Upon contact with the zona pellucida, the acrosome reaction occurs: the outer acrosomal membrane fuses with the sperm plasma membrane, releasing enzymes that locally digest the corona radiata and zona pellucida (especially ZP3 glycoprotein), enabling the sperm to penetrate and fuse with the oocyte plasma membrane."
             },
             {
+              "id": "MUG3-CH2-HIST-0037",
+              "type": "essay",
+              "lecture": 6,
+              "sources": [
+                "Histology URO.pdf-Q11",
+                "Histology/Histology URO.pdf-Q38"
+              ],
+              "repetitionCount": 2,
+              "text": "Where are the proximal and distal centrioles in the mature human sperm neck, and which one is associated with the flagellar axoneme?",
+              "explanation": "The distal centriole is associated with the axoneme at the start of the flagellum. The proximal centriole lies closer to the head.",
+              "modelAnswer": "The proximal centriole lies near the base of the sperm head in the connecting piece. The remodeled distal centriole lies farther from the head, at the base of the flagellar axoneme."
+            },
+            {
               "id": "MUG3-CH2-HIST-0472",
               "type": "essay",
               "lecture": 7,
@@ -14788,6 +14853,25 @@
               "text": "Descibe structure &function of prostate gland",
               "explanation": "Concentric mucosal, submucosal, and main prostatic acini within a contractile fibromuscular stroma secrete an alkaline fluid rich in citric acid and PSA to liquefy semen after ejaculation.",
               "modelAnswer": "1. Stroma: Fibroelastic connective tissue capsule rich in smooth muscle fibers that contract during ejaculation, sending fibromuscular septa inward.\n2. Parenchyma: 30-50 compound tubuloalveolar glands arranged concentrically around the prostatic urethra into mucosal (periurethral), submucosal, and main (peripheral) zones, lined by simple cuboidal, columnar, or pseudostratified epithelium depending on activity and containing corpora amylacea with age. Hyperplasia affects mucosal/submucosal acini; carcinoma favors main acini.\n3. Function: Testosterone-dependent secretion of an alkaline milky fluid rich in citric acid, acid phosphatase, fibrinolysin, and PSA to liquefy coagulated semen."
+            },
+            {
+              "id": "MUG3-CH2-HIST-0184",
+              "type": "mcq",
+              "lecture": 7,
+              "sources": [
+                "male female histology mcq.pdf-p2-Q9",
+                "Histology/male female histology mcq.pdf-Q9"
+              ],
+              "repetitionCount": 2,
+              "text": "How does the lining of a straight seminiferous tubule (tubulus rectus) change as it approaches the rete testis?",
+              "explanation": "The proximal segment contains Sertoli cells without germ cells. Farther downstream, simple cuboidal epithelium continues toward the rete testis.",
+              "options": [
+                "It changes from cuboidal epithelium to a Sertoli-only lining.",
+                "It changes from a Sertoli-only lining to simple cuboidal epithelium.",
+                "It changes from stratified squamous to transitional epithelium.",
+                "It changes from ciliated columnar to pseudostratified epithelium."
+              ],
+              "correctIndex": 1
             },
             {
               "id": "MUG3-CH2-HIST-0475",
@@ -20718,6 +20802,26 @@
                 "Higher renal sympathetic activity and reduced sodium excretion"
               ],
               "correctIndex": 0,
+              "topic": "Renal Regulation of Extracellular Volume & Osmolarity"
+            },
+            {
+              "id": "MUG3-CH3-PHYS-2707",
+              "type": "mcq",
+              "lecture": 5,
+              "sources": [
+                "2027- Renal Revision Questions- 3.pdf-p15-Q13"
+              ],
+              "repetitionCount": 1,
+              "text": "Low-level renal sympathetic stimulation leaves renal blood flow and GFR unchanged. Which direct tubular effect helps reduce sodium excretion?",
+              "explanation": "Renal sympathetic nerves can increase proximal sodium reabsorption directly. Sodium excretion can fall without a change in renal blood flow or GFR.",
+              "options": [
+                "Reduced sodium reabsorption in the proximal tubule",
+                "Reduced sodium chloride reabsorption in the thick ascending limb",
+                "Increased sodium reabsorption in the proximal tubule",
+                "Increased sodium secretion into the collecting duct",
+                "Increased filtered sodium load from a rise in GFR"
+              ],
+              "correctIndex": 2,
               "topic": "Renal Regulation of Extracellular Volume & Osmolarity"
             },
             {
@@ -27005,6 +27109,24 @@
               "explanation": "Class IV is diffuse lupus nephritis because qualifying lesions involve at least 50% of glomeruli. Class III involves fewer than 50%."
             },
             {
+              "id": "MUG3-CH5-PATH-4029",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Pathology/Pathology URO.pdf, PDF p. 1 Q7"
+              ],
+              "repetitionCount": 2,
+              "text": "What is the usual long-term outcome of typical poststreptococcal glomerulonephritis in children?",
+              "options": [
+                "Recurrent nephritis after each sore throat",
+                "Persistent nephrotic syndrome",
+                "Progressive loss of kidney function",
+                "Recovery with preserved kidney function"
+              ],
+              "correctIndex": 3,
+              "explanation": "Most children recover kidney function. Microscopic hematuria can persist after the acute illness improves."
+            },
+            {
               "id": "MUG3-CH5-PATH-9002",
               "type": "mcq",
               "sources": [
@@ -29961,6 +30083,18 @@
               ],
               "correctIndex": 0,
               "explanation": "While high estrogen and myometrial oxytocin-receptor/gap-junction upregulation initiate labor, surging oxytocin drives progression and completion of parturition through direct myometrial contraction and PGE2 release."
+            },
+            {
+              "id": "MUG3-CH7-MICR-0160",
+              "type": "essay",
+              "lecture": 3,
+              "sources": [
+                "Microbiology/Micro-Urogenital.pdf-Q28"
+              ],
+              "repetitionCount": 1,
+              "text": "How does the K1 capsule of Escherichia coli contribute to neonatal meningitis?",
+              "explanation": "The capsule helps the bacteria survive in blood, allowing hematogenous spread to the central nervous system.",
+              "modelAnswer": "The K1 polysaccharide capsule helps E. coli resist complement-mediated clearance and phagocytosis. Survival in the bloodstream increases the chance of reaching the meninges."
             },
             {
               "id": "MUG3-CH7-MICR-0420",
@@ -44456,6 +44590,20 @@
                 "Serving as a pathway lacking loops of Henle for rapid solute wasting"
               ],
               "correctIndex": 0
+            },
+            {
+              "id": "MUG3-CH205-PATH-0114",
+              "type": "essay",
+              "lecture": 1,
+              "sources": [
+                "Past Exams/ASS UG 2- 2019.pdf-Q28",
+                "Past Exams/ASSESSEMENT ONE UROGENITAL 2020.pdf-Q61",
+                "Past Exams/paper one urogenital mcq for 2020.pdf-Q102"
+              ],
+              "repetitionCount": 3,
+              "text": "Which collagen genes can cause Alport syndrome, and what glomerular basement membrane pattern is classically seen on electron microscopy?",
+              "explanation": "The affected type IV collagen network helps support kidney, inner ear, and eye structures. The classic basket-weave pattern may be absent early, when the membrane can appear thin.",
+              "modelAnswer": "Pathogenic variants affect COL4A3, COL4A4, or COL4A5, which encode chains of type IV collagen. The glomerular basement membrane may be thin early and later show irregular thickening, splitting, and basket-weave lamellation."
             },
             {
               "id": "MUG3-CH301-PATH-0105",

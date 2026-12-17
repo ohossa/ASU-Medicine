@@ -43,13 +43,13 @@ describe('MUG-3 Minor Subjects MCQ Expansion Suite', () => {
     const paraMCQs = ch8.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH8-PARA-01'));
 
     expect(bioMCQs.length).toBe(60);
-    expect(pathMCQs.length).toBe(87);
+    expect(pathMCQs.length).toBe(88);
     expect(pharMCQs.length).toBe(49);
     expect(micrMCQs.length).toBe(40);
     expect(paraMCQs.length).toBe(20);
 
     const totalNew = bioMCQs.length + pathMCQs.length + pharMCQs.length + micrMCQs.length + paraMCQs.length;
-    expect(totalNew).toBe(256);
+    expect(totalNew).toBe(257);
   });
 
   it('guarantees reviewed option counts, deterministic answers, and explanations for the retained questions', () => {
@@ -61,7 +61,7 @@ describe('MUG-3 Minor Subjects MCQ Expansion Suite', () => {
       ...ch8.subjects[0].questions.filter((q) => q.id.startsWith('MUG3-CH8-PARA-01')),
     ];
 
-    expect(allNewQuestions.length).toBe(256);
+    expect(allNewQuestions.length).toBe(257);
 
     for (const q of allNewQuestions) {
       expect(q.type).toBe('mcq');
