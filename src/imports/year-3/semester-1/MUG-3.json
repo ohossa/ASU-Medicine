@@ -8323,6 +8323,24 @@
               "topic": "Anatomy of the Kidneys"
             },
             {
+              "id": "MUG3-CH1-ANAT-0449",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Anatomy/anatomy renal.pdf, PDF p. 22 Q136"
+              ],
+              "repetitionCount": 2,
+              "text": "At the level of the renal vessels in usual anatomy, where is the abdominal aorta relative to the inferior vena cava?",
+              "explanation": "The aorta lies to the patient’s left of the inferior vena cava. The right renal artery crosses behind the vena cava to reach the right kidney.",
+              "options": [
+                "To its left",
+                "To its right",
+                "Directly anterior to it",
+                "Directly posterior to it"
+              ],
+              "correctIndex": 0
+            },
+            {
               "id": "MUG3-CH1-ANAT-1017",
               "type": "mcq",
               "lecture": 2,
@@ -9199,6 +9217,25 @@
               ],
               "correctIndex": 1,
               "explanation": "The rectouterine pouch forms where peritoneum reflects between the rectum and posterior cervix. It is also called the pouch of Douglas."
+            },
+            {
+              "id": "MUG3-CH1-ANAT-0348",
+              "type": "mcq",
+              "lecture": 8,
+              "sources": [
+                "Anatomy/anatomy mcq .pdf, PDF p. 4 Q17",
+                "Anatomy/anatomy mcq .pdf, PDF p. 5 Q21"
+              ],
+              "repetitionCount": 2,
+              "text": "In the classic three-fold arrangement of the transverse rectal folds (valves of Houston), which fold projects from the right wall?",
+              "explanation": "In the classic arrangement, the upper and lower folds project from the left wall. The number and positions of the folds vary.",
+              "options": [
+                "The superior fold",
+                "The superior and inferior folds",
+                "The middle fold",
+                "The inferior fold"
+              ],
+              "correctIndex": 2
             }
           ]
         }
