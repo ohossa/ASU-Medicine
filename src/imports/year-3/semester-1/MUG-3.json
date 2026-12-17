@@ -3945,6 +3945,18 @@
               "modelAnswer": "Uterus didelphys. The two uterine bodies remain separate and usually have separate cervices. A longitudinal vaginal septum may also be present."
             },
             {
+              "id": "MUG3-CH1-ANAT-0178",
+              "type": "essay",
+              "lecture": 15,
+              "sources": [
+                "Anatomy/Anatomy URO.pdf, PDF p. 19 Q13"
+              ],
+              "repetitionCount": 2,
+              "text": "What examination finding distinguishes a retractile testis from a palpable testis that will not stay down, and what follow-up is recommended for a confirmed retractile testis?",
+              "explanation": "A testis that immediately slips back after the cremasteric reflex has relaxed needs reassessment for an undescended testis. A confirmed retractile testis needs surveillance for ascent.",
+              "modelAnswer": "A retractile testis can be brought into the scrotum without tension and stays there at least temporarily after release. Recheck its position regularly, typically yearly until puberty, to detect secondary ascent."
+            },
+            {
               "id": "MUG3-CH1-ANAT-0195",
               "type": "essay",
               "lecture": 6,
@@ -25740,6 +25752,18 @@
               ],
               "correctIndex": 3,
               "explanation": "Type II serous carcinoma of the endometrium is an aggressive, estrogen-independent tumor occurring in elderly women with atrophic endometria, strongly associated with TP53 mutations, extensive pelvic dissemination, and poor clinical prognosis."
+            },
+            {
+              "id": "MUG3-CH5-PATH-0134",
+              "type": "essay",
+              "lecture": 11,
+              "sources": [
+                "Pathology/Pathology URO.pdf, PDF p. 15 Q15"
+              ],
+              "repetitionCount": 2,
+              "text": "What older term was used for endometrioid carcinoma of the uterine corpus with a frankly malignant squamous component, and how is this finding described in current histologic classification?",
+              "explanation": "The older label distinguished a malignant squamous component. Current classification includes squamous differentiation within endometrioid carcinoma of the uterine corpus.",
+              "modelAnswer": "Adenosquamous carcinoma was the older term. In current classification this is endometrioid carcinoma with squamous differentiation. The frankly malignant squamous component can be described in the report."
             },
             {
               "id": "MUG3-CH5-PATH-4079",
