@@ -38080,7 +38080,27 @@
             "Infections of the Genital System & STDs",
             "Perinatal & Congenital Infections"
           ],
-          "questions": []
+          "questions": [
+            {
+              "id": "MUG3-CH103-PHYS-0108",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Past Exams/💥Urogenital Assessment 1 MCQ.pdf, PDF p. 12 Q4"
+              ],
+              "repetitionCount": 2,
+              "text": "Which pair correctly gives the typical indole reactions of Proteus vulgaris and Proteus mirabilis, respectively?",
+              "explanation": "The indole test detects breakdown of tryptophan to indole. The contrasting results help distinguish the two species.",
+              "topic": "Physiology of Micturition & Bladder Function",
+              "options": [
+                "Negative and positive",
+                "Positive and positive",
+                "Negative and negative",
+                "Positive and negative"
+              ],
+              "correctIndex": 3
+            }
+          ]
         }
       ]
     },
@@ -42339,6 +42359,18 @@
               ],
               "correctIndex": 0,
               "topic": "Male External Genital Organs"
+            },
+            {
+              "id": "MUG3-CH105-PATH-0088",
+              "type": "essay",
+              "lecture": 4,
+              "sources": [
+                "Past Exams/Urogenital paper 1 essay 2024.docx, Q1"
+              ],
+              "repetitionCount": 2,
+              "text": "Name one arterial contribution to the prostatic urethra and one to the spongy urethra.",
+              "explanation": "The proximal urethra receives pelvic arterial branches. The urethral branch of the internal pudendal artery runs in the corpus spongiosum.",
+              "modelAnswer": "Prostatic urethra: branches of the inferior vesical artery or middle rectal artery. Spongy urethra: branches of the internal pudendal artery, such as the urethral artery."
             }
           ]
         },
@@ -45160,6 +45192,18 @@
               ],
               "correctIndex": 0,
               "topic": "Pathology of the Urinary Bladder & Urolithiasis"
+            },
+            {
+              "id": "MUG3-CH101-ANAT-0017",
+              "type": "essay",
+              "lecture": 6,
+              "sources": [
+                "Past Exams/Urogenital paper 1 essay 2024.docx, Q9(2)"
+              ],
+              "repetitionCount": 1,
+              "text": "A persistent ureteral stone obstructs urine flow. Explain why the collecting system can dilate and why infection can complicate the obstruction.",
+              "explanation": "Obstruction limits drainage. If infection develops upstream, the combination can progress to sepsis.",
+              "modelAnswer": "Pressure builds upstream and can dilate the renal pelvis and calyces, causing hydronephrosis. Slow or stagnant urine flow favors bacterial persistence, so infection can complicate the obstruction."
             }
           ]
         },

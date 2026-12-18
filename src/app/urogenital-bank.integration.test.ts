@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(2564);
+    expect(rawQuestions.length).toBe(2567);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -112,7 +112,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     );
 
     expect(practiceCount).toBe(1839);
-    expect(pastCount).toBe(725);
+    expect(pastCount).toBe(728);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
 
@@ -211,6 +211,30 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       type: 'essay', lecture: 7,
       modelAnswer: 'Increased tumor aromatase activity converts more androgens to estrogens. Estrogens stimulate breast glandular growth.',
     });
+  });
+
+  it('loads the restored recalls in the matching exam period, subject, and topic', async () => {
+    await ensureDataLoaded();
+    const reviewed = [
+      ['MUG3-CH105-PATH-0088', 301, 'Anatomy & Embryology', 4, 'inferior vesical artery'],
+      ['MUG3-CH101-ANAT-0017', 301, 'Clinical Pathology & Multidisciplinary Finals', 6, 'Pressure builds upstream'],
+    ] as const;
+    for (const [id, chapterId, subjectName, lecture, answerExcerpt] of reviewed) {
+      const found = findQuestionById(id);
+      expect(found?.chapter.id).toBe(chapterId);
+      expect(found?.subjectName).toBe(subjectName);
+      expect(found?.question).toMatchObject({ type: 'essay', lecture });
+      expect(found?.question.modelAnswer).toContain(answerExcerpt);
+    }
+    const proteus = findQuestionById('MUG3-CH103-PHYS-0108');
+    expect(proteus?.chapter.id).toBe(107);
+    expect(proteus?.subjectName).toBe('Microbiology');
+    expect(proteus?.question).toMatchObject({ type: 'mcq', lecture: 1, correctIndex: 3 });
+    const question = proteus!.question;
+    expect(question.options?.[question.correctIndex!]).toBe('Positive and negative');
+    for (const index of question.options!.keys()) {
+      expect(checkAnswerCorrect(question, index)).toBe(index === question.correctIndex);
+    }
   });
 
   it('keeps unresolved review holds out of the student bank', () => {

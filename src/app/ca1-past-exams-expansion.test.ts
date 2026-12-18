@@ -45,11 +45,11 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     expect(chapterCounts[104]).toBe(52);  // Biochemistry
     expect(chapterCounts[105]).toBe(32);  // Pathology (drug injury recall moved to CA2 Clinical)
     expect(chapterCounts[106]).toBe(32);  // Pharmacology
-    expect(chapterCounts[107]).toBe(0);   // Microbiology (0 in CA-1, all moved to CA-2)
+    expect(chapterCounts[107]).toBe(1);   // Microbiology
     expect(chapterCounts[108]).toBe(0);   // Parasitology
 
     const totalCa1 = Object.values(chapterCounts).reduce((a, b) => a + b, 0);
-    expect(totalCa1).toBe(337); // Fully deduplicated CA-1 questions (zero micro)
+    expect(totalCa1).toBe(338); // Fully deduplicated CA-1 questions
   });
 
   const pdfAnchoredQuestions = ca1Chapters.flatMap((c) =>
