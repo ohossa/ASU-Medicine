@@ -28,7 +28,7 @@ const bank = importedBank as unknown as {
   }>;
 };
 
-describe('MUG-3 Already-Made Question Files Expansion Suite (232 retained questions)', () => {
+describe('MUG-3 Already-Made Question Files Expansion Suite (230 retained questions)', () => {
   // Source cohort IDs stay stable even when the tested concept belongs in another chapter.
   const questions = bank.chapters.flatMap((chapter) =>
     chapter.subjects.flatMap((subject) => subject.questions),
@@ -44,12 +44,12 @@ describe('MUG-3 Already-Made Question Files Expansion Suite (232 retained questi
     expect(newAnat.length).toBe(40);
     expect(newHisto.length).toBe(6);
     expect(newBioc.length).toBe(43);
-    expect(newPath.length).toBe(59);
+    expect(newPath.length).toBe(57);
     expect(newPhar.length).toBe(43);
     expect(newMicr.length).toBe(41);
 
     const totalNew = newAnat.length + newHisto.length + newBioc.length + newPath.length + newPhar.length + newMicr.length;
-    expect(totalNew).toBe(232);
+    expect(totalNew).toBe(230);
   });
 
   it('guarantees 4+ options, deterministic answers, and non-empty explanations for all retained questions', () => {
@@ -62,7 +62,7 @@ describe('MUG-3 Already-Made Question Files Expansion Suite (232 retained questi
       ...newMicr,
     ];
 
-    expect(allNewQuestions.length).toBe(232);
+    expect(allNewQuestions.length).toBe(230);
 
     for (const q of allNewQuestions) {
       expect(q.type).toBe('mcq');

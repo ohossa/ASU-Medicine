@@ -9309,6 +9309,120 @@
                 "The inferior fold"
               ],
               "correctIndex": 2
+            },
+            {
+              "id": "MUG3-CH5-PATH-5017",
+              "type": "mcq",
+              "lecture": 8,
+              "sources": [
+                "Continuous Assessment Formative Week 3"
+              ],
+              "repetitionCount": 1,
+              "text": "One of the following structures is not covered by peritoneum:",
+              "options": [
+                "Posterior surface of body of uterus",
+                "Anterior surface of cervix",
+                "Superior surface of urinary bladder",
+                "Posterior surface of cervix",
+                "Anterior surface of body of uterus"
+              ],
+              "correctIndex": 1,
+              "explanation": "Peritoneum covers the uterine body anteriorly down to the internal os before reflecting onto the superior bladder surface (uterovesical pouch), leaving the anterior surface of the cervix extraperitoneal."
+            },
+            {
+              "id": "MUG3-CH5-PATH-5016",
+              "type": "mcq",
+              "lecture": 8,
+              "sources": [
+                "Continuous Assessment Formative Week 3"
+              ],
+              "repetitionCount": 1,
+              "text": "35 years old female, suffers from fever, pelvic pain & tenderness. On examination bulging of the anterior rectal wall was observed. It was diagnosed as pelvic abscess. What is the most probable site of this abscess?",
+              "options": [
+                "Uterovesical pouch",
+                "Pararectal fossa",
+                "Paravesical fossa",
+                "Rectovesical pouch",
+                "Rectouterine pouch"
+              ],
+              "correctIndex": 4,
+              "explanation": "The rectouterine pouch (pouch of Douglas) between the rectum and posterior vaginal fornix/uterus is the lowest peritoneal recess in the upright or supine female pelvis, collecting pelvic pus or blood that bulges the anterior rectal wall."
+            },
+            {
+              "id": "MUG3-CH5-PATH-5015",
+              "type": "mcq",
+              "lecture": 8,
+              "sources": [
+                "Continuous Assessment Formative Week 3"
+              ],
+              "repetitionCount": 1,
+              "text": "The floor of rectovesical pouch is about ----- cm above the anal orifice",
+              "options": [
+                "2.5",
+                "5.5",
+                "7.5",
+                "3.5",
+                "9.5"
+              ],
+              "correctIndex": 2,
+              "explanation": "The floor of the rectovesical pouch in the male pelvis lies roughly 7.5 cm (about 3 inches) above the anal orifice, within reach of digital rectal examination."
+            },
+            {
+              "id": "MUG3-CH5-PATH-5013",
+              "type": "mcq",
+              "lecture": 7,
+              "sources": [
+                "Continuous Assessment Formative Week 3"
+              ],
+              "repetitionCount": 1,
+              "text": "A patient is being seen for acute leg pain and numbness due to problem arising from the sacral plexus. What muscle, if in spasm, would affect the sacral plexus?",
+              "options": [
+                "Levator ani",
+                "Obturator internus",
+                "Iliacus",
+                "Coccygeus",
+                "Piriformis"
+              ],
+              "correctIndex": 4,
+              "explanation": "Because the sacral plexus rests directly on the anterior surface of the piriformis muscle on the posterolateral pelvic wall, piriformis spasm or hypertrophy can compress sacral plexus roots and cause referred leg pain and numbness."
+            },
+            {
+              "id": "MUG3-CH5-PATH-5012",
+              "type": "mcq",
+              "lecture": 7,
+              "sources": [
+                "Continuous Assessment Formative Week 3"
+              ],
+              "repetitionCount": 1,
+              "text": "One of the following arteries is a parietal branch of anterior division of internal iliac artery:",
+              "options": [
+                "Umbilical artery",
+                "Iliolumbar artery",
+                "Inferior gluteal artery",
+                "Superior gluteal artery",
+                "Lateral sacral artery"
+              ],
+              "correctIndex": 2,
+              "explanation": "The inferior gluteal artery is a parietal branch of the anterior division of the internal iliac artery (with obturator and internal pudendal), whereas iliolumbar, superior gluteal, and lateral sacral arise from the posterior division."
+            },
+            {
+              "id": "MUG3-CH5-PATH-5011",
+              "type": "mcq",
+              "lecture": 6,
+              "sources": [
+                "Continuous Assessment Formative Week 3"
+              ],
+              "repetitionCount": 1,
+              "text": "One of the following structures shared in the pelvic inlet:",
+              "options": [
+                "Coccyx",
+                "Obturator foramen",
+                "Pubic arch",
+                "Symphysis pubis",
+                "Sacrotuberous ligament"
+              ],
+              "correctIndex": 3,
+              "explanation": "The pelvic inlet (brim) is bounded anteriorly by the upper border of the symphysis pubis and pubic crests, laterally by the pectineal and arcuate lines, and posteriorly by the sacral promontory and alae."
             }
           ]
         }
@@ -12986,26 +13100,6 @@
               "topic": "Genital Ducts & Male Accessory Sex Glands"
             },
             {
-              "id": "MUG3-CH2-HIST-0156",
-              "type": "mcq",
-              "lecture": 6,
-              "sources": [
-                "4_5845997956452321379.pdf-p4-Q25",
-                "Histology/4_5845997956452321379.pdf-Q21"
-              ],
-              "repetitionCount": 2,
-              "text": "In normal semen analysis:",
-              "explanation": "Fertile semen requires at least 20 million spermatozoa per milliliter (normally 60-100 million/mL). Typical ejaculate volume is 2-4 mL with >60% progressive motility and normal sperm morphology criteria.",
-              "options": [
-                "Semen volume ranges from 6-10ml",
-                "Sperm concentration is not less than 20X10/ml",
-                "At least 45% of spermatozoa are motile.",
-                "Forward motility is not a good sign.",
-                "It does not take an account on the shape of spermatozoa."
-              ],
-              "correctIndex": 0
-            },
-            {
               "id": "MUG3-CH2-HIST-0161",
               "type": "mcq",
               "lecture": 6,
@@ -15704,6 +15798,24 @@
                 "Between the underside of a podocyte cell body and the underlying filtration surface"
               ],
               "correctIndex": 3
+            },
+            {
+              "id": "MUG3-CH4-BIOC-0604",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Department Biochemistry Question Review"
+              ],
+              "repetitionCount": 1,
+              "text": "All of the following are structural protein components of the renal glomerular basement membrane EXCEPT:",
+              "options": [
+                "Laminin",
+                "Entactin (Nidogen)",
+                "Type I Collagen",
+                "Type IV Collagen"
+              ],
+              "correctIndex": 2,
+              "explanation": "The glomerular basement membrane (GBM) is composed of type IV collagen network, laminin, entactin/nidogen, and heparan sulfate proteoglycans (agrin). Type I collagen is present in interstitial connective tissue, not the normal GBM."
             }
           ]
         }
@@ -22292,6 +22404,43 @@
               ],
               "correctIndex": 2,
               "explanation": "Sustained high estradiol from the dominant follicle switches feedback to positive, leading to the LH surge that precedes ovulation."
+            },
+            {
+              "id": "MUG3-CH2-HIST-0156",
+              "type": "mcq",
+              "lecture": 11,
+              "sources": [
+                "4_5845997956452321379.pdf-p4-Q25",
+                "Histology/4_5845997956452321379.pdf-Q21"
+              ],
+              "repetitionCount": 2,
+              "text": "Which statement accurately describes a normal semen analysis?",
+              "explanation": "Routine semen analysis evaluates volume, pH (alkaline, ≥7.2), sperm concentration, progressive motility, and sperm morphology (shape). Typical ejaculate volume is about 1.5–5 mL (WHO 2021 lower limit 1.4 mL), so 6–10 mL is elevated (hyperspermia), and progressive forward motility favors fertility.",
+              "options": [
+                "Typical ejaculate volume is 6–10 mL",
+                "Progressive (forward) motility is an unfavorable sign for fertility",
+                "Sperm morphology (shape) is evaluated as part of routine analysis",
+                "Semen normally has an acidic pH below 5.0"
+              ],
+              "correctIndex": 2
+            },
+            {
+              "id": "MUG3-CH4-BIOC-0603",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Department Biochemistry Question Review"
+              ],
+              "repetitionCount": 1,
+              "text": "Albumin cannot be filtered through a normal glomerular filtration barrier primarily because:",
+              "options": [
+                "It is larger than the pores of the glomerular membrane",
+                "It is positively charged and repelled by podocytes",
+                "It is smaller than the endothelial fenestrae",
+                "It is polyanionic (negatively charged) and repelled by the negative charge barrier"
+              ],
+              "correctIndex": 3,
+              "explanation": "Albumin has an effective molecular radius of 3.6 nm, which could partially pass through 4 nm pores, but its strong negative charge causes electrostatic repulsion by heparan sulfate and sialoglycoproteins of the GBM and podocytes."
             }
           ]
         }
@@ -23600,42 +23749,6 @@
               ],
               "correctIndex": 0,
               "explanation": "Vitamin D-dependent rickets type I is an autosomal recessive disorder caused by deficiency of renal 25-hydroxyvitamin D 1-alpha-hydroxylase (CYP27B1) in the proximal tubule."
-            },
-            {
-              "id": "MUG3-CH4-BIOC-0603",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Department Biochemistry Question Review"
-              ],
-              "repetitionCount": 1,
-              "text": "Albumin cannot be filtered through a normal glomerular filtration barrier primarily because:",
-              "options": [
-                "It is larger than the pores of the glomerular membrane",
-                "It is positively charged and repelled by podocytes",
-                "It is smaller than the endothelial fenestrae",
-                "It is polyanionic (negatively charged) and repelled by the negative charge barrier"
-              ],
-              "correctIndex": 3,
-              "explanation": "Albumin has an effective molecular radius of 3.6 nm, which could partially pass through 4 nm pores, but its strong negative charge causes electrostatic repulsion by heparin sulfate and sialoglycoproteins of the GBM and podocytes."
-            },
-            {
-              "id": "MUG3-CH4-BIOC-0604",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Department Biochemistry Question Review"
-              ],
-              "repetitionCount": 1,
-              "text": "All of the following are structural protein components of the renal glomerular basement membrane EXCEPT:",
-              "options": [
-                "Laminin",
-                "Entactin (Nidogen)",
-                "Type I Collagen",
-                "Type IV Collagen"
-              ],
-              "correctIndex": 2,
-              "explanation": "The glomerular basement membrane (GBM) is composed of type IV collagen network, laminin, entactin/nidogen, and heparan sulfate proteoglycans (agrin). Type I collagen is present in interstitial connective tissue, not the normal GBM."
             },
             {
               "id": "MUG3-CH4-BIOC-0605",
@@ -26304,139 +26417,6 @@
               "explanation": "An elevated anti-DNase B titer supports recent streptococcal skin infection in a patient with a nephritic presentation."
             },
             {
-              "id": "MUG3-CH5-PATH-5010",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Continuous Assessment Formative Week 3"
-              ],
-              "repetitionCount": 1,
-              "text": "The suitable diagnostic technique that helps in the diagnosis of a case of chronic complicated urinary schistosomiasis is:",
-              "options": [
-                "Urine examination by filtration method.",
-                "Blood examination for eosinophilia.",
-                "Serum examination for antischistosomal antibodies.",
-                "Urine examination for hematuria.",
-                "Urine examination by sedimentation method."
-              ],
-              "correctIndex": 2,
-              "explanation": "In chronic complicated urinary schistosomiasis (closed fibrotic lesions where ova remain trapped in the bladder wall rather than passing into urine), indirect serum antischistosomal antibody assays such as ELISA or IHA are preferred."
-            },
-            {
-              "id": "MUG3-CH5-PATH-5011",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Continuous Assessment Formative Week 3"
-              ],
-              "repetitionCount": 1,
-              "text": "One of the following structures shared in the pelvic inlet:",
-              "options": [
-                "Coccyx",
-                "Obturator foramen",
-                "Pubic arch",
-                "Symphysis pubis",
-                "Sacrotuberous ligament"
-              ],
-              "correctIndex": 3,
-              "explanation": "The pelvic inlet (brim) is bounded anteriorly by the upper border of the symphysis pubis and pubic crests, laterally by the pectineal and arcuate lines, and posteriorly by the sacral promontory and alae."
-            },
-            {
-              "id": "MUG3-CH5-PATH-5012",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Continuous Assessment Formative Week 3"
-              ],
-              "repetitionCount": 1,
-              "text": "One of the following arteries is a parietal branch of anterior division of internal iliac artery:",
-              "options": [
-                "Umbilical artery",
-                "Iliolumbar artery",
-                "Inferior gluteal artery",
-                "Superior gluteal artery",
-                "Lateral sacral artery"
-              ],
-              "correctIndex": 2,
-              "explanation": "The inferior gluteal artery is a parietal branch of the anterior division of the internal iliac artery (with obturator and internal pudendal), whereas iliolumbar, superior gluteal, and lateral sacral arise from the posterior division."
-            },
-            {
-              "id": "MUG3-CH5-PATH-5013",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Continuous Assessment Formative Week 3"
-              ],
-              "repetitionCount": 1,
-              "text": "A patient is being seen for acute leg pain and numbness due to problem arising from the sacral plexus. What muscle, if in spasm, would affect the sacral plexus?",
-              "options": [
-                "Levator ani",
-                "Obturator internus",
-                "Iliacus",
-                "Coccygeus",
-                "Piriformis"
-              ],
-              "correctIndex": 4,
-              "explanation": "Because the sacral plexus rests directly on the anterior surface of the piriformis muscle on the posterolateral pelvic wall, piriformis spasm or hypertrophy can compress sacral plexus roots and cause referred leg pain and numbness."
-            },
-            {
-              "id": "MUG3-CH5-PATH-5015",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Continuous Assessment Formative Week 3"
-              ],
-              "repetitionCount": 1,
-              "text": "The floor of rectovesical pouch is about ----- cm above the anal orifice",
-              "options": [
-                "2.5",
-                "5.5",
-                "7.5",
-                "3.5",
-                "9.5"
-              ],
-              "correctIndex": 2,
-              "explanation": "The floor of the rectovesical pouch in the male pelvis lies roughly 7.5 cm (about 3 inches) above the anal orifice, within reach of digital rectal examination."
-            },
-            {
-              "id": "MUG3-CH5-PATH-5016",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Continuous Assessment Formative Week 3"
-              ],
-              "repetitionCount": 1,
-              "text": "35 years old female, suffers from fever, pelvic pain & tenderness. On examination bulging of the anterior rectal wall was observed. It was diagnosed as pelvic abscess. What is the most probable site of this abscess?",
-              "options": [
-                "Uterovesical pouch",
-                "Pararectal fossa",
-                "Paravesical fossa",
-                "Rectovesical pouch",
-                "Rectouterine pouch"
-              ],
-              "correctIndex": 4,
-              "explanation": "The rectouterine pouch (pouch of Douglas) between the rectum and posterior vaginal fornix/uterus is the lowest peritoneal recess in the upright or supine female pelvis, collecting pelvic pus or blood that bulges the anterior rectal wall."
-            },
-            {
-              "id": "MUG3-CH5-PATH-5017",
-              "type": "mcq",
-              "lecture": 1,
-              "sources": [
-                "Continuous Assessment Formative Week 3"
-              ],
-              "repetitionCount": 1,
-              "text": "One of the following structures is not covered by peritoneum:",
-              "options": [
-                "Posterior surface of body of uterus",
-                "Anterior surface of cervix",
-                "Superior surface of urinary bladder",
-                "Posterior surface of cervix",
-                "Anterior surface of body of uterus"
-              ],
-              "correctIndex": 1,
-              "explanation": "Peritoneum covers the uterine body anteriorly down to the internal os before reflecting onto the superior bladder surface (uterovesical pouch), leaving the anterior surface of the cervix extraperitoneal."
-            },
-            {
               "id": "MUG3-CH5-PATH-5018",
               "type": "mcq",
               "lecture": 2,
@@ -26909,44 +26889,6 @@
               "text": "How can a large-cell calcifying Sertoli cell tumor cause gynecomastia?",
               "explanation": "Aromatase converts testosterone to estradiol and androstenedione to estrone.",
               "modelAnswer": "Increased tumor aromatase activity converts more androgens to estrogens. Estrogens stimulate breast glandular growth."
-            },
-            {
-              "id": "MUG3-CH5-PATH-5044",
-              "type": "mcq",
-              "lecture": 2,
-              "sources": [
-                "Continuous Assessment Formative Week 4"
-              ],
-              "repetitionCount": 1,
-              "text": "Regarding treatment of urinary tract infections during pregnancy, choose the correct answer.",
-              "options": [
-                "Nitrofurantoin is contraindicated throughout pregnancy",
-                "Ciprofloxacin is the 1st choice empirical therapy",
-                "Duration of therapy is usually 7 days",
-                "Sulfonamides are contraindicated during the 1st trimester",
-                "Tetracyclines are the 1st choice"
-              ],
-              "correctIndex": 2,
-              "explanation": "Both symptomatic UTI and asymptomatic bacteriuria in pregnancy require antibiotic therapy typically for 7 days; beta-lactams, cephalexin, and nitrofurantoin are preferred, while fluoroquinolones, tetracyclines, and third-trimester sulfonamides are avoided."
-            },
-            {
-              "id": "MUG3-CH5-PATH-5045",
-              "type": "mcq",
-              "lecture": 2,
-              "sources": [
-                "Continuous Assessment Formative Week 4"
-              ],
-              "repetitionCount": 1,
-              "text": "Which of the following is the preferred antimicrobial approach used for treatment of severe acute pyelonephritis?",
-              "options": [
-                "Intravenous co-trimoxazole",
-                "Oral co-trimoxazole",
-                "Intravenous Nitrofurantoin",
-                "Oral amoxicillin-clavulanic acid",
-                "Intravenous fluoroquinolones"
-              ],
-              "correctIndex": 4,
-              "explanation": "Acute pyelonephritis is a bacterial infection of the renal parenchyma and collecting system, characterized clinically by high fever, rigors, flank pain, and costovertebral angle (CVA) tenderness, most commonly caused by ascending uropathogenic Escherichia coli."
             },
             {
               "id": "MUG3-CH5-PATH-5046",
@@ -31295,6 +31237,25 @@
               ],
               "correctIndex": 1,
               "explanation": "Oral Metronidazole (500 mg BID for 7 days, or 2g single dose) is curative. Because asymptomatic sexual partners harbor the organism and readily cause reinfection ('ping-pong' transmission), simultaneous treatment of all sexual partners is clinically mandatory."
+            },
+            {
+              "id": "MUG3-CH5-PATH-5010",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Continuous Assessment Formative Week 3"
+              ],
+              "repetitionCount": 1,
+              "text": "The suitable diagnostic technique that helps in the diagnosis of a case of chronic complicated urinary schistosomiasis is:",
+              "options": [
+                "Urine examination by filtration method.",
+                "Blood examination for eosinophilia.",
+                "Serum examination for antischistosomal antibodies.",
+                "Urine examination for hematuria.",
+                "Urine examination by sedimentation method."
+              ],
+              "correctIndex": 2,
+              "explanation": "In chronic complicated urinary schistosomiasis (closed fibrotic lesions where ova remain trapped in the bladder wall rather than passing into urine), indirect serum antischistosomal antibody assays such as ELISA or IHA are preferred."
             }
           ]
         }
@@ -32698,25 +32659,6 @@
                 "Vascular smooth muscle cells"
               ],
               "correctIndex": 3
-            },
-            {
-              "id": "MUG3-CH205-PATH-0058",
-              "type": "mcq",
-              "lecture": 6,
-              "sources": [
-                "💥Urogenital Assessment 2 MCQ-1.pdf-Q14",
-                "Past Exams/💥Urogenital Assessment 2 MCQ-1.pdf-Q70"
-              ],
-              "repetitionCount": 2,
-              "text": "A bladder tumor contains invasive nests with intercellular bridges and keratin pearls. Extensive sampling shows no urothelial carcinoma component. Which diagnosis best fits?",
-              "explanation": "Keratin pearls and intercellular bridges support squamous differentiation. Invasion and absence of a urothelial component in the sampled tumor support primary squamous cell carcinoma rather than urothelial carcinoma with focal squamous differentiation.",
-              "options": [
-                "Keratinizing squamous cell carcinoma",
-                "Invasive conventional urothelial carcinoma",
-                "Primary bladder adenocarcinoma",
-                "Small-cell neuroendocrine carcinoma"
-              ],
-              "correctIndex": 0
             },
             {
               "id": "MUG3-CH203-PHYS-0104",
@@ -40795,6 +40737,25 @@
               ],
               "correctIndex": 1,
               "explanation": "Invasive acinar carcinoma often forms crowded, infiltrative small glands with conspicuous nucleoli and loss of basal cells. Corpora amylacea are more typical of benign glands."
+            },
+            {
+              "id": "MUG3-CH205-PATH-0058",
+              "type": "mcq",
+              "lecture": 6,
+              "sources": [
+                "💥Urogenital Assessment 2 MCQ-1.pdf-Q14",
+                "Past Exams/💥Urogenital Assessment 2 MCQ-1.pdf-Q70"
+              ],
+              "repetitionCount": 2,
+              "text": "A bladder tumor contains invasive nests with intercellular bridges and keratin pearls. Extensive sampling shows no urothelial carcinoma component. Which diagnosis best fits?",
+              "explanation": "Keratin pearls and intercellular bridges support squamous differentiation. Invasion and absence of a urothelial component in the sampled tumor support primary squamous cell carcinoma rather than urothelial carcinoma with focal squamous differentiation.",
+              "options": [
+                "Keratinizing squamous cell carcinoma",
+                "Invasive conventional urothelial carcinoma",
+                "Primary bladder adenocarcinoma",
+                "Small-cell neuroendocrine carcinoma"
+              ],
+              "correctIndex": 0
             }
           ]
         }

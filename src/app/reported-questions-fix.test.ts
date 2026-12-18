@@ -215,6 +215,62 @@ describe('Reported Questions Verification & Integrity Regression Tests', () => {
     expect(findQuestion(mug3Bank, 'MUG3-CH105-PATH-0095')).toBeNull();
   });
 
+  it('verifies December 2026 report fixes, relocations, and duplicate removals in MUG-3', () => {
+    const locate = (targetId: string): { chapterId: number; subjectId: string; question: any } | null => {
+      for (const ch of mug3Bank.chapters || []) {
+        for (const sub of ch.subjects || []) {
+          for (const q of sub.questions || []) {
+            if (String(q.id) === targetId) return { chapterId: ch.id, subjectId: sub.id, question: q };
+          }
+        }
+      }
+      return null;
+    };
+
+    // Semen analysis rewritten, corrected, and relocated to Physiology L11
+    const semen = locate('MUG3-CH2-HIST-0156');
+    expect(semen).toMatchObject({ chapterId: 3, subjectId: 'physiology' });
+    expect(semen!.question.lecture).toBe(11);
+    expect(semen!.question.options.length).toBe(4);
+    expect(semen!.question.correctIndex).toBe(2);
+    expect(semen!.question.options[2]).toContain('morphology');
+    expect(checkAnswerCorrect(semen!.question, 2)).toBe(true);
+    expect(checkAnswerCorrect(semen!.question, 0)).toBe(false);
+
+    // Bladder keratinizing SCC relocated to CA-2 Pathology L6
+    const bladderScc = locate('MUG3-CH205-PATH-0058');
+    expect(bladderScc).toMatchObject({ chapterId: 205, subjectId: 'pathology' });
+    expect(bladderScc!.question.lecture).toBe(6);
+
+    // Relocated CH5-PATH-50xx questions
+    const expectedLocations: Array<[string, number, string, number]> = [
+      ['MUG3-CH5-PATH-5010', 8, 'parasitology', 1],
+      ['MUG3-CH5-PATH-5011', 1, 'anatomy', 6],
+      ['MUG3-CH5-PATH-5012', 1, 'anatomy', 7],
+      ['MUG3-CH5-PATH-5013', 1, 'anatomy', 7],
+      ['MUG3-CH5-PATH-5015', 1, 'anatomy', 8],
+      ['MUG3-CH5-PATH-5016', 1, 'anatomy', 8],
+      ['MUG3-CH5-PATH-5017', 1, 'anatomy', 8],
+      ['MUG3-CH4-BIOC-0604', 2, 'histology', 1],
+      ['MUG3-CH4-BIOC-0603', 3, 'physiology', 1],
+    ];
+    for (const [id, chapterId, subjectId, lecture] of expectedLocations) {
+      const found = locate(id);
+      expect(found, `missing ${id}`).toMatchObject({ chapterId, subjectId });
+      expect(found!.question.lecture, `wrong lecture for ${id}`).toBe(lecture);
+    }
+
+    // Spelling fix in albumin filtration barrier explanation
+    expect(locate('MUG3-CH4-BIOC-0603')!.question.explanation).toContain('heparan sulfate');
+    expect(locate('MUG3-CH4-BIOC-0603')!.question.explanation).not.toContain('heparin sulfate');
+
+    // Leftover Formative Week 4 duplicates removed (already merged into 5008 & 5009)
+    expect(locate('MUG3-CH5-PATH-5044')).toBeNull();
+    expect(locate('MUG3-CH5-PATH-5045')).toBeNull();
+    expect(locate('MUG3-CH5-PATH-5008')).toMatchObject({ chapterId: 6, subjectId: 'pharma' });
+    expect(locate('MUG3-CH5-PATH-5009')).toMatchObject({ chapterId: 6, subjectId: 'pharma' });
+  });
+
   it('enforces zero questions in MUG-3 have OCR debris (PAGE/DATE/ANSWERS) or dangling single letters', () => {
     for (const ch of mug3Bank.chapters) {
       for (const sub of ch.subjects) {

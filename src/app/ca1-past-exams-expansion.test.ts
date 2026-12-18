@@ -40,7 +40,7 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     );
 
     expect(chapterCounts[101]).toBe(58);  // Anatomy & Embryology
-    expect(chapterCounts[102]).toBe(27);  // Histology
+    expect(chapterCounts[102]).toBe(26);  // Histology (relocated bladder SCC MUG3-CH205-PATH-0058 to ch205)
     expect(chapterCounts[103]).toBe(136); // Physiology (misplaced micro & BPH questions relocated and duplicate merged)
     expect(chapterCounts[104]).toBe(52);  // Biochemistry
     expect(chapterCounts[105]).toBe(32);  // Pathology (drug injury recall moved to CA2 Clinical)
@@ -49,7 +49,7 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     expect(chapterCounts[108]).toBe(0);   // Parasitology
 
     const totalCa1 = Object.values(chapterCounts).reduce((a, b) => a + b, 0);
-    expect(totalCa1).toBe(338); // Fully deduplicated CA-1 questions
+    expect(totalCa1).toBe(337); // Fully deduplicated CA-1 questions
   });
 
   const pdfAnchoredQuestions = ca1Chapters.flatMap((c) =>
