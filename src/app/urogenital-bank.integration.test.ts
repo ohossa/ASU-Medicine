@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(2560);
+    expect(rawQuestions.length).toBe(2564);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -111,7 +111,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       0,
     );
 
-    expect(practiceCount).toBe(1835);
+    expect(practiceCount).toBe(1839);
     expect(pastCount).toBe(725);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
@@ -182,6 +182,35 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(anomaly?.question.modelAnswer).toBe(
       'Bicornuate uterus results from incomplete fusion of the paired Müllerian ducts. In septate uterus the ducts fuse, but the intervening septum is incompletely resorbed.',
     );
+  });
+
+  it('loads the newly restored pathology, biochemistry, and pharmacology questions', async () => {
+    await ensureDataLoaded();
+    const reviewedMcqs = [
+      ['MUG3-CH5-PATH-5020', 5, 5, 'Impaired venous drainage through the left testicular vein'],
+      ['MUG3-CH6-PHAR-0605', 6, 1, 'Its effect on water excretion has a delayed, variable onset.'],
+    ] as const;
+    for (const [id, chapterId, lecture, answer] of reviewedMcqs) {
+      const found = findQuestionById(id);
+      expect(found?.chapter.id).toBe(chapterId);
+      expect(found?.question.lecture).toBe(lecture);
+      const question = found!.question;
+      expect(question.options?.[question.correctIndex!]).toBe(answer);
+      for (const index of question.options!.keys()) {
+        expect(checkAnswerCorrect(question, index)).toBe(index === question.correctIndex);
+      }
+    }
+    const enzyme = findQuestionById('MUG3-CH4-BIOC-0042');
+    expect(enzyme?.chapter.id).toBe(4);
+    expect(enzyme?.question).toMatchObject({
+      type: 'essay', lecture: 2, modelAnswer: 'Steroid 21-hydroxylase deficiency.',
+    });
+    const tumor = findQuestionById('MUG3-CH5-PATH-0095');
+    expect(tumor?.chapter.id).toBe(5);
+    expect(tumor?.question).toMatchObject({
+      type: 'essay', lecture: 7,
+      modelAnswer: 'Increased tumor aromatase activity converts more androgens to estrogens. Estrogens stimulate breast glandular growth.',
+    });
   });
 
   it('keeps unresolved review holds out of the student bank', () => {

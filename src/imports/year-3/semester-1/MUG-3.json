@@ -24338,6 +24338,18 @@
               ],
               "correctIndex": 1,
               "explanation": "Dihydrotestosterone (DHT) is the most potent endogenous androgen, binding the androgen receptor with higher affinity and slower dissociation than testosterone or DHEA."
+            },
+            {
+              "id": "MUG3-CH4-BIOC-0042",
+              "type": "essay",
+              "lecture": 2,
+              "sources": [
+                "Biochemistry/Biochemistry URO.pdf, PDF p. 5 Q17"
+              ],
+              "repetitionCount": 2,
+              "text": "Which enzyme deficiency is the most common cause of congenital adrenal hyperplasia?",
+              "explanation": "Reduced 21-hydroxylase activity impairs cortisol synthesis. Steroid precursors are diverted toward adrenal androgen production.",
+              "modelAnswer": "Steroid 21-hydroxylase deficiency."
             }
           ]
         }
@@ -26887,6 +26899,18 @@
               "explanation": "Male pubic hair typically exhibits a diamond/rhomboid pattern with its apex pointing upward toward the umbilicus, whereas female pubic hair forms an inverted triangle with a horizontal upper base and downward apex."
             },
             {
+              "id": "MUG3-CH5-PATH-0095",
+              "type": "essay",
+              "lecture": 7,
+              "sources": [
+                "Pathology/Pathology URO.pdf, PDF p. 10 Q16"
+              ],
+              "repetitionCount": 2,
+              "text": "How can a large-cell calcifying Sertoli cell tumor cause gynecomastia?",
+              "explanation": "Aromatase converts testosterone to estradiol and androstenedione to estrone.",
+              "modelAnswer": "Increased tumor aromatase activity converts more androgens to estrogens. Estrogens stimulate breast glandular growth."
+            },
+            {
               "id": "MUG3-CH5-PATH-5044",
               "type": "mcq",
               "lecture": 2,
@@ -27370,6 +27394,24 @@
               ],
               "correctIndex": 0,
               "explanation": "The tumor cells contain abundant lipid. Lipid and glycogen also contribute to the clear cytoplasm seen on routine sections."
+            },
+            {
+              "id": "MUG3-CH5-PATH-5020",
+              "type": "mcq",
+              "lecture": 5,
+              "sources": [
+                "Formatives/Formative quiz MCQ wk 4 (2023)_ Attempt review.pdf, PDF p. 2 Q3"
+              ],
+              "repetitionCount": 1,
+              "text": "A left renal tumor extends into the left renal vein. Which change best explains a new left-sided varicocele?",
+              "options": [
+                "Reduced arterial inflow through the left testicular artery",
+                "Impaired venous drainage through the left testicular vein",
+                "Obstruction of lymphatic drainage from the scrotal skin",
+                "Increased venous pressure in the right testicular vein"
+              ],
+              "correctIndex": 1,
+              "explanation": "The left testicular vein drains into the left renal vein. Obstruction raises pressure upstream and dilates the pampiniform plexus."
             }
           ]
         }
@@ -28620,6 +28662,24 @@
               ],
               "correctIndex": 3,
               "explanation": "Excessive NaHCO3 in lactic acidosis causes rebound metabolic alkalosis—not rebound acidosis—once organic lactate is hepatic-metabolized to bicarbonate, in addition to intracellular acidosis, hypernatremia, and volume overload."
+            },
+            {
+              "id": "MUG3-CH6-PHAR-0605",
+              "type": "mcq",
+              "lecture": 1,
+              "sources": [
+                "Pharmacology/ALAA uro mcq.pdf, PDF p. 1 Q5"
+              ],
+              "repetitionCount": 1,
+              "text": "Why is demeclocycline unsuitable when a prompt, predictable increase in renal free-water excretion is needed?",
+              "options": [
+                "Its effect depends on increasing aldosterone secretion.",
+                "It enhances the collecting duct response to vasopressin.",
+                "Its effect requires a fall in glomerular filtration rate.",
+                "Its effect on water excretion has a delayed, variable onset."
+              ],
+              "correctIndex": 3,
+              "explanation": "Demeclocycline reduces the kidney’s response to vasopressin. The resulting increase in free-water excretion develops slowly and varies between patients."
             },
             {
               "id": "MUG3-CH6-PHAR-0625",
