@@ -269,6 +269,42 @@ describe('Reported Questions Verification & Integrity Regression Tests', () => {
     expect(locate('MUG3-CH5-PATH-5045')).toBeNull();
     expect(locate('MUG3-CH5-PATH-5008')).toMatchObject({ chapterId: 6, subjectId: 'pharma' });
     expect(locate('MUG3-CH5-PATH-5009')).toMatchObject({ chapterId: 6, subjectId: 'pharma' });
+
+    // Pre-existing duplicates, copy-paste explanations, redundant stem keys, and misplacements cleaned
+    expect(locate('MUG3-CH1-ANAT-1057')).toBeNull();
+    expect(locate('MUG3-CH5-PATH-5006')).toMatchObject({ chapterId: 7, subjectId: 'microbiology' });
+    expect(locate('MUG3-CH2-HIST-0171')).toBeNull();
+    expect(locate('MUG3-CH2-HIST-0213')).toMatchObject({ chapterId: 2, subjectId: 'histology' });
+    expect(locate('MUG3-CH7-MICR-0199')).toBeNull();
+    expect(locate('MUG3-CH7-MICR-0048')).toMatchObject({ chapterId: 7, subjectId: 'microbiology' });
+
+    expect(locate('MUG3-CH1-ANAT-1021')!.question.explanation).toContain('levator prostatae');
+    expect(locate('MUG3-CH1-ANAT-1022')!.question.explanation).toContain('deep perineal pouch');
+    expect(locate('MUG3-CH1-ANAT-1026')!.question.explanation).toContain('anteflexion');
+    expect(locate('MUG3-CH1-ANAT-1026')!.question.explanation).not.toMatch(/papillomavirus/i);
+    expect(locate('MUG3-CH1-ANAT-1027')!.question.explanation).toContain('suspensory (infundibulopelvic)');
+    expect(locate('MUG3-CH1-ANAT-1023')!.question.options).toContain("Colles' fascia");
+
+    expect(locate('MUG3-CH1-ANAT-1058')).toMatchObject({ chapterId: 5, subjectId: 'pathology' });
+    expect(locate('MUG3-CH1-ANAT-1037')).toMatchObject({ chapterId: 5, subjectId: 'pathology' });
+    expect(locate('MUG3-CH1-ANAT-1038')).toMatchObject({ chapterId: 5, subjectId: 'pathology' });
+    expect(locate('MUG3-CH5-PATH-5049')).toMatchObject({ chapterId: 3, subjectId: 'physiology' });
+
+    const seenFingerprints = new Set<string>();
+    for (const ch of mug3Bank.chapters || []) {
+      for (const sub of ch.subjects || []) {
+        for (const item of sub.questions || []) {
+          const q = item as any;
+          expect('stem' in q, `redundant stem on ${q.id}`).toBe(false);
+          const fp = JSON.stringify([
+            String(q.text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(),
+            (q.options || []).map((o: string) => String(o).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()).sort(),
+          ]);
+          expect(seenFingerprints.has(fp), `duplicate fingerprint on ${q.id}`).toBe(false);
+          seenFingerprints.add(fp);
+        }
+      }
+    }
   });
 
   it('enforces zero questions in MUG-3 have OCR debris (PAGE/DATE/ANSWERS) or dangling single letters', () => {
