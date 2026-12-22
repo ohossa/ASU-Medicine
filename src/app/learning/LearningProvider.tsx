@@ -123,28 +123,30 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     async <T,>(method = "GET", body?: unknown, entriesCursor = "full"): Promise<T> => {
       const requestId = activeId.current;
       if (!requestId || authId.current !== requestId) throw new Error("Your answers are saved on this device.");
-      const t = await token.current();
-      if (activeId.current !== requestId) throw new Error("Account changed.");
-      if (!t) throw new Error("Sign in to sync your learning.");
-      const response = await fetch(
-        "/api/learning" + (method === "GET" ? `?${new URLSearchParams({ period, entriesCursor })}` : ""),
-        {
-          method,
-          headers: {
-            Authorization: `Bearer ${t}`,
-            "Content-Type": "application/json",
+      const send = async (refreshToken = false) => {
+        if (authId.current !== requestId) throw new Error("Account changed.");
+        const t = await token.current(refreshToken ? { skipCache: true } : undefined);
+        if (authId.current !== requestId) throw new Error("Account changed.");
+        if (!t) throw new Error("Sign in to sync your learning.");
+        return fetch(
+          "/api/learning" + (method === "GET" ? `?${new URLSearchParams({ period, entriesCursor })}` : ""),
+          {
+            method,
+            headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" },
+            body: body ? JSON.stringify(body) : undefined,
+            signal: AbortSignal.timeout(30000),
           },
-          body: body ? JSON.stringify(body) : undefined,
-          signal: AbortSignal.timeout(30000),
-        },
-      );
+        );
+      };
+      let response = await send();
+      if (response.status === 401) response = await send(true);
       const result = await response.json();
       if (!response.ok) {
         const localPreview = import.meta.env.DEV &&
           ["localhost", "127.0.0.1"].includes(window.location.hostname);
         const err = new Error(localPreview && response.status === 503
           ? "Cloud learning is unavailable in this local preview. Your saved activity remains available."
-          : result.error ?? "Learning sync failed.");
+          : result?.error ?? "Learning sync failed.");
         (err as any).status = response.status;
         throw err;
       }
@@ -189,7 +191,10 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     const id = userId;
     if (!id || authId.current !== id || busy.current.has(id) || navigator.onLine === false) return;
     const initialQueue = readQueue(id);
-    if (initialQueue.length === 0) return;
+    if (initialQueue.length === 0) {
+      await refresh();
+      return;
+    }
     busy.current.add(id);
     setSyncing(true);
     let flushed = false;
@@ -234,8 +239,15 @@ export function LearningProvider({ children }: { children: ReactNode }) {
         };
 
         try {
-          const receipt = await request<{ unprocessedQuestionIds?: string[] }>("POST", mergedSubmission);
-          const unprocessed = new Set(receipt?.unprocessedQuestionIds ?? []);
+          const receipt = await request<{ personal: number; competitive: number; unprocessedQuestionIds?: string[] }>(
+            "POST", mergedSubmission,
+          );
+          const rejected = receipt?.unprocessedQuestionIds;
+          if (!Number.isSafeInteger(receipt?.personal) || !Number.isSafeInteger(receipt?.competitive) ||
+              (rejected !== undefined && (!Array.isArray(rejected) || rejected.some((qid) => !uniqueItems.has(qid))))) {
+            throw new Error("Learning sync did not confirm your answers. They are still saved on this device.");
+          }
+          const unprocessed = new Set(rejected ?? []);
           const isUnprocessed = (noticeId: string) => [...unprocessed].some((id) => noticeId === id || noticeId.startsWith(id + "/"));
           const acknowledged = batch.flatMap((item) => item.xpNoticeIds ?? []).filter((id) => !isUnprocessed(id));
           if (acknowledged.length) {
@@ -315,6 +327,10 @@ export function LearningProvider({ children }: { children: ReactNode }) {
         void retry();
       }
     };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === queueKey(userId)) setPending(readQueue(userId).length);
+    };
+    window.addEventListener("storage", onStorage);
     window.addEventListener("online", onOnline);
     window.addEventListener("focus", onFocus);
     document.addEventListener("visibilitychange", onVisibility);
@@ -324,6 +340,7 @@ export function LearningProvider({ children }: { children: ReactNode }) {
       }
     }, 60000);
     return () => {
+      window.removeEventListener("storage", onStorage);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onVisibility);
@@ -395,7 +412,7 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     [userId, request, refresh],
   );
   const discard = () => {
-    if (userId) {
+    if (userId && !busy.current.has(userId)) {
       localStorage.removeItem(queueKey(userId));
       setPending(0);
       setError("");

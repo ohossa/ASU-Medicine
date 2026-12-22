@@ -1,111 +1,35 @@
-# Learning Hub, Cloud Sync, and Dual Leaderboard Architecture
+# My Progress, learning sync, and XP
 
-Status: Fully migrated to Supabase PostgreSQL 15 with zero-reset immunity, automated self-healing XP reconciliation, bilingual display name profanity filtering, and dual (public opt-in + private master admin) leaderboards.
+My Progress opens `/learning`. The pending banner counts submissions saved on the current device. A submission can include several answers. The header cloud status describes general portal sync and can report success while learning submissions are still pending.
 
----
+| Path | Data and authority |
+| --- | --- |
+| `/api/learning` on Vercel | Clerk authenticates the account. Cloudflare D1 stores graded answers, XP, activity and leaderboard data. Redis is the legacy mode when D1 is unconfigured. |
+| `/api/sync` on Vercel | Account preferences, local quiz history, bookmarks and drafts. The current progress blob goes to R2, with compatibility for legacy data. |
+| My Progress dashboard | Reads confirmed data through the learning API. It can show an account-scoped cached snapshot during a failure. The history cursor lets it fetch changed or deleted entries since the last read. |
 
-## 1. Architecture Overview
+## What happens after an answer
 
-```mermaid
-flowchart TD
-    Client[Student Browser / React Client] -->|/api/sync| SyncAPI[Vercel Serverless Sync API]
-    Client -->|/api/learning| LearnAPI[Vercel Serverless Learning API]
-    Admin[Admin Portal] -->|/api/admin-analytics| AdminAPI[Admin Analytics Gateway]
+1. The app saves a submission to the account-scoped browser queue before sending it. The XP bubble is provisional. The progress total comes from the server.
+2. The learning API verifies the Clerk token and academic year, loads the selected canonical module, and grades against the current published answer. The bank editor, student bank and learning service share the published overlay rules for version checks, moves, creates and deletes. A stale overlay from a previous release cannot insert a second copy into the grading bank.
+3. The server records the learning entries and applicable XP transactionally. The ledger prevents a duplicate reward after a repeat attempt or a lost response. The client removes confirmed items from the queue and retains any references returned in `unprocessedQuestionIds`. A malformed success response leaves the batch queued.
+4. The client retries once with a freshly minted Clerk token on HTTP 401. It retries saved submissions after reconnecting, returning to the tab, or choosing **Sync now**. An unavailable service, invalid batch or year conflict leaves outstanding items on the device.
 
-    SyncAPI <--> UP[(Supabase: user_progress)]
-    LearnAPI <--> LP[(Supabase: learning_profiles)]
-    LearnAPI <--> LE[(Supabase: learning_entries)]
-    AdminAPI <--> Clerk[(Clerk Identity API)]
-    AdminAPI <--> LP
-    AdminAPI <--> UP
-```
+A retired question can remain pending because its original answer can no longer be graded from the published bank. A live correction and an offline submission can arrive in either order. Investigate the source ID, module and answer-key history before applying a recovery. Preserve answer meaning when considering a mapping, especially for answer-option indices and case parts.
 
----
+## Incident recovery
 
-## 2. Zero-Reset Immunity & Academic Year Protection
+- Open My Progress in the browser profile that showed the issue. Let the initial retry settle before recording the pending count and visible error. Keep the browser data and account intact. **Discard pending** removes unconfirmed learning submissions.
+- Reproduce with a dedicated test account and an eight-submission fixture. Test partial rejection, lost responses, a revoked or expired token, reconnect, and a second tab. Check the original account only within its authorized scope. Record per-answer outcomes without copying private answers, tokens, or identifiers into release notes.
+- For a failure limited to one module, load the production bank with current published edits. Check version guards, reused IDs and moved or retired questions. For widespread failures, check D1 quota, binding and schema health, R2 and Redis as applicable, and Clerk session configuration.
+- Retry the original queue after deployment. Pending zero confirms the queue drained. Confirm the relevant answer receipts or stored entries before reporting that all of the original answers were recovered.
 
-1. **Atomic Year Resolution (`api/sync.ts`)**:
-   - `academic_year` in `user_progress` is never defaulted to `1`.
-   - On POST: Synchronizes explicit academic year preference (`asu_preferences:<userId>:academic-year`), portal year, or active learning profile year.
-   - On GET: If a student's stored data contains a higher academic year (e.g., Year 3 `MGL-3`), the API automatically heals and serves their true academic year.
-2. **Context-Aware Learning Year (`api/learning.ts`)**:
-   - `service.year(id)` checks explicit preferences, `learning_profiles.year`, and queries the student's recent module entries in `learning_entries` (e.g. `MGL-3` module code suffix `-3` resolves to Year 3).
-3. **Unconditional Question Submission (`src/app/App.tsx`)**:
-   - Client submission is decoupled from transient client-side active-year state, ensuring all answered questions in valid modules are submitted for XP grading.
+## Session restoration
 
----
+Clerk controls the real browser session, its expiration and revocation. The local snapshot renders an account-scoped shell during startup and supports offline review. Vercel APIs require a valid Clerk token. When Clerk explicitly reports signed out, the app clears that snapshot and shows sign-in. To investigate recurring prompts, verify the production publishable-key instance, frontend domain and dashboard session options. Test a browser reopen and actual sign-out in the affected browser profile.
 
-## 3. Automated Self-Healing XP Reconciliation
+## Release checks
 
-1. **Self-Healing Engine (`server/learning-store.ts`)**:
-   - In `getProfile(id, year)`: If a student's profile has `xp: 0` or `level: 1` but they have answered questions in `learning_entries`, the server queries their unique correct questions, awards $10\text{ XP}$ per question, calculates their true level ($\lfloor\text{XP}/500\rfloor + 1$), and immediately persists it to Supabase `learning_profiles`.
-2. **Foreign Key Integrity**:
-   - `award()` guarantees that `learning_profiles` exists in Supabase *before* inserting attempt records into `learning_entries`, completely eliminating foreign key constraint failures.
-3. **Cross-Module Progress Visibility (`dashboard`)**:
-   - Module progress calculations receive all of the student's answered entries across all modules, ensuring that modules like GIT & Liver Module (`MGL-3`) display true attempt counts and mastery instead of "0 of 6532 attempted".
+Run `npm test`, `npm run typecheck`, and `npm run build`. The targeted suites are `learning-bank`, `learning-service`, `learning-queue`, `learningQuestionVersions`, `App.optimisticAuth`, and the `sync-api`, `sync-r2` and `sync-year-preservation` suites. Confirm the intended commit on Vercel and GitHub Pages. For a bank release, check the generated manifest and served assets independently of the learning API.
 
----
-
-## 4. Bilingual Display Name Profanity Filter (`server/profanity-filter.ts`)
-
-- **Bilingual Detection**: High-performance, zero-dependency validator covering English and Arabic (Egyptian slang + Modern Standard Arabic) profanities, vulgarities, slurs, insults, and harassment.
-- **Anti-Evasion Normalization**:
-  - Arabic: Strips tashkeel (diacritics), tatweel (kashida), normalizes alef variants (أ, إ, آ, ٱ $\to$ ا), taa marbouta (ة $\to$ ه), alef maqsura (ى $\to$ ي), and collapses repeated characters.
-  - English: Lowercases, strips punctuation, translates common leetspeak substitutions (`1`/`!` $\to$ `i`, `0` $\to$ `o`, `$` $\to$ `s`, `@` $\to$ `a`), and collapses repeated letters.
-  - Word-boundary matching protects authentic student names (e.g. "مصطفى", "Dr. Sarah", "Ahmed Mohamed", "نور الدين").
-- **Client & Server Enforcement**:
-  - Validated server-side in `server/learning-service.ts` settings endpoint.
-  - Real-time client-side feedback in `src/pages/LearningHub.tsx` with live character counter (3–24 characters) and inline alert banner.
-
----
-
-## 5. Dual Leaderboards
-
-### A. Public Leaderboard (`src/pages/LearningHub.tsx`)
-- Accessible via the **Leaderboard** tab on the Progress page.
-- **Participation is completely optional**: Includes an accessible switch toggle (*"Show my name on the leaderboard"*).
-- Apple HIG Top 3 Podium:
-  - 🥇 **#1 Champion** (Gold ring, crown badge)
-  - 🥈 **#2 Contender** (Silver ring, medal badge)
-  - 🥉 **#3 Achiever** (Bronze ring, medal badge)
-- Ranked roster list with current user highlighted (`isYou: true`, *"You · أنت"*).
-- Segmented toggle: **This Week** (`weekly`) vs. **All Time** (`all`).
-- Friendly empty state with Trophy icon when no one has opted in yet.
-
-### B. Master Admin Leaderboard (`server/admin-analytics-service.ts`, `src/pages/admin/AdminAnalyticsView.tsx`)
-- Private panel for portal administrators.
-- **100% Account Visibility**: Queries Clerk Backend Users API and joins with Supabase `learning_profiles`, `user_progress`, and `presence`.
-- Displays **real student names** (First + Last), **verified primary email addresses**, **Clerk profile photos/avatars**, and **public aliases**.
-- Multi-field search across real name, email, account ID, and alias.
-- Filter by Academic Year (All, Year 1–5), Online-only filter, and multi-metric sorting.
-
----
-
-## 6. Egress & PostgreSQL Disk IO Optimization
-
-1. **Lightweight Academic Year Resolution (`/api/sync?field=year`)**:
-   - `useAcademicYear.ts` queries `/api/sync?field=year`, returning 30 bytes instead of transferring the monolithic 500KB `data JSONB` payload (99.99% egress reduction).
-2. **Server-Side TOAST Write Guard (`api/sync.ts`)**:
-   - Compares incoming merged payload against existing `user_progress.data`. If identical, skips `supabase.from('user_progress').upsert()`, completely eliminating unnecessary TOAST writes, WAL generation, and Disk IOPS depletion.
-3. **Admin Analytics Payload Restraint (`server/admin-analytics-service.ts`)**:
-   - Excludes `data` from `user_progress` query (only selects `user_id, academic_year, updated_at`), reducing query payload across 234 enrolled accounts from 46.8 MB to 12 KB per request.
-   - Restricts `learning_entries` to 2,000 rows with essential columns (`user_id, module_code, question_id, chapter_id, correct, created_at`).
-   - Implements a 30-second in-memory server cache to eliminate egress thrashing from frequent admin views or auto-refreshes.
-4. **Client-Side Sync Debouncing (`src/app/hooks/useCloudSync.ts`)**:
-   - Implements a 5-second debounced coalescing window for `triggerCloudSync()` during quiz solving, slashing network write frequency by over 90%.
-   - Registers immediate flushes on `beforeunload` and `visibilitychange: hidden` so zero student progress is ever lost.
-5. **Self-Healing Scan Restraint (`server/learning-store.ts`)**:
-   - In `getProfile()`: Only scans `learning_entries` if `profile.xp === 0`, saving thousands of repetitive table reads and megabytes of egress on standard sessions.
-
----
-
-## 7. Client Hardware & Compositor Architecture
-
-1. **Apple HIG Pure CSS Mesh Gradients (`src/app/App.tsx`, `src/app/lib/fx.config.ts`)**:
-   - Replaced unthrottled 2D canvas with static, GPU-composited CSS mesh gradients with `transform: translateZ(0)` and `contain: strict`.
-   - Default `reactiveBackground: false` in `fx.config.ts` guarantees **0.0% CPU and 0.0% GPU 3D load** on laptops, keeping cooling fans completely silent and secondary-monitor video (e.g. YouTube) at smooth 60 FPS.
-2. **Defensive Canvas Throttling (`src/app/components/ui/InteractiveBackground.tsx`)**:
-   - Eliminated `ctx.filter = blur(5px)` (Skia convolution blur) and chromatic aberration translate passes.
-   - Hard 30 FPS frame rate clamp regardless of monitor refresh rate (120Hz/144Hz).
-   - Auto-sleep timer pauses the animation loop completely (0 FPS) after 2 seconds of inactivity while students read stems.
-
+Use [Cloudflare deployment and storage](CLOUDFLARE_MIGRATION.md), the [website release workflow](../WEBSITE_UI_WORKFLOW.md), and the [question import and release workflow](../QUESTION_IMPORT_WORKFLOW.md) for changes that cross those boundaries.

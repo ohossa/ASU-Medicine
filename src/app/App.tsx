@@ -28,7 +28,7 @@ import { LanguageProfilePage } from './components/profile/LanguageProfilePage';
 import { AcademicYearProfilePage } from './components/profile/AcademicYearProfilePage';
 
 import Dashboard from '../pages/Dashboard';
-import { isOptimisticallyAuthenticated, setCachedSession, clearCachedSession } from './auth/cachedSession';
+import { getCachedSession, isOptimisticallyAuthenticated, setCachedSession, clearCachedSession } from './auth/cachedSession';
 import { updatePageHead } from './utils/pageTitle';
 import { usePageTracking } from './hooks/usePageTracking';
 
@@ -1807,7 +1807,7 @@ function MainApp() {
 }
 
 export default function App() {
-  const { isLoaded, isSignedIn } = useAuth();
+  const { isLoaded, isSignedIn, userId } = useAuth();
   const { user } = useUser();
   const deferredMounted = useDeferredMount();
   const isDevPreview = Boolean(
@@ -1817,24 +1817,16 @@ export default function App() {
   );
 
   const [optimisticAuth, setOptimisticAuth] = useState(() => isOptimisticallyAuthenticated());
-  const [authResolved, setAuthResolved] = useState(false);
+  const signedOut = isLoaded && isSignedIn === false;
 
   useEffect(() => {
-    if (isLoaded) {
-      if (isSignedIn) {
-        setOptimisticAuth(true);
-        setAuthResolved(true);
-      } else {
-        // Debounce unauthenticated transition to prevent split-second flash during Clerk session hydration
-        const timer = setTimeout(() => {
-          setOptimisticAuth(false);
-          clearCachedSession();
-          setAuthResolved(true);
-        }, 250);
-        return () => clearTimeout(timer);
-      }
+    if (signedOut) {
+      clearCachedSession();
+      setOptimisticAuth(false);
+    } else if (isSignedIn) {
+      setOptimisticAuth(true);
     }
-  }, [isLoaded, isSignedIn]);
+  }, [signedOut, isSignedIn]);
 
   useEffect(() => {
     if (isLoaded && isSignedIn && user) {
@@ -1857,12 +1849,13 @@ export default function App() {
     }
   }, [isLoaded, isSignedIn]);
 
-  const isAuthenticated = isSignedIn || isDevPreview || (optimisticAuth && (!isLoaded || !authResolved));
+  const isAuthenticated = isSignedIn || isDevPreview || (optimisticAuth && !signedOut);
+  const sessionAccount = userId ?? (optimisticAuth && !signedOut ? getCachedSession()?.userId : undefined);
 
   return (
     <ThemeProvider>
-      {!isLoaded && !isAuthenticated && !isDevPreview && <LoadingScreen/>}
-      {(isAuthenticated || isLoaded) && (
+      {!signedOut && !isAuthenticated && <LoadingScreen />}
+      {(isAuthenticated || signedOut) && (
         <>
           {/* Apple HIG Pure Medical Ambient Mesh Gradients (Zero CPU & Zero GPU 3D Load) */}
           <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none select-none" style={{ contain: 'strict', transform: 'translateZ(0)' }}>
@@ -1884,7 +1877,7 @@ export default function App() {
           </div>
 
           {isAuthenticated ? (
-            <BrowserRouter>
+            <BrowserRouter key={sessionAccount}>
               <ReportProvider><LearningProvider><ProgressProvider>
                 <MainApp />
                 {FX.DEFERRED_FX ? (

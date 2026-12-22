@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import App from './App';
 import * as cachedSessionModule from './auth/cachedSession';
 
 let mockIsLoaded = false;
-let mockIsSignedIn = false;
+let mockIsSignedIn: boolean | undefined = false;
 let mockUser: any = null;
 
 const { MockUserButton } = vi.hoisted(() => {
@@ -113,6 +113,25 @@ describe('App Optimistic Local-First Authentication', () => {
     // Dashboard renders immediately on frame 0
     expect(screen.getByTestId('dashboard-screen')).toBeInTheDocument();
     expect(screen.queryByTestId('loading-screen')).not.toBeInTheDocument();
+  });
+
+  it("keeps the study shell mounted while Clerk finishes restoring the same account", async () => {
+    cachedSessionModule.setCachedSession({ userId: "user_123" });
+    const { rerender } = render(<App />);
+    const dashboard = screen.getByTestId("dashboard-screen");
+
+    mockIsLoaded = true;
+    mockIsSignedIn = undefined;
+    rerender(<App />);
+    expect(screen.getByTestId("dashboard-screen")).toBe(dashboard);
+    expect(screen.queryByTestId("login-screen")).not.toBeInTheDocument();
+
+    mockIsSignedIn = true;
+    mockUser = { id: "user_123" };
+    await act(async () => { rerender(<App />); });
+    expect(screen.getByTestId("dashboard-screen")).toBeInTheDocument();
+    expect(screen.queryByTestId("login-screen")).not.toBeInTheDocument();
+    expect(cachedSessionModule.getCachedSession()?.userId).toBe("user_123");
   });
 
   it('signs the user out to LoginScreen if Clerk server reports the session is invalid', async () => {

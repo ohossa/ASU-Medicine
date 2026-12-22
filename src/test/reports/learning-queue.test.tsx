@@ -16,7 +16,7 @@ vi.mock("@clerk/clerk-react", () => ({
   useAuth: () => ({
     userId: auth.id,
     isLoaded: auth.loaded,
-    getToken: async () => auth.id,
+    getToken: async (options?: { skipCache?: boolean }) => options?.skipCache ? `${auth.id}-refreshed` : auth.id,
   }),
 }));
 function Harness() {
@@ -64,7 +64,7 @@ it("keeps failed submissions durable and only uses server-confirmed XP", async (
       json: async () =>
         options.method === "GET"
           ? { profile: { xp: 0 }, entries: [], leaderboard: [] }
-          : { error: "Sync unavailable" },
+          : fail ? { error: "Sync unavailable" } : { personal: 5, competitive: 5 },
     })),
   );
   render(
@@ -229,7 +229,8 @@ it("keeps an offline reload queued, then sends correct and wrong retries in thei
     if (options.method === "POST") {
       posts.push(JSON.parse(options.body).items[0].answer);
     }
-    return { ok: true, json: async () => ({ profile: { xp: 10 }, entries: [], leaderboard: [] }) };
+    return { ok: true, json: async () => options.method === "POST"
+      ? { personal: 10, competitive: 10 } : { profile: { xp: 10 }, entries: [], leaderboard: [] } };
   });
   vi.stubGlobal("fetch", fetch);
 
@@ -265,7 +266,8 @@ it("preserves temporary year conflicts while sending items for the current year"
         return { ok: false, status: 409, json: async () => ({ error: "Sync your current academic year to submit these answers." }) };
       }
     }
-    return { ok: true, json: async () => ({ profile: { xp: 0 }, entries: [], leaderboard: [] }) };
+    return { ok: true, json: async () => options.method === "POST"
+      ? { personal: 0, competitive: 0 } : { profile: { xp: 0 }, entries: [], leaderboard: [] } };
   }));
   render(<LearningProvider><Harness /></LearningProvider>);
   await screen.findByText("Sync your current academic year to submit these answers.");
@@ -293,10 +295,40 @@ it("keeps only unprocessed answers after a partial acknowledgment", async () => 
   } }]));
   vi.stubGlobal("fetch", vi.fn(async (_url, options) => ({
     ok: true, json: async () => options.method === "POST"
-      ? { personal: 10, unprocessedQuestionIds: ["retired"] }
+      ? { personal: 10, competitive: 10, unprocessedQuestionIds: ["retired"] }
       : { profile: { xp: 10 }, entries: [], leaderboard: [] },
   })));
   render(<LearningProvider><Harness /></LearningProvider>);
   await screen.findByText("Some answers could not be accepted and are still saved on this device.");
   expect(JSON.parse(localStorage.getItem(key)!)[0].submission.items).toEqual([{ questionId: "retired", answer: true }]);
+});
+
+it("preserves eight queued submissions without a receipt, then retries once with a renewed token", async () => {
+  const key = queueKey("alice");
+  const queued = Array.from({ length: 8 }, (_, i) => ({
+    id: String(i),
+    submission: { moduleCode: "MUG-3", items: [{ questionId: `q${i}`, answer: i === 0 ? false : true }] },
+  }));
+  localStorage.setItem(key, JSON.stringify(queued));
+  let healthy = false;
+  const writes: string[] = [];
+  vi.stubGlobal("fetch", vi.fn(async (_url, opts) => {
+    if (opts.method !== "POST") {
+      return { ok: true, json: async () => ({ profile: { xp: 0 }, entries: [], leaderboard: [] }) };
+    }
+    writes.push(opts.headers.Authorization);
+    if (!healthy) return { ok: true, json: async () => ({}) };
+    if (opts.headers.Authorization === "Bearer alice") {
+      return { status: 401, ok: false, json: async () => ({ error: "Expired token" }) };
+    }
+    expect(JSON.parse(opts.body).items).toEqual(queued.flatMap(entry => entry.submission.items));
+    return { ok: true, json: async () => ({ personal: 70, competitive: 70 }) };
+  }));
+  render(<LearningProvider><Harness /></LearningProvider>);
+  await screen.findByText("Learning sync did not confirm your answers. They are still saved on this device.");
+  expect(JSON.parse(localStorage.getItem(key)!)).toEqual(queued);
+  healthy = true;
+  fireEvent.click(screen.getByText("Retry"));
+  await screen.findByText("0 pending");
+  expect(writes).toEqual(["Bearer alice", "Bearer alice", "Bearer alice-refreshed"]);
 });

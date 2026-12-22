@@ -248,15 +248,15 @@ export default function LearningHub({
                 ? " Showing your last successfully synced records."
                 : ""}
             </p>
-            <button onClick={() => void learning.retry()}>
+            <button onClick={() => void learning.retry()} disabled={learning.syncing}>
               <RefreshCw size={14} /> Retry sync
             </button>
           </div>
         )}
         {learning.pending > 0 && (
           <div className="learning-notice">
-            <p>
-              {learning.pending} learning updates saved on this device, waiting
+            <p role="status">
+              {learning.pending} {learning.pending === 1 ? "learning update" : "learning updates"} saved on this device, waiting
               to sync.
             </p>
             <button
@@ -269,6 +269,7 @@ export default function LearningHub({
                 : (ar ? "مزامنة الآن" : "Sync now")}
             </button>
             <button
+              disabled={learning.syncing}
               onClick={() => {
                 if (
                   window.confirm(
