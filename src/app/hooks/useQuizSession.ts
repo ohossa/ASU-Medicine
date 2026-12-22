@@ -5,6 +5,8 @@ import type { QuizAnswer } from '../types';
 import type { TimerMode } from '../components/TimerSettingsPanel';
 
 export interface QuizSessionSave {
+  moduleCode?: string;
+  studyMode?: "mcq" | "essay" | "mixed";
   examChoiceSeed?: number;
   questionVersions?: string[];
   questionIds?: Array<string | number>;

@@ -322,6 +322,8 @@ function QuizFlowWrapper({
         <Suspense fallback={<QuizSkeleton />}>
           <QuizInterface
             chapter={quizPayload.chapter}
+            moduleCode={studyMode === "practical" ? undefined : selectedModule.code}
+            studyMode={studyMode === "practical" ? undefined : studyMode ?? undefined}
             subject={quizPayload.subject}
             questions={quizPayload.questions}
             onBack={() => {
@@ -886,7 +888,7 @@ function MainApp() {
     if (!selectedModule || !quizPayload) return;
     const id = String(question.id);
     const saved = submitLearning(
-      { moduleCode: selectedModule.code, items: [{ questionId: id, answer }] },
+      { moduleCode: selectedModule.code, items: [{ questionId: id, answer, assessmentVersion: question.contentVersion }] },
       { defer: true, xp: learningXpHints(question, answer) },
     );
     if (saved) {
@@ -912,7 +914,7 @@ function MainApp() {
         const questionId = String(question.id);
         return answer === undefined || saved?.get(questionId) === JSON.stringify(answer)
           ? []
-          : [{ questionId, answer }];
+          : [{ questionId, answer, assessmentVersion: question.contentVersion }];
       });
       submitLearning({ moduleCode: selectedModule.code, items: remaining }, { defer: true });
       void syncLearning();
@@ -1261,8 +1263,8 @@ function MainApp() {
             {/* Main Dashboard page */}
             <Route path="/" element={
               <Dashboard studentYear={activeStudentYear ?? 3}
-                userButton={customUserButton} 
-                onOpenTrackerSelector={() => navigate('/learning')}
+                accountId={user?.id}
+                userButton={customUserButton}
               />
             } />
 
@@ -1841,7 +1843,6 @@ export default function App() {
     }
   }, [isLoaded, isSignedIn, user]);
 
-  useEffect(() => { void import('../pages/YearModules'); }, []);
   useEffect(() => {
     if (isLoaded && isSignedIn) {
       performance.mark('asu:shell-ready');

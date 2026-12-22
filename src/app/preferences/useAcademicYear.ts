@@ -1,3 +1,4 @@
+import { fetchWithSession } from '../auth/fetchWithSession';
 import {useAuth} from '@clerk/clerk-react';
 import {useCallback,useEffect,useRef,useState} from 'react';
 
@@ -14,12 +15,10 @@ function cached(key:string){try{return parsePreference(localStorage.getItem(key)
 const pendingReads=new Map<string,Promise<YearPreference|null>>();
 const recentReads=new Map<string,{at:number;value:string}>();
 function hasFreshRead(key:string,saved:YearPreference|null){const recent=recentReads.get(key);return !!recent&&Date.now()-recent.at<60_000&&recent.value===JSON.stringify(saved);}
-async function readCloudYear(key:string,getToken:()=>Promise<string|null>){
+async function readCloudYear(key:string,getToken:Parameters<typeof fetchWithSession>[2],isCurrent:()=>boolean){
  const pending=pendingReads.get(key);if(pending)return pending;
  const job=(async()=>{
-  const token=await getToken();
-  if(!token)throw new Error('Sign in to load your year.');
-  const response=await fetch('/api/sync?field=year',{headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(15_000)});
+  const response=await fetchWithSession('/api/sync?field=year',{signal:AbortSignal.timeout(15_000)},getToken,isCurrent);
   if(!response.ok)throw new Error('Cloud preference could not be loaded. Please retry.');
   const payload=await response.json();
   return parsePreference(payload.data?.[key]) ?? (typeof payload.year === 'number' ? { year: payload.year, version: 1, timestamp: Date.now() } : null);
@@ -47,7 +46,7 @@ export function useAcademicYear(){
     if(localPreview || !userId)preference=cached(key);
     else {
      const reuse=reload===0&&hasFreshRead(key,saved);didRead=!reuse;
-     preference=reuse?saved:await readCloudYear(key,()=>tokenRef.current());
+     preference=reuse?saved:await readCloudYear(key,options=>tokenRef.current(options),()=>currentId.current===id);
     }
     if(!active)return;
     // A year saved while this read was in flight must not be overwritten.
@@ -66,8 +65,7 @@ export function useAcademicYear(){
   if(!Number.isInteger(year)||year<1||year>5)throw new Error('Choose a valid academic year.');
   const key=academicYearKey(id);const preference:YearPreference={year,version:1,timestamp:Date.now()};
   if(userId && !localPreview){
-   const token=await tokenRef.current();
-   const response=await fetch('/api/sync',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({[key]:preference}),signal:AbortSignal.timeout(15_000)});
+   const response=await fetchWithSession('/api/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({[key]:preference}),signal:AbortSignal.timeout(15_000)}, options=>tokenRef.current(options),()=>currentId.current===id);
    if(!response.ok)throw new Error('Your year could not be saved to the cloud. Please try again.');
   }
   if(currentId.current!==id)return;

@@ -1,6 +1,6 @@
 # My Progress, learning sync, and XP
 
-My Progress opens `/learning`. The pending banner counts submissions saved on the current device. A submission can include several answers. The header cloud status describes general portal sync and can report success while learning submissions are still pending.
+My Progress opens `/learning`. The pending banner counts submissions saved on the current device. A submission can include several answers. The header sync action shows pending learning submissions and retries both account sync paths.
 
 | Path | Data and authority |
 | --- | --- |
@@ -11,7 +11,7 @@ My Progress opens `/learning`. The pending banner counts submissions saved on th
 ## What happens after an answer
 
 1. The app saves a submission to the account-scoped browser queue before sending it. The XP bubble is provisional. The progress total comes from the server.
-2. The learning API verifies the Clerk token and academic year, loads the selected canonical module, and grades against the current published answer. The bank editor, student bank and learning service share the published overlay rules for version checks, moves, creates and deletes. A stale overlay from a previous release cannot insert a second copy into the grading bank.
+2. The learning API verifies the Clerk token and academic year, loads the selected canonical module, and grades against the current published answer. New submissions carry the version the student saw. When that assessment changes before sync, the original response stays pending because option positions or grading may have changed. The bank editor, student bank and learning service share the published overlay rules for version checks, moves, creates and deletes. A stale overlay from a previous release cannot insert a second copy into the grading bank.
 3. The server records the learning entries and applicable XP transactionally. The ledger prevents a duplicate reward after a repeat attempt or a lost response. The client removes confirmed items from the queue and retains any references returned in `unprocessedQuestionIds`. A malformed success response leaves the batch queued.
 4. The client retries once with a freshly minted Clerk token on HTTP 401. It retries saved submissions after reconnecting, returning to the tab, or choosing **Sync now**. An unavailable service, invalid batch or year conflict leaves outstanding items on the device.
 

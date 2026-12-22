@@ -67,9 +67,9 @@ export function SubjectSelect({chapter,onBack,onSelectSubject,breadcrumbPath,use
   const load=(key:string):QuizSessionSave|null=>{try{return JSON.parse(localStorage.getItem(`asu_quiz_session:${account??'guest'}:${chapter.id}:${key}`)??'null');}catch{return null;}};
   const run=topicPracticeBatch(chapter,topic,size,attempted,load);setSessionTopic(null);onSelectSubject(run.subject,run.questions);
  };
- return <div dir={rtl?'rtl':'ltr'} className="min-h-screen text-foreground">
+ return <div dir={rtl?'rtl':'ltr'} className="study-shell min-h-screen">
   <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
-   <nav aria-label={rtl?'مسار التنقل':'Breadcrumb'} className="sticky top-3 z-20 mb-8 flex items-center gap-3 rounded-2xl border border-border bg-card/90 px-3 py-2 glass-panel">
+   <nav aria-label={rtl?'مسار التنقل':'Breadcrumb'} className="sticky top-3 z-20 mb-8 flex items-center gap-3 rounded-2xl border border-[var(--study-rule)] bg-[var(--study-surface)] px-3 py-2">
     <button type="button" onClick={()=>branch?chooseBranch(null):onBack()} aria-label={rtl?'رجوع':'Back'} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><BackArrow size={18} aria-hidden="true"/></button>
     <FlowBreadcrumbs crumbs={crumbs} rtl={rtl}/>
     <ShuffleSwitch/>{userButton&&<div className="shrink-0">{userButton}</div>}

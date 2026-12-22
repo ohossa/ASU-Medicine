@@ -1,12 +1,13 @@
 import { ReportError } from "./report-service.js";
 import { prepareReward } from "./learning-policy.js";
 import { REWARDS, TITLES } from "../src/app/learning/contracts.js";
+import type { LearningQuestionSnapshot } from "./learning-bank.js";
 import type { QuestionSnapshot } from "../src/app/reports/contracts.js";
 import { validateDisplayName } from "./profanity-filter.js";
 interface Dependencies {
   authenticate: (token: string) => Promise<{ id: string }>;
   year: (id: string) => Promise<number>;
-  bank: (code: string) => Promise<Map<string, QuestionSnapshot>>;
+  bank: (code: string) => Promise<Map<string, LearningQuestionSnapshot>>;
   award: (
     id: string,
     year: number,
@@ -72,7 +73,8 @@ export function createLearningService(d: Dependencies) {
         }
         seen.add(item.questionId);
         const snapshot = bank.get(item.questionId);
-        if (!snapshot) {
+        if (!snapshot ||
+            (item.assessmentVersion !== undefined && item.assessmentVersion !== snapshot.assessmentVersion)) {
           unprocessedQuestionIds.push(item.questionId);
           continue;
         }

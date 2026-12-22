@@ -1,7 +1,7 @@
 # ASU Medical Portal — Master Architectural Encyclopedia & System Specification
 
 > **Target Audience:** All current and future AI coding agents, engineering leads, and medical content reviewers working on the ASU Medical Portal.  
-> **Source of Truth:** Generated from deterministic AST analysis, semantic graph modeling, and empirical verification of the codebase (7,991 nodes, 13,096 edges, 1,135 communities, 1,145 wiki articles).
+> **Source of truth:** The checked-in code, release manifests, deployment settings, and current [operating runbook](LEARNING_PROGRESS_XP.md).
 
 ---
 
@@ -11,7 +11,7 @@ The **ASU Medical Portal** is a high-performance, mobile-first, offline-capable 
 
 ### Core Architectural Axioms
 1. **Zero Bundle Question Inlining:** Question banks are NEVER bundled into the JavaScript main thread. A prebuild generator compiles lightweight metadata (`bankManifest.json`); actual module banks are loaded dynamically on demand.
-2. **Deterministic Content & Learning Hashes:** Question identities (`id`), content versions (`contentVersion`), and canonical learning hashes are decoupled. Server-side corrections overlay client questions seamlessly without invalidating ongoing user sessions.
+2. **Deterministic Content & Learning Hashes:** Question identities (`id`), content versions (`contentVersion`), and canonical learning hashes are decoupled. Version guards keep answer keys and ordered options aligned. A changed assessment can invalidate a saved attempt or keep a submitted answer pending.
 3. **Strict Curriculum Hierarchy Integrity:**
    - **Integrated Modules:** `Chapter` (System/Block) → `Subject` (Discipline: Anatomy, Histology, Pathology, etc.) → `Questions`.
    - **Subject-First Modules:** `Subject` → `Topic` → `Questions`.
@@ -25,7 +25,7 @@ The **ASU Medical Portal** is a high-performance, mobile-first, offline-capable 
 
 ```mermaid
 flowchart TD
-    subgraph Client ["Client Layer (React 19 + Vite + Tailwind CSS)"]
+    subgraph Client ["Client Layer (React 18 + Vite + Tailwind CSS)"]
         App["App.tsx (Root Shell & Screen State)"]
         Nav["Curriculum Navigation<br/>(Dashboard, ChapterSelect, SubjectSelect, FlowBreadcrumbs)"]
         Search["Client Search Indexer<br/>(QuestionSearch, useSearchIndex, engine.ts)"]
@@ -48,9 +48,11 @@ flowchart TD
     end
 
     subgraph CloudLayer ["Cloud Database & Edge Layer (server/ & api/)"]
-        Supabase["Supabase PostgreSQL 15<br/>(aws-0-eu-central-1 pooler :6543)"]
-        Tables["Tables: question_reports, report_replies,<br/>question_edits, question_edit_history"]
-        Fallback["Resilient Ring Buffer / Redis Fallback"]
+        D1["Cloudflare D1<br/>Learning, edits, reports and presence"]
+        R2["Cloudflare R2<br/>Progress blobs, snapshots and backups"]
+        Clerk["Clerk<br/>Sessions and account identity"]
+        Learning["Vercel /api/learning"]
+        Sync["Vercel /api/sync"]
         Inbox["report-inbox.ts & question-edit-service.ts"]
     end
 
@@ -59,9 +61,10 @@ flowchart TD
     App --> Nav --> Solvers --> Dash
     App --> Admin --> Inbox
     Solvers <--> Cache <--> Loader <--> Banks
-    Solvers --> Inbox --> Supabase
-    Supabase <--> Tables
-    Supabase -.->|Auto-Recovery| Fallback
+    Solvers --> Inbox --> D1
+    Solvers --> Learning --> D1
+    App --> Sync --> R2
+    App --> Clerk
     App --> Search <--> Cache
 ```
 
@@ -138,32 +141,13 @@ Governed by [`QUESTION_IMPORT_WORKFLOW.md`](file:///Users/omarhossa/Documents/Me
 
 ---
 
-### Subsystem 7: Supabase PostgreSQL 15 Database, Error Reporting & Live Question Management (`server/`)
-- **Supabase PostgreSQL 15 Architecture ([`server/supabase-db.ts`](file:///Users/omarhossa/Documents/Medcine%20ASU/ASU-Medical-Portal/server/supabase-db.ts)):**
-  - **Relational Tables:**
-    - `question_reports`: Complete audit log of student feedback, category, explanation, snapshot (JSONB), verification status, reporter Clerk metadata, and resolution notes.
-    - `report_replies`: History of institutional correspondence delivered to students.
-    - `question_edits`: Dynamic live question overrides across modules, storing module code, chapter, subject, question (JSONB), revision number, and deletion status (`deleted BOOLEAN`).
-    - `question_edit_history`: Immutable revision log tracing every edit, author, and timestamp.
-  - **Connection Pooling & Resilient Fallback:** Powered by Supabase pgBouncer on port `6543` in transaction pooling mode. Features a dual-layer auto-recovery mechanism: if Supabase experiences maintenance, latency, or connection drops, writes seamlessly spool into a local ring buffer or Redis fallback without dropping student reports.
-- **On-The-Spot Question Editing & Curriculum Relocation ([`InlineQuestionEditor.tsx`](file:///Users/omarhossa/Documents/Medcine%20ASU/ASU-Medical-Portal/src/app/components/InlineQuestionEditor.tsx)):**
-  - Enables instant inline patch editing of question stem, choices, designated correct answer, faculty explanation, and cross-subject curriculum relocation directly from report cards.
-  - **Curriculum Relocation with Stable ID Invariant:** Relocates questions between chapters, subjects, and lecture topics via `targetChapterId` and `targetSubjectId`. Crucially preserves canonical question IDs (`question.id`), ensuring student quiz history, learning logs, bookmarks, and reports remain intact without ID jumps or bank corruption.
-  - **Optimistic Concurrency Control:** Automatically fetches the live server revision (`action=single`) on mount and pre-save, preventing HTTP 409 conflict errors across concurrent admin sessions.
-- **Apple HIG Question Deletion & Instant Restore Lifecycle ([`DeleteQuestionModal.tsx`](file:///Users/omarhossa/Documents/Medcine%20ASU/ASU-Medical-Portal/src/app/components/DeleteQuestionModal.tsx)):**
-  - **Destructive Confirmation Modal:** Accessible material dialog (`role="dialog"`, `aria-modal="true"`) with backdrop blur (`backdrop-blur-md bg-black/60`), soft rose destructive styling, and $\ge 44\text{px}$ touch targets.
-  - **Auto-Resolve Integration:** Checkbox automatically marks the linked student report as `fixed` with note *"Question removed from student practice."* upon deletion.
-  - **Reversible Practice Exclusion:** `DELETE /api/question-bank` records `deleted: true`. Practice loaders (`learning-bank.ts`, `publishedEdits.ts`) immediately filter out the question from student quizzes while preserving history.
-  - **Instant Restore Pathway:** Question snapshot card renders an Apple-styled warning banner with a **Restore Question** button that issues `PATCH /api/question-bank` (`deleted: false`) to reinstate the question instantly.
-- **Verified Student Email System & Structural Humanizer ([`ReportReplyComposer.tsx`](file:///Users/omarhossa/Documents/Medcine%20ASU/ASU-Medical-Portal/src/pages/ReportReplyComposer.tsx)):**
-  - Integrated in-portal email delivery system communicating directly with students via Resend and verified institutional relays.
-  - **Context-Rich Templates:** Automatically embeds the original question text, all options (with designated answer), explanation, and student report notes so students have complete context even months after reporting.
-  - **Full Founder Attribution:** Official signature and communication attributed to founder **Omar HossamEldin Maged** (`ASUCodes`).
-  - **AI Chat Importer & Structural Humanizer ([`review-context.ts`](file:///Users/omarhossa/Documents/Medcine%20ASU/ASU-Medical-Portal/src/app/reports/review-context.ts)):**
-    - "Copy Review Context" prompt contains embedded `/structural-humanizer` and anti-AI instructions for ChatGPT/Claude/Gemini to draft pure medical explanations without chatbot filler or slop.
-    - Dedicated "Paste AI Explanation / Chat" panel cleans em dashes, curly quotes, sycophancy, and AI buzzwords, then automatically replaces draft placeholders.
+### Subsystem 7: D1, R2, reporting and live question management
 
----
+- [D1 schema](../server/d1-schema.sql) covers learning records, question edits, reports and presence. [R2 sync](../api/sync.ts) owns the bulky account progress state.
+- [Question edits](../server/question-edit-store.ts) use a revision-guarded write. A move keeps the stored edit identity and its history. A conflict returns HTTP 409, and an unconfirmed primary write returns HTTP 503. Production does not report an in-memory edit as published.
+- [Published overlays](../src/app/lib/publishedEdits.ts) apply the same baseline checks in the browser and learning service. IDs stay stable across chapter and subject moves. Superseded overlays and duplicate creates do not add a second question to the grading bank.
+- [Learning submissions](LEARNING_PROGRESS_XP.md) are graded on the server. New submissions include the assessment version used by the quiz. A changed assessment or missing question is held in the queue. Older submissions retain the compatibility path without a submitted version.
+- Report responses are managed separately through the reporting system and its configured mail provider.
 
 ### Subsystem 8: Exclusive Owner Deep Analytics & Real-Time Presence (`server/admin-analytics-service.ts`)
 - **Access Guard:**
@@ -281,24 +265,13 @@ The ASU Medical Portal features a private command center located at `/admin` and
 - **Direct Human Review:** Replaced automated AI pre-triage with clean, unhindered faculty review workflows.
 - **Inline Editing:** Administrators can edit question stems, choices, designated correct answer indices, and detailed clinical explanations directly within the analytics reports without reloading question banks.
 
-### 6.5 Supabase PostgreSQL 15 Migration & Resilient Report Pipeline
-The student reporting pipeline (`server/report-question.ts`, `server/report-store.ts`, `server/report-service.ts`, `server/supabase-db.ts`, `api/question-reports.ts`) is backed by Supabase PostgreSQL 15, guaranteeing high-throughput durability, ACID guarantees, and zero lost reports:
-- **Relational Tables & Schema:**
-  - `question_reports`: Stores student feedback, full question snapshot (JSONB), Clerk identity details, status, and resolution history.
-  - `question_edits`: Stores live question patches, lecture routing, revision counter, and `deleted` flag.
-  - `report_replies`: Stores student email correspondence delivered via Resend.
-- **Two-Pass Chapter Resolution:** Resolves questions strictly against client-provided chapter IDs first, falling back immediately to a complete scan across all module chapters. Prevents false 404s when practice assessments or exam configurations use synthetic or differing chapter identifiers (e.g. CA-2 vs practice bank).
-- **Dual-Layer Fallback Queue:** If Supabase connection pooler is unreachable or unconfigured, reports automatically buffer into an in-memory queue (`fallbackReports`) or Redis, returning immediate HTTP 200/201 success confirmation to the student. Fallback records merge seamlessly into admin views.
-- **Auth Resilience:** Student authentication resolves valid JWT token claims directly if external Clerk REST endpoints experience latency, preserving reporting availability.
-- **Direct Faculty Review Trust:** Student reporting interface reflects human-first faculty review, explicitly removing legacy AI review references.
+### 6.5 Report storage
 
-### 6.6 Concurrency Control, Deletion & Instant Restoration Lifecycle
-- **Zero-Conflict Revision Sync:** To eliminate HTTP 409 conflicts during consecutive live edits, `InlineQuestionEditor` and `DeleteQuestionModal` query `action=single` immediately before mutating the database, ensuring optimistic locks use the true live revision.
-- **Reversible Deletion Standard:**
-  1. Deletion sets `deleted: true` and bumps `revision` in Supabase `question_edits`.
-  2. Loaders (`learning-bank.ts`, `publishedEdits.ts`) exclude deleted questions from quizzes.
-  3. The Question Snapshot card displays an Apple-styled warning banner: *"Question Removed from Student Practice"*.
-  4. Instant restoration via **Restore Question** button executes `PATCH /api/question-bank` with `{ deleted: false }`, immediately un-deleting the question for all students.
+The report API resolves the question snapshot and uses the configured D1-backed report store. The [Cloudflare migration guide](CLOUDFLARE_MIGRATION.md) records the retired Supabase architecture and its data recovery tools.
+
+### 6.6 Revision control, removal and restoration
+
+Edits check the current persisted revision at the write boundary. Concurrent authoring can produce HTTP 409. Reload the current revision before reapplying the edit. Deletion is a published overlay that removes the question from practice while keeping existing history. Restoring removes the deletion overlay through an authorized revisioned edit.
 
 ### 6.7 Edge & Serverless Security Architecture
 - **Origin Reflection Protection:** Token verification across serverless functions (`api/sync.ts`, `server/admin-analytics-service.ts`) enforces strict whitelists of verified production domains (`https://asu.codes`, `https://www.asu.codes`, `https://asu-medicine.vercel.app`) without reflecting unverified request `Origin` headers into authorized parties.
@@ -313,9 +286,9 @@ The student reporting pipeline (`server/report-question.ts`, `server/report-stor
 - **Content Security Policy & Modern Transport:** `vercel.json` enforces HSTS (`max-age=63072000; includeSubDomains; preload`), strict Content Security Policy (`default-src 'self'`, whitelisted Clerk/Upstash/AI endpoints, `frame-ancestors 'self'`), COOP (`same-origin-allow-popups`), and CORP (`same-origin`).
 - **Apple-Design Security UI:** The client integrates an Apple HIG-compliant glassmorphic security notification system (`SecurityNoticeToast.tsx`) with $\ge 44\text{px}$ touch targets, smooth spring motion, and WCAG AAA contrast for auth challenge handling and rate-limiting alerts.
 
-### 6.8 Indestructible Cache & Auto-Update Architecture (iPadOS/iOS Safari & Cross-Platform)
+### 6.8 Service worker and update delivery
 To eliminate stale PWA cache trapping—particularly on Mobile Safari / iPadOS where home-screen web apps and Safari tabs aggressively pinned precached App Shells—the portal implements a multi-layer autonomous self-healing and update delivery architecture:
-- **Decoupled Network-First Navigation:** Workbox's legacy `NavigationRoute(createHandlerBoundToURL("index.html"))` is replaced with `navigateFallback: null` and a runtime caching rule for `request.mode === 'navigate'` using `NetworkFirst` (with a 2-second timeout and `PrecacheFallbackPlugin({ fallbackURL: "/index.html" })`). When online, every page load or refresh receives fresh HTML from Vercel immediately; when offline, it falls back to cache instantly.
+- **Decoupled Network-First Navigation:** Workbox's legacy `NavigationRoute(createHandlerBoundToURL("index.html"))` is replaced with `navigateFallback: null` and a runtime caching rule for `request.mode === 'navigate'` using `NetworkFirst` (with a separate runtime navigation cache). When online, every page load or refresh receives fresh HTML from Vercel immediately; when offline, it falls back to cache instantly.
 - **Strict Edge Invalidation Headers:** `vercel.json` enforces `no-cache, no-store, must-revalidate` along with `Pragma: no-cache` and `Expires: 0` for `/(sw.js|workbox-*.js|manifest.webmanifest|manifest.json|version.json|registerSW.js|index.html|)`.
 - **Dynamic Chunk Preload Auto-Recovery:** A global `window.addEventListener("vite:preloadError")` catches post-deploy chunk hash mismatches (when older chunk hashes are purged from edge CDN), automatically pruning navigation caches and soft-reloading once per 15-second window without user intervention or broken views.
 - **Autonomous Version Poller (`useVersionCheck`):** Automatically polls `/version.json` with `cache: 'no-store'` on initial mount, window `focus`, and iPad `visibilitychange` (app resume).
@@ -330,25 +303,15 @@ To eliminate stale PWA cache trapping—particularly on Mobile Safari / iPadOS w
 - **Free Mobile Alternative & Humanized Setup:** Features an expandable, humanized instruction card (*"New to Anki? Quick Setup & Mobile Guide"*) linking to the Ain Shams Notion tutorial and pointing iPhone/iPad users to MemU as a 100% free iOS alternative to the paid AnkiMobile app.
 - **Apple HIG Materials & Motion:** Employs Liquid Glass materials (`backdrop-blur-xl bg-white/80 dark:bg-stone-900/80 border border-stone-200/80 dark:border-white/10`), $\ge 44\text{px}$ touch targets across all segmented controls and download pills, spring transitions, and full WCAG accessibility.
 
-### 6.10 30-Point Performance Optimization, Egress Elimination & Apple HIG Skeletons Architecture
-To ensure instantaneous page transitions, zero UI stutter, and permanent elimination of database egress bottlenecks:
-- **Phase 1 ETag Verification (`api/sync.ts`):** Client `GET /api/sync` requests send `If-None-Match`. The endpoint queries ONLY `updated_at` (30 bytes). If timestamps match, it returns `304 Not Modified` with 0 bytes of `data` read from Supabase, slashing sync bandwidth by >99% (~15 GB/mo saved).
-- **PostgreSQL 15 Deep JSONB RPC (`merge_user_progress`):** Eliminates full-row read-modify-write loops on `POST /api/sync`. PostgreSQL executes `data || p_patch` atomically inside the engine and returns lightweight metadata.
-- **Server-Side In-Memory LRU (`dashboardMemoryCache`):** 60-second TTL in-memory LRU in `server/learning-store.ts` for student learning dashboards, invalidating automatically on new answer awards or profile updates.
-- **Projection Minimization:** Replaced all `select('*')` patterns in `server/learning-store.ts` and `server/admin-analytics-service.ts` with explicit column projections.
-- **Hardware-Accelerated Apple HIG Shimmer Skeletons:** Zero-layout-shift skeletons (`ShimmerSkeleton.tsx`, `LearningHubSkeleton.tsx`, `QuizSkeleton.tsx`, `AdminAnalyticsSkeleton.tsx`) matching exact card geometry with semantic dark/light tokens.
-- **DOM Content Virtualization:** Integrated CSS `content-visibility: auto` and `contain-intrinsic-size` across long lists (1,045 student analytics cards, question search results), dropping DOM layout costs by >80%.
-- **Modern WebP Conversion:** All high-resolution visual assets (`social-preview.png`, `luro-anki-logo.png`, `favicon-512.png`) converted to modern WebP, dropping image payload by 94.8% (from 1.2 MB to 65 KB).
-- **Font Weight Pruning:** Cleaned up 28 unused `@font-face` blocks from `fonts.css`, retaining only the 4 Apple HIG typographic weights (400, 500, 600, 700) with `font-display: swap`.
-- **Core Web Vitals Real User Monitoring:** Embedded zero-dependency PerformanceObserver tracking real-world LCP, INP, CLS, FCP, and TTFB.
+### 6.10 Study performance and offline state
 
-### 6.11 Pre-Launch Security Toolkit Architecture
-Hardens trust boundaries and eliminates credential exposure across all portal infrastructure:
-- **Supabase PostgreSQL 15 RLS Lockdown (`20261101_security_rls_lockdown.sql`):** Direct PostgREST table permissions revoked from the public `anon` role across all tables (`user_progress`, `reports`, `report_replies`, `question_edits`, `presence`, `learning_profiles`, `learning_entries`, `ai_hint_logs`, `triage_assessments`). Full access is granted exclusively to `service_role` through trusted serverless functions.
-- **Fail-Closed Credential Guards (`server/supabase-client.ts`):** Removed hardcoded fallback project URLs and anon keys; serverless backends fail closed if environment variables are unconfigured.
-- **Security Audit Logger (`server/security-logger.ts`):** In-memory 500-event ring buffer capturing unauthenticated access, admin route violations (403), and rate limit strikes (429).
-- **Report & Presence Rate Limiting:** Sliding-window rate limiters prevent spamming student feedback tickets and sanitize alias strings against script/HTML injection.
-- **HTTP Security Headers (`vercel.json`):** Configured with `X-Frame-Options: DENY` on API routes, `X-Content-Type-Options: nosniff`, `X-XSS-Protection: 1; mode=block`, and strict HSTS (`max-age=63072000; includeSubDomains; preload`).
+- The home screen reads account-scoped saved practice metadata without loading every bank. Modules use lazy chunks and My Progress indexes question locations once per bank revision.
+- The study shell uses opaque surfaces, responsive layouts, visible focus and 44px primary controls. The chapter library has no continuous decorative animations.
+- The learning dashboard uses a cursor for changed entries. The general sync API uses ETags where available. The measured production signals are LCP, INP and CLS, together with API errors and D1 usage.
+
+### 6.11 Runtime trust boundaries
+
+Clerk verifies the session token. API handlers enforce account and owner authorization separately from browser UI state. Keep D1, R2 and provider credentials in their configured server environments. See the [release workflow](../WEBSITE_UI_WORKFLOW.md) and [storage runbook](CLOUDFLARE_MIGRATION.md) for verification before and after changes.
 
 ### 6.12 The Anti-Average Custom 404 Experience (`src/pages/NotFoundPage.tsx`)
 Inspired by [404s.design/sites/anti-average](https://www.404s.design/sites/anti-average) and Apple Human Interface Guidelines:

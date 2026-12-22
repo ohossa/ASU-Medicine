@@ -1,3 +1,4 @@
+import { fetchWithSession } from "../auth/fetchWithSession";
 import { useEffect, useCallback, useRef, useState } from 'react';
 import {setHistoryAccount,historyStorageKey,HISTORY_WIRE_KEY} from '../learning/historyScope';
 import {mergeHistory} from '../../../shared/cloud-merge';
@@ -120,17 +121,12 @@ export function useCloudSync() {
         return;
       }
 
-      const token = await getTokenRef.current();
-      if(activeUser.current!==userId)return;
-      const res = await fetch('/api/sync', {
+      const res = await fetchWithSession('/api/sync', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: payloadStr,
-        signal: AbortSignal.timeout(30000)
-      });
+        signal: AbortSignal.timeout(30000),
+      }, options => getTokenRef.current(options), () => activeUser.current === userId);
 
       if (!res.ok) {
         const errText = await res.text();
@@ -148,6 +144,7 @@ export function useCloudSync() {
       });
       updateCloudSyncInfo({ status: 'synced', lastSyncedAt: new Date(), error: null });
     } catch (err) {
+      if (activeUser.current !== userId) return;
       console.error("Cloud push failed:", err);
       updateCloudSyncInfo({ status: 'error', error: err instanceof Error ? err.message : 'Push failed' });
     } finally {
@@ -173,15 +170,12 @@ export function useCloudSync() {
       const before = new Map<string,string|null>();
       for(let i=0;i<localStorage.length;i++) { const key=localStorage.key(i);if(key)before.set(key,localStorage.getItem(key)); }
       try {
-        const token = await getTokenRef.current();
         const lastEtag = lastEtagRef.current;
-        const res = await fetch('/api/sync', {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            ...(lastEtag ? { 'If-None-Match': lastEtag } : {})
-          },
-          signal: AbortSignal.timeout(30000)
-        });
+        const res = await fetchWithSession('/api/sync', {
+          headers: lastEtag ? { 'If-None-Match': lastEtag } : {},
+          signal: AbortSignal.timeout(30000),
+        }, options => getTokenRef.current(options), () => isMounted && activeUser.current === userId);
+        if (!isMounted || activeUser.current !== userId) return;
 
         if (res.status === 304) {
           // HTTP 304 Not Modified: Cloud data is identical to local, 0 bytes egress transferred
@@ -301,6 +295,7 @@ export function useCloudSync() {
         }
       } catch (err) {
         console.error("Cloud pull failed:", err);
+        if (!isMounted || activeUser.current !== userId) return;
         updateCloudSyncInfo({ status: 'error', error: err instanceof Error ? err.message : 'Sync failed' });
       } finally { pulling = false; }
     };

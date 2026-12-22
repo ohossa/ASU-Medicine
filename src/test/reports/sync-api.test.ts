@@ -5,6 +5,7 @@ vi.mock('@clerk/backend',()=>({verifyToken:mocks.verifyToken}));
 vi.mock('@upstash/redis',()=>({Redis:class {set=mocks.set;del=mocks.del;scan=mocks.scan;get=mocks.get;eval=mocks.eval;}}));
 afterEach(()=>{vi.unstubAllEnvs();vi.resetModules();vi.clearAllMocks();});
 async function call(body:any,configure?:()=>void){
+ vi.stubEnv('CLERK_SECRET_KEY','test');
  vi.stubEnv('UPSTASH_REDIS_REST_URL','https://redis.test');vi.stubEnv('UPSTASH_REDIS_REST_TOKEN','test');vi.stubEnv('REDIS_URL','');
  mocks.eval.mockImplementation(async(_script,keys,args)=>{await mocks.set(keys[0],args[1]);return 1;});
  configure?.();
@@ -66,4 +67,15 @@ it('does not replace a newer phone resume with an older computer save',async()=>
  const res=await call({'asu_quiz_session:owner:1:Oral':{timestamp:10,current:1,answers:{}}});
  expect(res.status).toHaveBeenCalledWith(200);
  expect(JSON.parse(decompress(mocks.set.mock.calls[0][1])!)).toMatchObject({timestamp:20,current:16});
+});
+
+it('refuses cloud writes when Clerk verification is missing or rejects the session', async () => {
+ const missing = await call({theme:'light'}, () => vi.stubEnv('CLERK_SECRET_KEY', ''));
+ expect(missing.status).toHaveBeenCalledWith(503);
+ expect(mocks.verifyToken).not.toHaveBeenCalled();
+ mocks.verifyToken.mockRejectedValueOnce(new Error('Clerk verification details'));
+ const rejected = await call({theme:'light'});
+ expect(rejected.status).toHaveBeenCalledWith(401);
+ expect(rejected.json).toHaveBeenCalledWith({error:'Unauthorized: Clerk verification failed'});
+ expect(mocks.set).not.toHaveBeenCalled();
 });

@@ -45,7 +45,7 @@ export interface LearningDashboardResponse extends LearningDashboard {
 
 export interface LearningSubmission {
   moduleCode: string;
-  items: Array<{ questionId: string; answer: unknown }>;
+  items: Array<{ questionId: string; answer: unknown; assessmentVersion?: string }>;
 }
 export const REWARDS = [
   { id: "default", name: "Classic", level: 1 },

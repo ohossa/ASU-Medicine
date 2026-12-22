@@ -85,7 +85,7 @@ The complete schema is maintained in [`server/d1-schema.sql`](file:///Users/omar
 
 ---
 
-## 5. Supabase Data Ingestion Tool
+## 5. Historical Supabase data ingestion
 
 A standalone CLI tool has been engineered to import historical Supabase data exports into Cloudflare D1:
 
@@ -126,3 +126,11 @@ npx tsx scripts/import-supabase-export.ts --file ./reports.json --dry-run
 ### 3. Real-Time Sync & Presence Frequency
 - Reduced sync debounce from 5,000ms to 3,000ms in `src/app/hooks/useCloudSync.ts`, providing near-instant cross-device synchronization without egress concerns.
 - Reduced presence heartbeat interval from 180s to 30s in `src/app/hooks/usePresence.ts` for live active-user tracking.
+
+## Current release and recovery checks
+
+Vercel serves the student site's API. GitHub Pages is a separate static mirror. Check each deployment against its expected commit. Keep D1 and R2 credentials scoped to their own services and configured in the server environment.
+
+The learning API grades from the published bank and D1 edit snapshots. A D1 outage leaves attempts queued and prevents publication of edits that could not be persisted. Verify the affected module with the real published overlay list, plus the SQLite edit concurrency tests. Use a separate environment to verify a backup restore before any production schema change. No migration is required for the revision guard or the optional assessment version on new submissions.
+
+For the student recovery procedure, use [My Progress and sync](LEARNING_PROGRESS_XP.md). For questions, use the [question import and release workflow](../QUESTION_IMPORT_WORKFLOW.md).

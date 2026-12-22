@@ -1,7 +1,7 @@
 import { createClerkClient, verifyToken } from "@clerk/backend";
 import { ReportError, type Identity } from "./report-service.js";
 export const OWNER_EMAIL = "omarhmaged@gmail.com";
-export async function authenticateReportUser(token: string): Promise<Identity> {
+async function verifySession(token: string) {
   const secretKey = process.env.CLERK_SECRET_KEY;
   if (!secretKey)
     throw new ReportError(
@@ -28,6 +28,16 @@ export async function authenticateReportUser(token: string): Promise<Identity> {
     );
   }
   if (!claims.sub) throw new ReportError(401, "Please sign in to continue.");
+  return { claims, secretKey };
+}
+
+export async function authenticateLearningUser(token: string): Promise<{ id: string }> {
+  const { claims } = await verifySession(token);
+  return { id: claims.sub };
+}
+
+export async function authenticateReportUser(token: string): Promise<Identity> {
+  const { claims, secretKey } = await verifySession(token);
   let user: import("@clerk/backend").User | null = null;
   try {
     user = await createClerkClient({ secretKey }).users.getUser(claims.sub);

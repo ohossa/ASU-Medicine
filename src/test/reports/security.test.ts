@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
-import { authenticateReportUser } from "../../../server/report-auth";
+import { authenticateLearningUser, authenticateReportUser } from "../../../server/report-auth";
 import { sendReportEmail } from "../../../server/report-email";
 import type { QuestionReport } from "../../app/reports/contracts";
 const clerk = vi.hoisted(() => ({ verifyToken: vi.fn(), getUser: vi.fn() }));
@@ -95,6 +95,10 @@ describe("Report authentication", () => {
     await expect(authenticateReportUser("token")).rejects.toMatchObject({
       status: 503,
     });
+  });
+  it("authorizes learning by verified account ID without fetching profile data", async () => {
+    await expect(authenticateLearningUser("token")).resolves.toEqual({ id: "u1" });
+    expect(clerk.getUser).not.toHaveBeenCalled();
   });
   it("validates token authorized parties", async () => {
     await authenticateReportUser("token");

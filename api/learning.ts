@@ -1,5 +1,5 @@
 import LZString from "lz-string";
-import { authenticateReportUser } from "../server/report-auth.js";
+import { authenticateLearningUser } from "../server/report-auth.js";
 import { evalRedis } from "../server/report-store.js";
 import { ReportError, isReportError } from "../server/report-service.js";
 import { learningBank } from "../server/learning-bank.js";
@@ -29,7 +29,7 @@ function checkRateLimit(id: string, maxPerMinute = 2500): boolean {
 }
 
 const service = createLearningService({
-  authenticate: authenticateReportUser,
+  authenticate: authenticateLearningUser,
   bank: learningBank,
   award,
   dashboard,

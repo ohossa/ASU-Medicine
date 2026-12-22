@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { useAuth } from "@clerk/clerk-react";
+import { fetchWithSession } from "../auth/fetchWithSession";
 import { getCachedSession } from "../auth/cachedSession";
 import type { LearningXpHint } from "./learningAnswerGrade";
 import type {
@@ -123,23 +124,17 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     async <T,>(method = "GET", body?: unknown, entriesCursor = "full"): Promise<T> => {
       const requestId = activeId.current;
       if (!requestId || authId.current !== requestId) throw new Error("Your answers are saved on this device.");
-      const send = async (refreshToken = false) => {
-        if (authId.current !== requestId) throw new Error("Account changed.");
-        const t = await token.current(refreshToken ? { skipCache: true } : undefined);
-        if (authId.current !== requestId) throw new Error("Account changed.");
-        if (!t) throw new Error("Sign in to sync your learning.");
-        return fetch(
-          "/api/learning" + (method === "GET" ? `?${new URLSearchParams({ period, entriesCursor })}` : ""),
-          {
-            method,
-            headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" },
-            body: body ? JSON.stringify(body) : undefined,
-            signal: AbortSignal.timeout(30000),
-          },
-        );
-      };
-      let response = await send();
-      if (response.status === 401) response = await send(true);
+      const response = await fetchWithSession(
+        "/api/learning" + (method === "GET" ? `?${new URLSearchParams({ period, entriesCursor })}` : ""),
+        {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: body ? JSON.stringify(body) : undefined,
+          signal: AbortSignal.timeout(30000),
+        },
+        (options) => token.current(options),
+        () => authId.current === requestId,
+      );
       const result = await response.json();
       if (!response.ok) {
         const localPreview = import.meta.env.DEV &&
@@ -214,7 +209,8 @@ export function LearningProvider({ children }: { children: ReactNode }) {
           const items = item.submission.items.filter((answer) => answer?.questionId);
           if (batch.length && (uniqueItems.size + items.length > 50 || items.some((answer) => {
             const previous = uniqueItems.get(answer.questionId);
-            return previous && JSON.stringify(previous.answer) !== JSON.stringify(answer.answer);
+            return previous && (previous.assessmentVersion !== answer.assessmentVersion ||
+              JSON.stringify(previous.answer) !== JSON.stringify(answer.answer));
           }))) break;
 
           // The server accepts one answer per question in a batch. Keep changed answers in order.

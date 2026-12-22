@@ -269,8 +269,8 @@ export function ChapterSelect({
       <article
         key={chapter.id}
         onClick={() => onSelectChapter(chapter)}
-        className="cs-enter group relative overflow-hidden bg-card border border-border dark:border-white/[0.06] glass-panel rounded-[28px] p-6 transition-all duration-300 hover:scale-[1.015] hover:-translate-y-2 hover:border-gray-300 dark:hover:border-white/[0.14] cursor-pointer"
-        style={{ animationDelay: `${120 + index * 70}ms` }}
+        className="group relative overflow-hidden bg-card border border-border dark:border-white/[0.06] glass-panel rounded-[28px] p-6 transition-all duration-300 hover:scale-[1.015] hover:-translate-y-2 hover:border-gray-300 dark:hover:border-white/[0.14] cursor-pointer"
+
       >
         {/* Corner gradient accent */}
         <div
@@ -334,33 +334,10 @@ export function ChapterSelect({
     d ? d.toLocaleDateString(isRTL ? 'ar' : 'en', { month: 'short', day: 'numeric' }) : '—';
 
   return (
-    <div dir={isRTL ? 'rtl' : 'ltr'} className="relative min-h-screen overflow-hidden text-foreground">
-      {/* Self-contained animations (framer-motion intentionally not imported) */}
-      <style>{`
-        @keyframes cs-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes cs-float-a { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px, 40px); } }
-        @keyframes cs-float-b { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-40px, -30px); } }
-        @keyframes cs-hue { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-        .cs-enter { opacity: 0; animation: cs-fade-up .55s cubic-bezier(.21,.65,.36,1) forwards; }
-        .cs-blob-a { animation: cs-float-a 14s ease-in-out infinite; }
-        .cs-blob-b { animation: cs-float-b 18s ease-in-out infinite; }
-        .cs-gradient-title {
-          background-image: linear-gradient(120deg, #10B981, #06B6D4, #3B82F6, #8B5CF6);
-          background-size: 300% 300%;
-          animation: cs-hue 8s ease-in-out infinite;
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-        }
-      `}</style>
-
-
-      <div aria-hidden className="cs-blob-a pointer-events-none absolute -top-40 -left-40 h-[480px] w-[480px] rounded-full bg-gradient-radial from-physiology/4 to-transparent blur-3xl" />
-      <div aria-hidden className="cs-blob-b pointer-events-none absolute -bottom-40 -right-40 h-[480px] w-[480px] rounded-full bg-gradient-radial from-anatomy/4 to-transparent blur-3xl" />
-
+    <div dir={isRTL ? 'rtl' : 'ltr'} className="study-shell relative min-h-screen">
       <div className="relative mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
         {/* Unified Header Card Panel */}
-        <div className="cs-enter mb-8 rounded-[28px] border border-border bg-card p-6 sm:p-8 shadow-sm" style={{ animationDelay: '0ms' }}>
+        <div className="mb-8 rounded-[28px] border border-border bg-card p-6 sm:p-8 shadow-sm">
           {/* ---------------- Top navigation bar ---------------- */}
           <nav aria-label={isRTL?'مسار التنقل':'Breadcrumb'} className="flex items-center gap-3 mb-6">
             <button
@@ -382,7 +359,7 @@ export function ChapterSelect({
           <header className="mb-0">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h1 className="cs-gradient-title text-3xl font-bold tracking-tight sm:text-4xl">{moduleName}</h1>
+                <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{moduleName}</h1>
                 <p className="mt-1.5 text-sm text-muted-foreground dark:text-white/50">
                   {moduleCode} · {studyModeName}
                 </p>
@@ -470,7 +447,7 @@ export function ChapterSelect({
               />
             )}
             {chapters.length === 0 ? (
-              <div className="cs-enter rounded-[28px] border border-dashed border-border dark:border-white/[0.1] py-16 text-center text-sm text-muted-foreground dark:text-white/40">
+              <div className="rounded-[28px] border border-dashed border-border dark:border-white/[0.1] py-16 text-center text-sm text-muted-foreground dark:text-white/40">
                 {label('noChapters')}
               </div>
             ) : moduleCode === 'MCNS-2' ? (
@@ -503,7 +480,7 @@ export function ChapterSelect({
           </section>
 
           {/* ---------------- History sidebar ---------------- */}
-          <aside className="cs-enter" style={{ animationDelay: '200ms' }}>
+          <aside>
             <div className="rounded-[28px] border border-border dark:border-white/[0.06] bg-card p-5 glass-panel lg:sticky lg:top-6">
               <div className="mb-4 flex items-center justify-between">
                 <h4 className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground dark:text-white/60">

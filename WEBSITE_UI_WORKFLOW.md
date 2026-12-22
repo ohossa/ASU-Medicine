@@ -14,12 +14,18 @@ Updated 13 October 2026. Apply the repository's [Apple design skill](.agents/ski
 
 ## Persistent design rules
 
+- Use the shared study surfaces in `src/styles/study-workspace.css`. The study desk puts saved practice first when a draft has module and mode metadata. Older drafts still use My Progress and the module's existing resume flow. Preserve the existing saved question versions, order and account boundaries.
+- Keep mobile and desktop paths visible at 320px and regular widths. Verify the keyboard focus order, 44px primary actions, color contrast in both appearances, and layout at increased text sizes. Prefer static surfaces and short state transitions during quizzes.
+
 - Never reintroduce the subject colour-coding guide box.
 - Quiz sound controls show the icon only. Keep accessible action/state labels and pressed state.
 - Use semantic surfaces/text in light and dark appearances, visible focus, at least 44px action targets, readable hierarchy and reduced-motion support.
 - Keep phone dialogs and path menus within the viewport. Check long topic names, empty searches and small remaining batches.
 
 ## Verification and publication
+
+The PR workflow runs regression tests and all three TypeScript projects through the production build. Only a release from main publishes the GitHub Pages mirror. For changes to sync or question editing, include the learning queue, account isolation, bank overlay parity, assessment mismatch, and D1 edit concurrency tests. Test Clerk reopen behavior in a browser with a real session, then verify that explicit sign-out still works with a test account.
+
 
 Inspect `git status`, the remote head and existing published changes first. Reconstruct the authorized release on current `origin/main` when the shared checkout contains unrelated work. Copy only reviewed files; preserve already published banks and unrelated local changes. Regenerate `src/app/generated/bankManifest.json` from the release tree. Never copy a stale manifest or stage private sources, credentials, caches or backup banks.
 

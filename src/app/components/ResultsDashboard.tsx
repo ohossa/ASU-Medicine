@@ -583,16 +583,10 @@ export function ResultsDashboard({
   /* ---------------------------------- Render --------------------------------- */
 
   return (
-    <div dir={isRTL ? 'rtl' : 'ltr'} className="min-h-screen text-foreground antialiased transition-colors duration-300" style={{ fontFamily: "'Outfit', 'Manrope', 'Archivo', system-ui, sans-serif" }}>
-      {/* Ambient glow */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-40 start-1/4 h-96 w-96 rounded-full bg-emerald-500/[0.04] dark:bg-emerald-500/[0.07] blur-[130px]" />
-        <div className="absolute bottom-0 end-1/4 h-96 w-96 rounded-full bg-sky-500/[0.04] dark:bg-sky-500/[0.07] blur-[130px]" />
-      </div>
-
+    <div dir={isRTL ? 'rtl' : 'ltr'} className="study-shell min-h-screen antialiased">
       {historyNotice&&<p role="status" className="mx-auto max-w-5xl px-6 py-4 text-sm text-gray-600 dark:text-gray-300">{historyNotice}</p>}
       {/* ── Section A: Header Banner ───────────────────────────────────────── */}
-      <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-xl transition-colors duration-300">
+      <header className="study-toolbar">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button

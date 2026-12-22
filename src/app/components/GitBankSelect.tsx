@@ -69,7 +69,7 @@ const icons: Partial<Record<SubjectColor, typeof BookOpen>> = {
 };
 
 const panel =
-  'border border-border dark:border-white/[0.06] bg-card dark:bg-white/[0.02] glass-panel rounded-[28px]';
+  'border border-[var(--study-rule)] bg-[var(--study-surface)] rounded-2xl';
 const appear = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } };
 
 /** The same glass surfaces, subject accents and spring interactions as the portal's chapter/topic screens. */
@@ -204,7 +204,7 @@ export function GitBankSelect({
       : 'Choose a subject, then a chapter or topic.';
 
   return (
-    <div className="relative min-h-screen overflow-hidden text-foreground" dir={ar ? 'rtl' : 'ltr'}>
+    <div className="study-shell relative min-h-screen" dir={ar ? 'rtl' : 'ltr'}>
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 -left-40 h-[460px] w-[460px] rounded-full bg-gradient-to-br from-physiology/10 to-transparent blur-3xl"

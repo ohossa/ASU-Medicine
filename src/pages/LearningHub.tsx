@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useMemo, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import {
   BookOpen,
@@ -14,8 +14,8 @@ import {
 import { PortalShell } from "../app/components/PortalShell";
 import { useAcademicYear } from "../app/preferences/useAcademicYear";
 import { useLearning } from "../app/learning/LearningProvider";
-import { REWARDS, TITLES } from "../app/learning/contracts";
-import { moduleProgress } from "../app/learning/progress";
+import { REWARDS, TITLES, type LearningDashboard } from "../app/learning/contracts";
+import { learningParentId, moduleProgress } from "../app/learning/progress";
 import { validateDisplayName } from "../../server/profanity-filter";
 import {
   SYLLABUS_MODULES,
@@ -37,7 +37,7 @@ import { useUser } from "@clerk/clerk-react";
 import { isUserStarlightEligible } from "../app/config/secretThemes";
 import { StarlightToggle } from "../app/components/StarlightToggle";
 import { studyTopics } from "../app/learning/topics";
-import { findContinuation } from "../app/learning/continuation";
+import { findContinuation, resumePracticePath } from "../app/learning/continuation";
 import { useLanguage } from "../app/hooks/useLanguage";
 import { LearningHubSkeleton } from "../app/components/skeletons/LearningHubSkeleton";
 export default function LearningHub({
@@ -48,7 +48,8 @@ export default function LearningHub({
   onSelectHistory?: (r: QuizResult) => void;
 }) {
   const { user } = useUser();
-  useBankRevision();
+  const bankRevision = useBankRevision();
+  const [bankLoadRevision, setBankLoadRevision] = useState(0);
   const [bankWarning, setBankWarning] = useState("");
   const yearPref = useAcademicYear(),
     learning = useLearning(),
@@ -87,60 +88,54 @@ export default function LearningHub({
         .flat()
         .map((m) => m.code);
       Promise.allSettled(codes.map(ensureModuleDataLoaded)).then((results) => {
-        if (live)
+        if (live) {
+          setBankLoadRevision(revision => revision + 1);
           setBankWarning(
             results.some((r) => r.status === "rejected")
               ? "Some question banks are unavailable offline. Saved activity and rewards are still accessible."
               : "",
           );
+        }
       });
     }
     return () => {
       live = false;
     };
   }, [year]);
-  const modules = year
-    ? Object.entries(SYLLABUS_MODULES[year] ?? {}).flatMap(([semester, list]) =>
-        list.map((m) => {
-          const questions = getChaptersForModuleAndMode(
-            m.code,
-            "mixed",
-          ).flatMap((c) => c.subjects.flatMap((s) => s.questions));
-          return {
-            ...m,
-            semester,
-            bankReady: isModuleDataLoaded(m.code),
-            questions,
-            chapters: getChaptersForModuleAndMode(m.code, "mixed"),
-            progress: moduleProgress(
-              m.code,
-              questions,
-              (learning.data?.entries ?? []).map((entry) => {
-                if (entry.moduleCode !== m.code) return entry;
-                for (const c of getChaptersForModuleAndMode(m.code, "mixed"))
-                  for (const subject of c.subjects) {
-                    const q = subject.questions.find(
-                      (q) =>
-                        entry.questionId === String(q.id) ||
-                        entry.questionId.startsWith(String(q.id) + "/"),
-                    );
-                    if (q)
-                      return {
-                        ...entry,
-                        chapterId: c.id,
-                        subject: subject.name,
-                        topic:
-                          subject.lectureNames?.[(q.lecture ?? 1) - 1] ??
-                          c.title,
-                      };
-                  }
-                return entry;
-              }),
-            ),
-          };
-        }),
-      )
-    : [];
+  const entries = learning.data?.entries;
+  const bankModules = useMemo(() => Object.entries(SYLLABUS_MODULES[year ?? 0] ?? {}).flatMap(([semester, list]) =>
+    list.map((module) => {
+      const chapters = getChaptersForModuleAndMode(module.code, "mixed");
+      const questions = chapters.flatMap(chapter => chapter.subjects.flatMap(subject => subject.questions));
+      const locations = new Map<string, { chapterId: number; subject: string; topic: string }>();
+      for (const chapter of chapters) for (const subject of chapter.subjects) {
+        for (const question of subject.questions) {
+          locations.set(String(question.id), {
+            chapterId: chapter.id,
+            subject: subject.name,
+            topic: subject.lectureNames?.[(question.lecture ?? 1) - 1] ?? chapter.title,
+          });
+        }
+      }
+      return { ...module, semester, chapters, questions, locations, bankReady: isModuleDataLoaded(module.code) };
+    })
+  ), [year, bankRevision, bankLoadRevision]);
+  const modules = useMemo(() => {
+    const grouped = new Map<string, LearningDashboard["entries"]>();
+    for (const entry of entries ?? []) {
+      let group = grouped.get(entry.moduleCode);
+      if (!group) grouped.set(entry.moduleCode, group = []);
+      group.push(entry);
+    }
+    return bankModules.map(module => ({
+      ...module,
+      progress: moduleProgress(module.code, module.questions, (grouped.get(module.code) ?? []).map(entry => {
+        const parent = learningParentId(entry.questionId, candidate => module.locations.has(candidate));
+        const location = parent && module.locations.get(parent);
+        return location ? { ...entry, ...location } : entry;
+      })),
+    }));
+  }, [bankModules, entries]);
   const continuation = user?.id
     ? findContinuation(
         user.id,
@@ -148,6 +143,9 @@ export default function LearningHub({
         localStorage,
       )
     : null;
+  const continueTo = continuation && resumePracticePath(
+    continuation.moduleCode, continuation.chapter.id, continuation.session.subjectName, continuation.session.studyMode,
+  );
   const completeScope = modules.every(
     (m) => m.bankReady || getModuleQuestionCounts(m.code).totalCount === 0,
   );
@@ -346,7 +344,7 @@ export default function LearningHub({
                 />
               </div>
             )}
-            {tab === "overview" && continuation && (
+            {tab === "overview" && continuation && continueTo && (
               <section className="learning-panel">
                 <h2>{ar ? "تابع دراستك" : "Continue studying"}</h2>
                 <p>
@@ -355,7 +353,7 @@ export default function LearningHub({
                 </p>
                 <Link
                   className="learning-primary"
-                  to={`/year-${year}/${continuation.moduleCode.toLowerCase()}/mixed?chapter=${continuation.chapter.id}&resume=${encodeURIComponent(continuation.session.subjectName)}`}
+                  to={continueTo}
                 >
                   {ar ? "متابعة الاختبار" : "Resume your attempt"}
                 </Link>

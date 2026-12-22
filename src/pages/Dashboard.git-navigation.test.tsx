@@ -37,7 +37,7 @@ describe('GIT entry from the home page', () => {
       <Route path="/year-3" element={<YearModules />} />
       <Route path="/year-3/mgl-3" element={<h1>GIT study modes</h1>} />
     </Routes></MemoryRouter>);
-    const year3 = screen.getByText('Year 3').closest('article')!;
+    const year3 = screen.getByRole('button', { name: 'Go to Year 3' }).closest('article')!;
     expect(within(year3).queryByText('LOCKED')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Go to Year 3' })).toHaveAttribute('aria-pressed','true');
     fireEvent.click(within(year3).getByRole('button', { name: 'Enter' }));

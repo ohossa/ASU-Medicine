@@ -1,30 +1,35 @@
 import type { LearningEntry } from "./contracts";
 import type { Question } from "../types";
+export function learningParentId(id: string, hasId: (candidate: string) => boolean): string | undefined {
+  let candidate = id;
+  while (candidate) {
+    if (hasId(candidate)) return candidate;
+    const separator = candidate.lastIndexOf("/");
+    if (separator < 0) return undefined;
+    candidate = candidate.slice(0, separator);
+  }
+  return undefined;
+}
+
 export function moduleProgress(
   moduleCode: string,
   questions: Question[],
   entries: LearningEntry[],
 ) {
   const ids = new Set(questions.map((q) => String(q.id)));
-  const eligible = entries.filter(
-    (e) =>
-      e.moduleCode === moduleCode &&
-      [...ids].some(
-        (id) => e.questionId === id || e.questionId.startsWith(id + "/"),
-      ),
-  );
   const latest = new Map<string, LearningEntry>();
-  for (const e of eligible) {
-    const old = latest.get(e.questionId);
-    if (!old || (Date.parse(e.at) || 0) > (Date.parse(old.at) || 0))
-      latest.set(e.questionId, e);
+  const parents = new Map<string, string>();
+  for (const entry of entries) {
+    if (entry.moduleCode !== moduleCode) continue;
+    const id = entry.questionId;
+    const parent = parents.get(id) ?? learningParentId(id, candidate => ids.has(candidate));
+    if (!parent) continue;
+    parents.set(id, parent);
+    const old = latest.get(id);
+    if (!old || (Date.parse(entry.at) || 0) > (Date.parse(old.at) || 0)) latest.set(id, entry);
   }
   const valid = [...latest.values()];
-  const parentId = (id: string) =>
-    [...ids]
-      .filter((p) => id === p || id.startsWith(p + "/"))
-      .sort((a, b) => b.length - a.length)[0]!;
-  const attempted = new Set(valid.map((e) => parentId(e.questionId))).size;
+  const attempted = new Set(parents.values()).size;
   const objective = valid.filter((e) => e.type !== "essay");
   const correct = objective.filter((e) => e.correct).length;
   const topics = new Map<
@@ -47,7 +52,7 @@ export function moduleProgress(
     attempted,
     total: ids.size,
     everCorrect: new Set(
-      objective.filter((e) => e.everCorrect).map((e) => parentId(e.questionId)),
+      objective.filter((e) => e.everCorrect).map((e) => parents.get(e.questionId)),
     ).size,
     firstCount: objective.filter((e) => typeof e.firstCorrect === "boolean")
       .length,

@@ -530,7 +530,7 @@
 /* Force light mode backgrounds globally on Clerk cards, popovers, and main modals (excluding dark login containers) */
 .cl-userButtonPopoverCard,
 .cl-userProfile-root,
-:not(.clerk-dark-theme-container):not(.split-clerk-container) > .cl-card,
+:not(.clerk-dark-theme-container) > .cl-card,
 .cl-dialog,
 .cl-navbar,
 .cl-scrollBox,
@@ -540,7 +540,7 @@
 .cl-userButtonPopoverFooter,
 .dark .cl-userButtonPopoverCard,
 .dark .cl-userProfile-root,
-:not(.clerk-dark-theme-container):not(.split-clerk-container) .dark .cl-card,
+:not(.clerk-dark-theme-container) .dark .cl-card,
 .dark .cl-dialog,
 .dark .cl-navbar,
 .dark .cl-scrollBox,

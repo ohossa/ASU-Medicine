@@ -86,3 +86,16 @@ it("reports unprocessed answers while saving valid answers from the same batch",
   })).resolves.toEqual({ personal: 5, competitive: 5, unprocessedQuestionIds: ["retired"] });
   expect(deps.award.mock.calls[0][2]).toHaveLength(1);
 });
+
+it("keeps a queued answer pending if the published assessment changed", async () => {
+  const { deps, service } = setup();
+  const bank = await deps.bank();
+  deps.bank.mockResolvedValue(new Map([...bank].map(([id, question]) => [
+    id, { ...question, assessmentVersion: "current-assessment" },
+  ])));
+  await expect(service.submit("token", {
+    moduleCode: "MGL-3",
+    items: [{ questionId: "q", answer: true, assessmentVersion: "previous-assessment" }],
+  })).resolves.toEqual({ personal: 0, competitive: 0, unprocessedQuestionIds: ["q"] });
+  expect(deps.award).not.toHaveBeenCalled();
+});

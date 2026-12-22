@@ -4,6 +4,7 @@
 @import './starlight-theme.css';
 @import './micro-interactions.css';
 @import './accessibility.css';
+@import './study-workspace.css';
 
 @keyframes grid-in {
   from { opacity: 0; transform: translateY(12px); }

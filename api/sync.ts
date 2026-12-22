@@ -138,11 +138,14 @@ export default async function handler(req: any, res: any) {
 
     // 2. Authenticate with Clerk
     const authHeader = req.headers['authorization'];
-    const token = authHeader?.replace('Bearer ', '');
+    const token = typeof authHeader === 'string' && authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
 
     if (!token) {
       return res.status(401).json({ error: 'Unauthorized: Missing token' });
     }
+
+    const secretKey = process.env.CLERK_SECRET_KEY;
+    if (!secretKey) return res.status(503).json({ error: 'Cloud sync is temporarily unavailable.' });
 
     let verified;
     try {
@@ -155,21 +158,11 @@ export default async function handler(req: any, res: any) {
       ])).filter(Boolean);
 
       verified = await verifyToken(token, {
-        secretKey: process.env.CLERK_SECRET_KEY || 'test_clerk_secret_key',
+        secretKey,
         authorizedParties: allowedParties,
       });
-    } catch (err: any) {
-      if (!process.env.CLERK_SECRET_KEY && process.env.NODE_ENV !== 'test') {
-        const parts = token.split('.');
-        if (parts.length === 3) {
-          try {
-            verified = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf8'));
-          } catch {}
-        }
-      }
-      if (!verified?.sub) {
-        return res.status(401).json({ error: 'Unauthorized: Clerk verification failed', details: err.message });
-      }
+    } catch {
+      return res.status(401).json({ error: 'Unauthorized: Clerk verification failed' });
     }
 
     const userId = verified.sub;

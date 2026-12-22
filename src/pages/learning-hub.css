@@ -1,5 +1,5 @@
 .learning-hub {
-  max-width: 1120px;
+  max-width: 76rem;
   margin: auto;
   padding: 32px 24px 64px;
   color: var(--foreground);
@@ -11,7 +11,7 @@
   gap: 24px;
   padding: 36px;
   border: 1px solid var(--border);
-  border-radius: 28px;
+  border-radius: 18px;
   margin-bottom: 24px;
   overflow-wrap: anywhere;
 }
@@ -45,7 +45,7 @@
   font-size: 13px;
 }
 .reward-banner-default {
-  background: var(--card);
+  background: var(--study-surface);
 }
 .reward-banner-aurora {
   background: linear-gradient(125deg, #1e3a5f, #16665f);
@@ -78,9 +78,9 @@
 }
 .learning-tabs button[aria-pressed="true"],
 .learning-period button[aria-pressed="true"] {
-  background: #0f766e;
-  color: white;
-  border-color: #0f766e;
+  background: var(--study-wash);
+  color: var(--study-accent-ink);
+  border-color: var(--study-accent-ink);
 }
 .learning-stats {
   display: grid;
@@ -96,7 +96,7 @@
 }
 .learning-stats svg {
   width: 20px;
-  color: #14b8a6;
+  color: var(--study-accent-ink);
 }
 .learning-stats strong {
   font-size: 28px;
@@ -112,7 +112,7 @@
 .learning-hub progress {
   width: 100%;
   height: 8px;
-  accent-color: #14b8a6;
+  accent-color: var(--study-accent-ink);
   border-radius: 10px;
 }
 .learning-level-progress {
@@ -302,7 +302,7 @@
 .learning-checkbox input {
   width: 18px;
   height: 18px;
-  accent-color: #14b8a6;
+  accent-color: var(--study-accent-ink);
 }
 .learning-reward-grid {
   display: grid;
@@ -578,7 +578,7 @@
 .podium-xp {
   font-size: 18px;
   font-weight: 800;
-  color: #14b8a6;
+  color: var(--study-accent-ink);
 }
 
 .leaderboard-optin-card {
@@ -637,8 +637,8 @@
 }
 
 .optin-toggle-switch input:checked + .optin-slider {
-  background-color: #14b8a6;
-  border-color: #14b8a6;
+  background-color: var(--study-accent-ink);
+  border-color: var(--study-accent-ink);
 }
 
 .optin-toggle-switch input:checked + .optin-slider:before {

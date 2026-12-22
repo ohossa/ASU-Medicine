@@ -3,12 +3,15 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { editStore } from "./question-edit-store.js";
 import { applyPublishedEdits } from "../src/app/lib/publishedEdits.js";
+import { assessmentContent } from "../src/app/loading/contentRevision.js";
 import type { QuestionSnapshot } from "../src/app/reports/contracts.js";
+export type LearningQuestionSnapshot = QuestionSnapshot & { assessmentVersion?: string };
+
 /** Load once per batch, applying the same version guards as the public question bank. */
 export async function learningBank(
   moduleCode: string,
-): Promise<Map<string, QuestionSnapshot>> {
-  const result = new Map<string, QuestionSnapshot>();
+): Promise<Map<string, LearningQuestionSnapshot>> {
+  const result = new Map<string, LearningQuestionSnapshot>();
   const edits = await editStore.list(moduleCode);
   for (const semester of [1, 2]) {
     let bank;
@@ -30,6 +33,10 @@ export async function learningBank(
       throw e;
     }
     if (bank.comingSoon || bank.meta?.moduleCode !== moduleCode) continue;
+    const baseline = new WeakSet<object>();
+    for (const chapter of bank.chapters ?? []) for (const subject of chapter.subjects ?? []) {
+      for (const question of subject.questions ?? []) baseline.add(question);
+    }
     await applyPublishedEdits({ [moduleCode]: { v2Raw: bank } }, edits, undefined, false);
     for (const ch of bank.chapters ?? [])
       for (const s of ch.subjects ?? []) {
@@ -37,15 +44,17 @@ export async function learningBank(
           const id = String(q.id);
           if (result.has(id))
             throw new Error("Duplicate canonical question ID.");
+          const version = createHash("sha256").update(JSON.stringify(q)).digest("hex");
+          const assessmentVersion = !baseline.has(q) ? version : q.contentVersion ??
+            createHash("sha256").update(JSON.stringify(assessmentContent(q))).digest("hex");
           result.set(id, {
             moduleCode,
             chapterId: ch.id,
             chapterTitle: ch.title,
             subjectName: s.name,
             topicName: s.lectureNames?.[(q.lecture ?? 1) - 1],
-            version: createHash("sha256")
-              .update(JSON.stringify(q))
-              .digest("hex"),
+            version,
+            assessmentVersion,
             question: q,
           });
         }

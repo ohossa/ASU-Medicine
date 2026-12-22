@@ -1,17 +1,17 @@
-# Graph Report - ASU-Medical-Portal  (2026-11-28)
+# Graph Report - ASU-Medical-Portal  (2026-12-22)
 
 ## Corpus Check
-- 1955 files · ~29,755,315 words
+- 1960 files · ~29,556,786 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 263 file(s) not represented in the graph (top: .jsonl 147, .woff2 42, .css 31)
 
 ## Summary
-- 9030 nodes · 15324 edges · 1158 communities (522 shown, 636 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 925 edges (avg confidence: 0.86)
+- 9049 nodes · 15404 edges · 1150 communities (515 shown, 635 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 923 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8fd0e22d`
+- Built from commit: `62894d55`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,11 +19,11 @@
 - QuizInterface.tsx
 - StudyEntry.tsx
 - Tailwind Variance & Styling Primitives
-- MarksCalculator.tsx
+- useQuizSession.ts
 - React Framework & Icon Dependencies
 - cn
 - src/app/App.tsx
-- LearningHub.tsx
+- fitz
 - CNS Question Taxonomy & Content
 - pull-hig.mjs
 - question-reports.ts
@@ -48,13 +48,13 @@
 - Chapter Hybrid Force
 - Subject Import Batch
 - React Eslint Plugin
-- LearningHub.tsx
+- hashlib
 - ref_node_fs
-- admin-analytics-service.ts
+- ReportReplyComposer.tsx
 - Format Options Mandatory
-- ref_react
+- SyllabusTrackerPage.tsx
 - Tests Build Import
-- Apple Pay
+- Collections
 - Eslint React Plugin
 - Intake Valid Google
 - Generatehint Constructor Hint
@@ -70,9 +70,9 @@
 - useTheme
 - Parse Interim Canonicalchapters
 - Source Recall Question
-- biochemistry_organization.py
+- Segmented controls
 - Taxonomy Questions Binding
-- ref_node_path
+- refreshQuestionCorrections
 - Owner Page Payment
 - Owner Page Payment
 - Dialog Command Commanddialog
@@ -80,7 +80,7 @@
 - ref_fs
 - Usesoundengine Soundkey Audiopolicy
 - Tsconfig Compileroptions Allowimportingtsextensions
-- apply_git_medical_overhaul.py
+- Inclusion
 - d1-client.ts
 - InteractiveBackground.tsx
 - import-ready.ts
@@ -89,7 +89,7 @@
 - Stage Website Portable
 - MasterLocomotorIntake
 - validate-findings.cjs
-- AnalyticsDashboard.tsx
+- 3. The 7 Core Subsystems
 - Tsconfig Node Compileroptions
 - Clerk React Vercel
 - Section Question Output
@@ -101,9 +101,9 @@
 - Does Sync Device
 - Lists and tables
 - Machine learning
-- data.ts
+- learningQuestionVersions.test.ts
 - ASU Portal Question Bank Format v2
-- ref_path
+- execute_milestone3_medical_verification.py
 - Extract Chunks Buildchunks
 - Wave Step Plan
 - Toggle Alert Group
@@ -111,7 +111,7 @@
 - Part 3: Screen-by-Screen Redesign Blueprint & Prompts
 - os
 - Section Question Output
-- ref_lucide_react
+- ref_react
 - Includefiles Maxduration Question
 - START_HERE.md
 - run_100_percent_git_workflow.py
@@ -120,10 +120,10 @@
 - Issue Quiz Cloud
 - Vite Config Figmaassetresolver
 - KnowledgeGraphDrawer.tsx
-- reportRequest
-- learning-service.ts
+- tutor-metrics.ts
+- A-Plus (`A⁺`) Brand Identity Specification & Design System
 - Format Question Folder
-- question-reports.ts
+- useAcademicYear.ts
 - Dimension Recs Medical
 - Phased Implementation Order
 - Chart Chartconfig Chartcontainer
@@ -135,7 +135,7 @@
 - Optimization Performance Rendering
 - Student Incident Reply Email Drafts (Preview for Approval)
 - The menu bar
-- Inclusion
+- SF Symbols
 - confirmed
 - App icons
 - Master Intake Verification & Release Report: Year 3 Semester 1 Urogenital Module (MUG-3)
@@ -144,25 +144,25 @@
 - storage.ts
 - Valid Validate Cleaner
 - Chunk Resume Build
-- AIChatPanel.tsx
+- import-supabase-export.ts
 - Question Distribution Audit
 - 3. Deduplication Ledger (Summary of 35 Merges)
-- The menu bar
+- Designing for games
 - EvidenceTests
 - Design principles
 - The menu bar
 - 2. Canonical Bank Architecture (`MLS-1.json`)
-- re
-- LearningHub.tsx
+- apply_git_medical_overhaul.py
+- LearningProvider.tsx
 - Question Search Implementation
 - Unified Learning Progress
 - PortalEntry.tsx
 - Option Chat Tutor
 - Text Extraction Source
-- App
+- validate-banks.ts
 - Text Extraction Source
 - Medical Anki deck production workflow
-- biochemistry_txt_intake.py
+- apply
 - drawer.tsx
 - Dashboardcard Modulecompletionring Weakesttopicscard
 - What Skill Ending
@@ -172,7 +172,7 @@
 - Milestone 5 Handoff Report: Final Validation, Cross-Verification & Release Ledgers
 - Medical Anki deck production workflow
 - Supabase
-- SF Symbols
+- Live Activities
 - Audit Briefing 2026
 - What Skill Ending
 - What Skill Ending
@@ -211,9 +211,9 @@
 - What Skill Ending
 - What Skill Ending
 - navigation-menu.tsx
-- parse-inerd-essays.py
+- Startup and loading: implementation master plan
 - pathlib
-- ReplyComposer
+- AIChatPanel.tsx
 - What Skill Ending
 - What Skill Ending
 - What Skill Ending
@@ -222,10 +222,10 @@
 - Q: Why does QuizPayload connect HIG Design Conventions & Vocabulary to Flagged Questions & Results UI, Web Vitals & Performance Optimization, and Curriculum Dashboard & Study Mode?
 - Status Briefing 2026
 - Q: How do raw clinical and medical questions flow through convertSubQuestion() in the Question Intake & Schema Pipeline into the runtime Question[] array consumed by QuizPayload?
-- StudyTrackerSelectorModal.tsx
+- biochemistry_organization.py
 - Changelog
 - Master Page-by-Page Audit Report (GIT Assessment 2 Past Exams)
-- Onboarding
+- Apple Pay
 - GIT CA-2 Intake Verification Report
 - 6. Admin Command Center, Analytics & Master Leaderboard Subsystems
 - classify-cns-questions.py
@@ -238,9 +238,9 @@
 - Skill Anti Patterns
 - Skill Anti Patterns
 - Hints Tutoring Setup
-- pulseEngine.ts
+- comprehensive-analysis.ts
+- cross-match-essays.py
 - MatchingQuestion.tsx
-- ref_motion
 - Writing Guidelines for Postgres References
 - Design Owner Report
 - Year Semester Medical
@@ -250,22 +250,22 @@
 - Essay Overhaul Report
 - PremiumCards.tsx
 - Phases Phase Final
-- extract-chunks.ts
+- Memory Safety, Binary, and Kernel Hunting
 - Audit Mcns Contradiction
 - Tsconfig Node Compileroptions
 - Xphud Gamificationstore Zustand
 - sync.ts
 - AdminPortal.tsx
-- AdminIndustrialDashboard.tsx
+- Project Memory & Knowledge Scratchpad (MEMORY.md)
 - What Opsx Explore
 - Skill Primitives Ports
 - useVersionCheck.ts
 - analytics.ts
 - Security Audit
-- HIG reference lookup
+- File management
 - enrich-via-api.ts
-- celebrate.ts
-- SupportPage.tsx
+- analyze-questions.ts
+- parse-inerd-essays.py
 - Desktop, Mobile, and Local IPC Hunting
 - HIG reference lookup
 - Apple Design Skill
@@ -283,9 +283,9 @@
 - What Explore Ending
 - What Opsx Explore
 - Question Bank Enrichment
-- ASU Medical Portal — Code Audit Report
-- recover-missing.ts
-- 🏥 ASU Medical Portal — Improvement Roadmap (v2)
+- BRIEFING — 2026-06-10T19:03:30Z
+- ErrorBoundary
+- LedgerTests
 - Owner Administration Student
 - Custom Practice Question
 - Report Triage Proposed
@@ -301,7 +301,7 @@
 - Example Answer Template
 - What Opsx Explore
 - What Explore Ending
-- validate-findings.test.cjs
+- learning-service.ts
 - What Opsx Explore
 - Distribution Question Mcns
 - Breakdown Mcns Question
@@ -314,7 +314,7 @@
 - Rules Portal Project
 - Vulnerability Hunting
 - book-fallback-essays.py
-- prerender-seo-shells.mjs
+- TriagePanel.tsx
 - Handoff Caveats Conclusion
 - Skill Notes Quick
 - Skill Defaults Worth
@@ -329,9 +329,9 @@
 - Master Medical Verification & Audit Report: Integrated GIT & Liver Bank (`MGL-3`)
 - enrich-deepseek.ts
 - enrich-fast.ts
-- HistoryScreen.tsx
-- store/progress.tsx
-- LedgerTests
+- question-quality.ts
+- ASU Medical Portal — Full Optimization Execution Prompt
+- IntakeTests
 - Supabase Postgres Best Practices
 - Protocols, RPC, and Messaging Hunting
 - Master Verification Report: Live Student Reports Forensic Triage & Amboss Medical Audit
@@ -375,7 +375,7 @@
 - Batch Portal Import
 - ReplyTests
 - Files Validation Errors
-- AdminOverviewPanel.tsx
+- cachedSession.ts
 - StreakCalendar.tsx
 - Error Validation Spec
 - Review Owner Report
@@ -405,7 +405,7 @@
 - Requirements Skill Added
 - Requirements Opsx Sync
 - Requirements Skill Added
-- SoundManager
+- year1-quality-release.test.ts
 - Requirements Opsx Sync
 - Requirements Skill Added
 - Requirements Sync Added
@@ -434,18 +434,18 @@
 - security-rls-performance.md
 - _template.md
 - Medical image extraction and Anki pairing workflow
-- generate-placeholders.ts
+- audit-question-quality.ts
 - Pathology Parasitology Chunk
 - Section Questions Short
 - Pathology Parasitology Chunk
 - Section Questions Short
-- Centred Extra workflow verification
-- generate-bank-manifest.mjs
+- extract_supplement_v3.py
+- Phase 6: Produce target-neutral reports from final records
 - RELEASE.md
 - Owner Dashboard Configuration
-- Local Learning Review
+- React + TypeScript + Vite
 - ASUCodes release status
-- useTimer.ts
+- FakeWorker
 - Checks Admin Report
 - Cross Device Progress
 - Release Quality Screen
@@ -453,7 +453,7 @@
 - Scientific Research Intake
 - Gates Responsive Verification
 - Local Student Experience
-- Response
+- admin-analytics-service.ts
 - React Optional Peerdependenciesmeta
 - Collapsible Collapsiblecontent Collapsibletrigger
 - React Optional Peerdependenciesmeta
@@ -461,7 +461,6 @@
 - 2026-11-27-d1-learning-feedback.md
 - Master Forensic Audit & Medical Quality Report
 - Shrinking Headder Scroll
-- ChapterSelect.tsx
 - Implementation Name Schema
 - Implementation Name Schema
 - Archive Complete Opsx
@@ -508,7 +507,6 @@
 - Section Mcqs Chunk
 - Notifications
 - Block Parts Summary
-- IntakeTests
 - True False Report
 - Node Missed Question
 - Quiz Feedback Open
@@ -566,7 +564,6 @@
 - Chapter Question Sorting
 - Sorting Statistics After
 - Opencode Plugin Schema
-- generate-version.mjs
 - Tsconfig Files References
 - Skill Archive Complete
 - Original Prompt 2026
@@ -586,7 +583,6 @@
 - Chunk Additional Distinct
 - Chunk Neuroanatomy Questions
 - Chunk Head Neck
-- Tutor Model Migration
 - Private Reporter Details
 - Verification Evidence Reproduce
 - Authorized Question Quality
@@ -1157,14 +1153,10 @@
 - Opsx Propose
 - Agent Skills, Design & Memory Playbook
 - 2. Key Medical Adjudications & Source Key Corrections
-- Resource Exhaustion and Availability Hunting
 - reorganize_year2_topics.py
-- recover-024.ts
 - Forward test of reusable medical workflows
-- git-owner-corrections.test.ts
 - Workflow validation record
 - Medical Anki and image workflows — start here
-- extract_supplement.py
 - extract_supplement_v2.py
 - Project workflow save verification
 - Verification Report: Year 3 GIT Practical Exam (`MGL-3`) Complete Rebuild & Topic Architecture
@@ -1172,7 +1164,7 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 223 edges
-2. `vitest` - 190 edges
+2. `vitest` - 193 edges
 3. `QuizPayload` - 175 edges
 4. `SoundToggle()` - 175 edges
 5. `questionVariants` - 170 edges
@@ -1180,7 +1172,7 @@
 7. `Main Cns Questions` - 75 edges
 8. `@testing-library/react` - 72 edges
 9. `MainApp()` - 72 edges
-10. `Question` - 69 edges
+10. `Question` - 71 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `4.1 Continuous Document Multi-Pass Architecture` --references--> `parse_answer_table()`  [INFERRED]
@@ -1189,10 +1181,10 @@
   .agents/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md → server/triage-worker.ts
 - `2. Startup Flash (FOUC) Elimination` --references--> `YearSelectionModal()`  [INFERRED]
   docs/CLOUDFLARE_MIGRATION.md → src/app/components/YearSelectionModal.tsx
-- `6.9 Anki Flashcard Decks Architecture & Direct Storage Resolution` --references--> `resolveDirectDownloadUrl()`  [INFERRED]
-  docs/ARCHITECTURE_ENCYCLOPEDIA.md → src/app/data/ankiDecks.ts
-- `6.8 Indestructible Cache & Auto-Update Architecture (iPadOS/iOS Safari & Cross-Platform)` --references--> `useVersionCheck()`  [INFERRED]
+- `6.8 Service worker and update delivery` --references--> `useVersionCheck()`  [INFERRED]
   docs/ARCHITECTURE_ENCYCLOPEDIA.md → src/app/hooks/useVersionCheck.ts
+- `2. Topic Resolution & Navigation Fix` --references--> `toGitTopicChapter()`  [INFERRED]
+  docs/verification/git-practical-rebuild-2026-11-06/VERIFICATION_REPORT.md → src/app/lib/gitBank.ts
 
 ## Import Cycles
 - None detected.
@@ -1270,23 +1262,23 @@
 - **Module Conceptual Cluster 179** — docs_verification_year1_quality_2026_10_09_runtime_load_test, docs_verification_year1_quality_2026_10_09_staging_summary, docs_verification_year1_quality_2026_10_09_table_tests_red, docs_verification_year1_quality_2026_10_09_tests_red, docs_verification_year1_quality_2026_10_09_typecheck_current, docs_verification_year1_quality_2026_10_09_typecheck_initial [INFERRED 0.85]
 - **Module Conceptual Cluster 180** — question_workflow_pulse_prompts_gap_filling_mcq_generator_v2, question_workflow_pulse_prompts_gap_filling_mcq_generator_v2_project_master_instruction_v2, question_workflow_pulse_prompts_gap_filling_mcq_generator_v2_1_core_objective, question_workflow_pulse_prompts_gap_filling_mcq_generator_v2_2_required_inputs, question_workflow_pulse_prompts_gap_filling_mcq_generator_v2_3_automatic_generation_mode, question_workflow_pulse_prompts_gap_filling_mcq_generator_v2_4_source_hierarchy_critical [INFERRED 0.85]
 
-## Communities (1158 total, 636 thin omitted)
+## Communities (1150 total, 635 thin omitted)
 
 ### Community 0 - "QuizInterface.tsx"
-Cohesion: 0.05
-Nodes (76): chapter, question, getQuestionStatus(), isAnswered(), QuizInterface(), chapter, feedback, wordCount() (+68 more)
+Cohesion: 0.04
+Nodes (89): focus-trap-react, bank, Question, bank, Question, FlowCrumb, FormattedAnswer(), FormattedAnswerProps (+81 more)
 
 ### Community 1 - "StudyEntry.tsx"
-Cohesion: 0.03
-Nodes (136): Forensic Audit Report, 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5. Verification Method, Progress, BRIEFING — 2026-06-10T18:52:16Z (+128 more)
+Cohesion: 0.02
+Nodes (146): Forensic Audit Report, 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5. Verification Method, Progress, BRIEFING — 2026-06-10T18:52:16Z (+138 more)
 
 ### Community 2 - "Tailwind Variance & Styling Primitives"
 Cohesion: 0.02
 Nodes (109): dependencies, class-variance-authority, class-variance-authority@0.7.1, clsx, clsx@2.1.1, cmdk, cmdk@1.1.1, date-fns (+101 more)
 
-### Community 3 - "MarksCalculator.tsx"
-Cohesion: 0.14
-Nodes (21): CUSTOM_PCTS, CustomSection, getModulePreset(), GlassCard(), GRADE_COLORS, GradeKey, GRADES, GradeStatus (+13 more)
+### Community 3 - "useQuizSession.ts"
+Cohesion: 0.16
+Nodes (16): TimerMode, TimerSettingsPanelProps, cleanAnswers(), clearLocalDrafts(), getDraftsKey(), getKey(), loadLocalDrafts(), QuizSessionSave (+8 more)
 
 ### Community 4 - "React Framework & Icon Dependencies"
 Cohesion: 0.02
@@ -1297,12 +1289,12 @@ Cohesion: 0.05
 Nodes (55): Avatar(), AvatarFallback(), AvatarImage(), BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList(), BreadcrumbPage() (+47 more)
 
 ### Community 6 - "src/app/App.tsx"
-Cohesion: 0.06
-Nodes (51): AdminPortal, AnkiDecksPage, ChapterSelect, FlaggedQuestionsScreen, GitBankSelect, LearningHub, lookupModule(), MainApp() (+43 more)
+Cohesion: 0.04
+Nodes (68): canvas-confetti, AdminPortal, AnkiDecksPage, App(), ChapterSelect, GitBankSelect, LazyConfettiManager, LazyInteractiveBackground (+60 more)
 
-### Community 7 - "LearningHub.tsx"
-Cohesion: 0.16
-Nodes (20): DashboardCacheEntry, learningState, LearningDashboard, LearningDashboardResponse, LearningProfile, LearningSubmission, LearningXpHint, applyLearningResponse() (+12 more)
+### Community 7 - "fitz"
+Cohesion: 0.05
+Nodes (39): adjudicate_anat1(), adjudicate_anat2(), adjudicate_anat3(), adjudicate_anat4(), adjudicate_patho_lab(), adjudicate_patho_mus(), adjudicate_anat(), adjudicate_patho_lab() (+31 more)
 
 ### Community 8 - "CNS Question Taxonomy & Content"
 Cohesion: 0.03
@@ -1313,20 +1305,20 @@ Cohesion: 0.07
 Nodes (65): abstractOf(), ALL_PLATFORMS, anchorEntries(), anchorMapFor(), cellText(), collapseBlankLines(), collectReferences(), coveredPlatformsLine() (+57 more)
 
 ### Community 10 - "question-reports.ts"
-Cohesion: 0.06
-Nodes (41): handler(), service, 6.8 Dynamic Curriculum Relocation & Stable ID Invariant Architecture, zod, learningBank(), bankEntries(), cache, listEditableModules() (+33 more)
+Cohesion: 0.05
+Nodes (45): Full audit setup, Write isolation, handler(), service, zod, bankEntries(), cache, listEditableModules() (+37 more)
 
 ### Community 11 - "Feedback"
-Cohesion: 0.04
-Nodes (52): Augmented reality, Best practices, Communicating with people, Designing object interactions, Handling interruptions, Helping people place objects, Icons and badges, Offering a multiuser experience (+44 more)
+Cohesion: 0.05
+Nodes (38): Augmented reality, Best practices, Communicating with people, Designing object interactions, Handling interruptions, Helping people place objects, Icons and badges, Offering a multiuser experience (+30 more)
 
 ### Community 12 - "MasterLocomotorEngine"
 Cohesion: 0.16
 Nodes (4): clean_option(), compute_fingerprint(), MasterLocomotorEngine, normalize_text()
 
 ### Community 13 - "engine.ts"
-Cohesion: 0.07
-Nodes (41): focus-trap-react, FlaggedQuestionsScreen(), FormattedAnswer(), FormattedAnswerProps, HighlightText(), renderTextWithFormatting(), QuestionSearch(), ensureYearDataLoaded() (+33 more)
+Cohesion: 0.14
+Nodes (22): QuestionSearch(), ensureYearDataLoaded(), answerText(), availableSearchCollections(), buildSearchEntries(), canonical(), highlightParts(), normalizedMap() (+14 more)
 
 ### Community 14 - "Form Input Controls & Modals"
 Cohesion: 0.06
@@ -1334,27 +1326,27 @@ Nodes (45): Input(), Separator(), Sheet(), SheetContent(), SheetDescription(), S
 
 ### Community 15 - "AdminPortal.tsx"
 Cohesion: 0.08
-Nodes (32): InboxQuery, normalize(), queryReportInbox(), summarizeReports(), createReportService(), allReports(), owner(), Identity (+24 more)
+Nodes (31): ioredis, @upstash/redis, InboxQuery, normalize(), queryReportInbox(), summarizeReports(), resolveReportQuestion(), createReportService() (+23 more)
 
 ### Community 16 - "Triage Report Lease"
-Cohesion: 0.07
-Nodes (36): Dependencies, ReportStore, aiSource(), assessStructure(), finalPriority(), groupForTriage(), normal(), pilotMetrics() (+28 more)
+Cohesion: 0.06
+Nodes (46): Dependencies, ReportStore, aiSource(), assessStructure(), finalPriority(), groupForTriage(), normal(), pilotMetrics() (+38 more)
 
 ### Community 17 - "Question"
-Cohesion: 0.06
-Nodes (74): Subsystem 6: Performance, CWV & Session Resilience (`src/app/learning/`), ResultPayload, ChapterPracticePicker(), Props, sampleChapters, badgeColors, BreadcrumbItem, chapterQuestionCount() (+66 more)
+Cohesion: 0.05
+Nodes (83): Subsystem 1: The App Shell & State Nexus (`src/app/App.tsx`), Subsystem 2: Dynamic Bank Loader & Caching (`src/app/data.ts`), Subsystem 6: Performance, CWV & Session Resilience (`src/app/learning/`), @testing-library/user-event, ResultPayload, ChapterPracticePicker(), Props, sampleChapters (+75 more)
 
 ### Community 18 - "AnkiDecksPage.tsx"
-Cohesion: 0.23
-Nodes (15): ANKI_DECKS_REGISTRY, ANKI_WHATSAPP_GROUP_URL, AnkiDeck, FULL_YEAR_DECKS_REGISTRY, FullYearAnkiDeck, getAnkiCommunityUrl(), getFullYearDeck(), getModuleDeckGroups() (+7 more)
+Cohesion: 0.19
+Nodes (21): 6.9 Anki Flashcard Decks Architecture & Direct Storage Resolution, ANKI_DECKS_REGISTRY, ANKI_WHATSAPP_GROUP_URL, AnkiDeck, FULL_YEAR_DECKS_REGISTRY, FullYearAnkiDeck, getAnkiCommunityUrl(), getFullYearDeck() (+13 more)
 
 ### Community 19 - "Quality Replay Content"
-Cohesion: 0.11
-Nodes (25): opts(), patch(), txt(), coverage_errors(), main(), prepare(), source_errors(), BiochemistryReplayTests (+17 more)
+Cohesion: 0.12
+Nodes (22): coverage_errors(), main(), prepare(), source_errors(), BiochemistryReplayTests, bank(), q(), QualityTests (+14 more)
 
 ### Community 20 - "json"
 Cohesion: 0.03
-Nodes (43): add_candidate(), clean_option(), compute_fingerprint(), normalize_text(), clean_option(), fingerprint(), normalize_text(), process_checkpoint() (+35 more)
+Nodes (20): add(), evidence(), exclude(), save(), build_balanced_questions(), generate_chapters_json(), signature(), main() (+12 more)
 
 ### Community 21 - "ReportReplyComposer.tsx"
 Cohesion: 0.10
@@ -1369,8 +1361,8 @@ Cohesion: 0.04
 Nodes (46): Raw Chunk 075, 1. Neurotransmitters & Brain Chemistry, 2. Brain Energy Metabolism, 3. Addiction & Reward Pathways, 4. Ammonia & Urea Metabolism, 5. Amino Acid & Vitamin Metabolism, 6. CNS Infections & Vaccines, Amino Acid Metabolism & Hyperammonemia (+38 more)
 
 ### Community 24 - "Layout"
-Cohesion: 0.05
-Nodes (48): Designing for games, Adopt Apple technologies, Change log, Enable intuitive interactions, Jump into gameplay, Look stunning on every display, Related guidelines, Welcome everyone (+40 more)
+Cohesion: 0.03
+Nodes (92): Color, Best practices, Change log, Color management, Inclusive color, Liquid Glass color, Platform considerations, Related guidelines (+84 more)
 
 ### Community 25 - "validate-coverage-ledger.cjs"
 Cohesion: 0.08
@@ -1381,8 +1373,8 @@ Cohesion: 0.07
 Nodes (36): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay(), AlertDialogPortal() (+28 more)
 
 ### Community 27 - "question-reports.ts"
-Cohesion: 0.07
-Nodes (29): current(), replies, reportRateLimits, Request, Response, service, triage, @clerk/backend (+21 more)
+Cohesion: 0.06
+Nodes (35): handler(), Request, Response, handler(), checkReportRateLimit(), current(), handler(), replies (+27 more)
 
 ### Community 28 - "ref_react"
 Cohesion: 0.08
@@ -1398,35 +1390,35 @@ Nodes (36): buildDuplicateIndex(), Chapter, clamp(), cleanStarText(), convertQue
 
 ### Community 31 - "React Eslint Plugin"
 Cohesion: 0.06
-Nodes (35): engines, node, lucide-react, motion, react, react-dom, react-router, tailwindcss (+27 more)
+Nodes (37): engines, node, lucide-react, motion, react, react-dom, react-router, tailwindcss (+29 more)
 
-### Community 32 - "LearningHub.tsx"
-Cohesion: 0.13
-Nodes (21): 6.13 The Secret Starlight Velvet Theme Engine (`src/app/config/secretThemes.ts` & `src/styles/starlight-theme.css`), Heart, Star, SparkleParticle, StarlightCelebration(), triggerStarlightBurst(), Props, StarlightToggle() (+13 more)
+### Community 32 - "hashlib"
+Cohesion: 0.09
+Nodes (23): add_candidate(), clean_option(), compute_fingerprint(), normalize_text(), clean_option(), fingerprint(), normalize_text(), process_checkpoint() (+15 more)
 
 ### Community 33 - "ref_node_fs"
-Cohesion: 0.06
-Nodes (17): allTexts, crossChunkDupes, files, Summary, rawFiles, rawFiles, files, files (+9 more)
+Cohesion: 0.02
+Nodes (80): handler(), Req, Res, allTexts, crossChunkDupes, files, Summary, fails (+72 more)
 
-### Community 34 - "admin-analytics-service.ts"
-Cohesion: 0.13
-Nodes (20): AnalyticsSummary, clearClerkUsersCache(), ClerkUserInfo, extractStudentEmail(), extractStudentName(), fetchEnrolledClerkUsers(), FullAdminAnalytics, getAdminAnalytics() (+12 more)
+### Community 34 - "ReportReplyComposer.tsx"
+Cohesion: 0.19
+Nodes (12): REPORT_CATEGORIES, humanizeAIExplanation(), replyTemplate(), reviewContext(), safeStorage, Pending, ReplyComposer(), handleInsertAiExplanation() (+4 more)
 
 ### Community 35 - "Format Options Mandatory"
 Cohesion: 0.06
 Nodes (36): PULSE — GAP-FILLING MCQ GENERATOR, 10. NO DUPLICATION, 11. FORMAT — ADAPTIVE, 12. FORMAT FOLLOWS THE GAP, 13. CLINICAL SCENARIO RULES, 14. TARGET DIFFICULTY, 15. TRACEABILITY, 16. OPTIONS (+28 more)
 
-### Community 36 - "ref_react"
-Cohesion: 0.07
-Nodes (27): LazyLevelUpOverlay, LazySoundManagerComponent, LevelUpOverlay(), LevelUpOverlayProps, dispatchSecurityNotice(), SecurityNoticePayload, SecurityNoticeToast(), SoundManagerComponent() (+19 more)
+### Community 36 - "SyllabusTrackerPage.tsx"
+Cohesion: 0.06
+Nodes (39): SyllabusTrackerPage, SoundManagerComponent(), ACCENT, BASE_FIELDS, BaseField, ChapterState, emptyChapterState(), FALLBACK (+31 more)
 
 ### Community 37 - "Tests Build Import"
 Cohesion: 0.19
 Nodes (31): convertSubQuestion(), getSubjectKey(), main(), normalize(), SUBJECT_DISPLAY, SubjectColor, QuestionBankFile, Build (+23 more)
 
-### Community 38 - "Apple Pay"
-Cohesion: 0.08
-Nodes (24): App Clips, App Clip Codes, Change log, Creating content for an App Clip card, Designing your App Clip, Legal requirements, Platform considerations, Printing guidelines (+16 more)
+### Community 38 - "Collections"
+Cohesion: 0.23
+Nodes (11): content_hash(), historical_index(), main(), parse_text(), release_errors(), reviewed_options(), structural_flags(), build() (+3 more)
 
 ### Community 39 - "Eslint React Plugin"
 Cohesion: 0.06
@@ -1437,8 +1429,8 @@ Cohesion: 0.09
 Nodes (26): buildSystemPrompt(), callLLM(), CanonicalChapter, CanonicalModule, __dirname, extractText(), fail(), __filename (+18 more)
 
 ### Community 41 - "Generatehint Constructor Hint"
-Cohesion: 0.10
-Nodes (27): AIAdapter, buildInitialMessage(), buildSystemPrompt(), buildUserPrompt(), checkRateLimit(), detectProvider(), getAdapter(), GoogleGenAIAdapter (+19 more)
+Cohesion: 0.13
+Nodes (18): AIAdapter, buildInitialMessage(), buildSystemPrompt(), buildUserPrompt(), checkRateLimit(), detectProvider(), getAdapter(), GoogleGenAIAdapter (+10 more)
 
 ### Community 42 - "Text fields"
 Cohesion: 0.05
@@ -1477,8 +1469,8 @@ Cohesion: 0.06
 Nodes (34): 10. Step-by-Step Instructions for the Next AI / Reviewer, 11. Known Pitfalls & Invariants for Any Subsequent Edits, 1. Executive Summary & Project Purpose, 2.1 Physical Subdirectory Breakdown, 2.2 Phase 5 Addition: The 2027 Renal Revision Corpus, 2. Source Material Inventory & File Locations, 3.1 Question Distribution Table Across All 26 Chapters, 3. Master Taxonomy & Chapter Architecture of `MUG-3.json` (+26 more)
 
 ### Community 51 - "useTheme"
-Cohesion: 0.19
-Nodes (25): CaseData, CASES, ClinicalCaseSolver(), Differential, EcgWaveform(), getT(), item, LabTest (+17 more)
+Cohesion: 0.06
+Nodes (64): AnalyticsDashboard(), AnalyticsDashboardProps, Card(), CardLabel(), CardLabelProps, CardProps, container, getThemeColors() (+56 more)
 
 ### Community 52 - "Parse Interim Canonicalchapters"
 Cohesion: 0.09
@@ -1488,17 +1480,17 @@ Nodes (15): canonicalChapters, canonicalSubjects, chapterCounts, chapterKeywords
 Cohesion: 0.08
 Nodes (26): PULSE — Recall → MCQ Generator, 10. DIRECT QUESTION RULES, 11. CLINICAL SCENARIO RULES, 12. DIFFICULTY, 13. OPTIONS AND DISTRACTORS, 14. OPTION-SURFACE AUDIT — SILENT, MANDATORY, 15. CORRECT ANSWER POSITION — BATCH-WIDE, 16. PROHIBITED QUESTION STYLES (+18 more)
 
-### Community 54 - "biochemistry_organization.py"
-Cohesion: 0.27
-Nodes (4): main(), questions(), reorganize(), OrganizationTests
+### Community 54 - "Segmented controls"
+Cohesion: 0.12
+Nodes (17): Boxes, Best practices, Content, Platform considerations, Related guidelines, Segmented controls, Best practices, Change log (+9 more)
 
 ### Community 55 - "Taxonomy Questions Binding"
 Cohesion: 0.08
 Nodes (25): PULSE — QUESTION BANK TAXONOMY CLASSIFIER, 0. WHY A MANIFEST — READ FIRST, 10. TOPIC BOUNDARY RULE, 11. CONFIDENCE — REQUIRED FIELD, 12. SMALL-SET INLINE MODE — THE ONLY EXCEPTION, 13. SOURCE MATERIAL, 14. ORIGIN AND METADATA, 15. DUPLICATES (+17 more)
 
-### Community 56 - "ref_node_path"
-Cohesion: 0.07
-Nodes (16): STRUCTURE, SUBFOLDERS, files, files, chunks, files, VALID_SUBJECTS, details (+8 more)
+### Community 56 - "refreshQuestionCorrections"
+Cohesion: 0.15
+Nodes (10): refreshQuestionCorrections(), questionBankRequest(), handleRestoreQuestion(), AdminQuestionEditor(), exportEdits(), removeQuestion(), save(), Entry (+2 more)
 
 ### Community 57 - "Owner Page Payment"
 Cohesion: 0.09
@@ -1518,31 +1510,31 @@ Nodes (23): ASU Medical Portal: complete question intake and release workflow, 1
 
 ### Community 61 - "ref_fs"
 Cohesion: 0.02
-Nodes (73): bank, issues, questions, stopWords, bank, contradictions, questions, bank (+65 more)
+Nodes (99): bankData, bankPath, __dirname, __filename, fixes, fixesPath, fixLines, fixMap (+91 more)
 
 ### Community 62 - "Usesoundengine Soundkey Audiopolicy"
-Cohesion: 0.21
-Nodes (16): SoundKey, useSoundEngine(), feedbackSoundEnabled(), isIPhoneSafari(), listeners, prepareMixableAudio(), setFeedbackSoundEnabled(), subscribeFeedbackSound() (+8 more)
+Cohesion: 0.14
+Nodes (17): SoundKey, useSoundEngine(), feedbackSoundEnabled(), isIPhoneSafari(), listeners, prepareMixableAudio(), setFeedbackSoundEnabled(), subscribeFeedbackSound() (+9 more)
 
 ### Community 63 - "Tsconfig Compileroptions Allowimportingtsextensions"
 Cohesion: 0.09
 Nodes (21): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, jsx, lib, module, moduleDetection, moduleResolution (+13 more)
 
-### Community 64 - "apply_git_medical_overhaul.py"
-Cohesion: 0.12
-Nodes (7): stable_json(), extract_question_pair(), generate_explanation(), get_dept(), norm(), parse_options_sequential(), parse_split_layout()
+### Community 64 - "Inclusion"
+Cohesion: 0.04
+Nodes (62): Accessibility, Change log, Cognitive, Hearing, Mobility, Platform considerations, Related guidelines, Speech (+54 more)
 
 ### Community 65 - "d1-client.ts"
 Cohesion: 0.07
-Nodes (57): checkRateLimit(), inMemoryRates, Req, Res, service, handler(), Request, check() (+49 more)
+Nodes (55): checkRateLimit(), inMemoryRates, Req, Res, service, check(), checkReports(), fastMigrateEntries() (+47 more)
 
 ### Community 66 - "InteractiveBackground.tsx"
-Cohesion: 0.10
-Nodes (11): LazyInteractiveBackground, Cell, currentLayerDef, InteractiveBackground(), MOOD_TINT, MouseState, Pulse, Simplex (+3 more)
+Cohesion: 0.06
+Nodes (15): Cell, currentLayerDef, InteractiveBackground(), MOOD_TINT, MouseState, Pulse, Simplex, THEMES (+7 more)
 
 ### Community 67 - "import-ready.ts"
-Cohesion: 0.05
-Nodes (56): buildDuplicateIndex(), Chapter, cleanStarText(), convertQuestion(), findFilesInDir(), findQuestionById(), findTargetFile(), getOrCreateSubject() (+48 more)
+Cohesion: 0.10
+Nodes (36): buildDuplicateIndex(), Chapter, cleanStarText(), convertQuestion(), findFilesInDir(), findQuestionById(), findTargetFile(), getOrCreateSubject() (+28 more)
 
 ### Community 68 - "Label React Badge"
 Cohesion: 0.18
@@ -1562,11 +1554,11 @@ Nodes (4): clean_option(), compute_fingerprint(), MasterLocomotorIntake, normali
 
 ### Community 72 - "validate-findings.cjs"
 Cohesion: 0.13
-Nodes (33): canonicalKey(), append(), encode(), codePointLength(), collect(), collectDataLimitErrors(), collectFindingSemanticErrors(), collectSchemaErrors() (+25 more)
+Nodes (34): canonicalKey(), append(), encode(), codePointLength(), collect(), collectDataLimitErrors(), collectFindingSemanticErrors(), collectSchemaErrors() (+26 more)
 
-### Community 73 - "AnalyticsDashboard.tsx"
-Cohesion: 0.18
-Nodes (17): AnalyticsDashboard(), AnalyticsDashboardProps, Card(), CardLabel(), CardLabelProps, CardProps, container, getThemeColors() (+9 more)
+### Community 73 - "3. The 7 Core Subsystems"
+Cohesion: 0.14
+Nodes (14): 1. System Overview & Core Philosophy, 2. High-Level System Architecture, 3. The 7 Core Subsystems, 4. Canonical Module Catalog (42 Banks), 7. Medical Review & High-Yield Explanation Standards, ASU Medical Portal — Master Architectural Encyclopedia & System Specification, Core Architectural Axioms, Subsystem 10: Apple Design Curricular Study Mode Selector (+6 more)
 
 ### Community 74 - "Tsconfig Node Compileroptions"
 Cohesion: 0.11
@@ -1586,11 +1578,11 @@ Nodes (17): PULSE — MODULE & TOPIC STRUCTURE BUILDER, 10. SCOPE, INCLUDE, AND 
 
 ### Community 78 - "ATTACK-CLASSES.md"
 Cohesion: 0.08
-Nodes (17): Attack Classes, Attack classes — choose and split based on Phase 1, Binary loading and runtime attack classes (subagent_type: `general`), Bounds, integer, and representation attack classes (subagent_type: `general`), Core discipline (include in every agent prompt for this domain), FFI and ABI attack classes (subagent_type: `general`), Kernel and privileged-interface attack classes (subagent_type: `general`), Lifetime, type, and concurrency attack classes (subagent_type: `general`) (+9 more)
+Nodes (16): Attack Classes, Attack classes — choose and split based on Phase 1, Architecture summary and companion selection, Deterministic coverage ledger, Phase 1: Map the source and plan coverage, Prior-run input, Reconnaissance, Computational amplification attack classes (subagent_type: `general`) (+8 more)
 
 ### Community 79 - "os"
-Cohesion: 0.07
-Nodes (15): adjudicate_h1(), adjudicate_h2(), adjudicate_para(), create_composite_image(), main(), download_one_image(), fetch_form_raw(), parse_items_from_html() (+7 more)
+Cohesion: 0.06
+Nodes (18): adjudicate_h1(), adjudicate_h2(), adjudicate_para(), create_composite_image(), main(), download_one_image(), fetch_form_raw(), parse_items_from_html() (+10 more)
 
 ### Community 80 - "Case Chunk"
 Cohesion: 0.12
@@ -1605,28 +1597,28 @@ Cohesion: 0.12
 Nodes (16): Cross-Device Quiz Resume Sync — Debug Review, A. localStorage key format written by `saveQuizSession`, B. Does `useCloudSync.pushData()` include `asu_quiz_session:` keys?, C. Does `api/sync.ts` POST handler correctly store per-key values in Redis?, Critical Issue Found: `savedSession.essayDrafts` Type Mismatch, D. Does `api/sync.ts` GET handler correctly return these keys?, E. Does `useCloudSync.pullData()` restore keys to localStorage on the new device?, F. Does the debounced auto-save effect in `QuizInterface.tsx` actually fire? (+8 more)
 
 ### Community 83 - "Lists and tables"
-Cohesion: 0.09
-Nodes (26): Column views, Best practices, Platform considerations, Related guidelines, Disclosure controls, Best practices, Disclosure buttons, Disclosure triangles (+18 more)
+Cohesion: 0.08
+Nodes (30): Collections, Best practices, Platform considerations, Related guidelines, Column views, Best practices, Platform considerations, Related guidelines (+22 more)
 
 ### Community 84 - "Machine learning"
 Cohesion: 0.05
-Nodes (42): Generative AI, Best practices, Change log, Continuous improvement, Inputs, Models and datasets, Outputs, Platform considerations (+34 more)
+Nodes (46): Generative AI, Best practices, Change log, Continuous improvement, Inputs, Models and datasets, Outputs, Platform considerations (+38 more)
 
-### Community 85 - "data.ts"
-Cohesion: 0.05
-Nodes (56): assertUniqueQuestionIds(), bankLoader, bankManifest, buildChapter(), buildChaptersForModuleAndMode(), CHAPTER_META, chapterCache, chapters (+48 more)
+### Community 85 - "learningQuestionVersions.test.ts"
+Cohesion: 0.14
+Nodes (17): 6.8 Dynamic Curriculum Relocation & Stable ID Invariant Architecture, learningBank(), assertUniqueQuestionIds(), bankLoader, detectDbTypeOfJson(), loadModuleFiles(), serializeOverlay(), applyPublishedEdits() (+9 more)
 
 ### Community 86 - "ASU Portal Question Bank Format v2"
-Cohesion: 0.04
-Nodes (44): ASU Portal Question Bank Format v2, Case question, Chapter, Essay question, Fillblank question, Matching question, MCQ question, ModuleMeta (+36 more)
+Cohesion: 0.13
+Nodes (14): ASU Portal Question Bank Format v2, Case question, Chapter, Essay question, Fillblank question, Matching question, MCQ question, ModuleMeta (+6 more)
 
-### Community 87 - "ref_path"
-Cohesion: 0.04
-Nodes (44): bankData, bankPath, __dirname, __filename, fixes, fixesPath, fixLines, fixMap (+36 more)
+### Community 87 - "execute_milestone3_medical_verification.py"
+Cohesion: 0.26
+Nodes (12): clean_opt_text(), clean_text(), compute_content_hash(), compute_sha256(), generate_authentic_explanation(), generate_distractor_analysis(), get_toc_citation(), is_corrupted_claim() (+4 more)
 
 ### Community 88 - "Extract Chunks Buildchunks"
-Cohesion: 0.21
-Nodes (7): base, cnsKeywords, importsDir, auditBankDeep(), collectJsonFiles(), DeepAuditFinding, main()
+Cohesion: 0.15
+Nodes (10): buildChunks(), __dirname, ensureDir(), __filename, main(), RAW_PATH, REPO_ROOT, base (+2 more)
 
 ### Community 89 - "Wave Step Plan"
 Cohesion: 0.13
@@ -1642,27 +1634,27 @@ Nodes (20): 1. System Overview, 2. Directory Architecture & Naming Conventions, 
 
 ### Community 92 - "Part 3: Screen-by-Screen Redesign Blueprint & Prompts"
 Cohesion: 0.08
-Nodes (24): 1. Color Palette, 2. Typography Stack, 3. Surface & Elevation (Apple HIG Liquid Glass & Solid Fields), A-Plus (`A⁺`) — Complete Master Redesign Handoff for Gemini Argon 4, Copy-Paste Prompt for Argon 4:, Copy-Paste Prompt for Argon 4:, Copy-Paste Prompt for Argon 4:, Copy-Paste Prompt for Argon 4: (+16 more)
+Nodes (23): 1. Color Palette, 2. Typography Stack, 3. Surface & Elevation (Apple HIG Liquid Glass & Solid Fields), A-Plus (`A⁺`) — Complete Master Redesign Handoff for Gemini Argon 4, Copy-Paste Prompt for Argon 4:, Copy-Paste Prompt for Argon 4:, Copy-Paste Prompt for Argon 4:, Copy-Paste Prompt for Argon 4: (+15 more)
 
 ### Community 93 - "os"
-Cohesion: 0.08
-Nodes (11): build_raw_question_obj(), main(), rebalance_authored_question(), verify_image(), get_biochemistry_questions(), get_clinical_questions(), get_microbiology_questions(), get_physiology_questions() (+3 more)
+Cohesion: 0.11
+Nodes (8): build_raw_question_obj(), main(), rebalance_authored_question(), verify_image(), get_biochemistry_questions(), get_clinical_questions(), get_microbiology_questions(), get_physiology_questions()
 
 ### Community 94 - "Section Question Output"
 Cohesion: 0.09
 Nodes (23): Adding New Question Databases to ASU Medical Portal, File Organization, How It Works, How the Importer Routes Questions Automatically, Import Commands, Incoming Batch JSON Format (v2), Quick Start (3 Steps), Tips (+15 more)
 
-### Community 95 - "ref_lucide_react"
-Cohesion: 0.15
-Nodes (16): ClerkThemeTogglePortal(), LanguageToggle(), Harness(), PortalFooter(), Crumb, ThemeToggle(), Props, Language (+8 more)
+### Community 95 - "ref_react"
+Cohesion: 0.04
+Nodes (70): allChapters, Preview(), App(), ThemeToggle(), ThemeToggleProps, @clerk/clerk-react, ClerkThemeTogglePortal(), activeTopicCount() (+62 more)
 
 ### Community 96 - "Includefiles Maxduration Question"
 Cohesion: 0.07
 Nodes (26): maxDuration, includeFiles, maxDuration, maxDuration, includeFiles, maxDuration, includeFiles, maxDuration (+18 more)
 
 ### Community 97 - "START_HERE.md"
-Cohesion: 0.15
-Nodes (9): ASU Medical Portal agent instructions, Question extraction and imports, Website design policy, Approved medical-card Extra layout (12 November 2026), Execution Discipline, graphify, Medical Anki and image workflows, Skills & Memory Architecture (+1 more)
+Cohesion: 0.11
+Nodes (13): ASU Medical Portal agent instructions, Question extraction and imports, Website design policy, Approved medical-card Extra layout (12 November 2026), Execution Discipline, graphify, Medical Anki and image workflows, Skills & Memory Architecture (+5 more)
 
 ### Community 98 - "run_100_percent_git_workflow.py"
 Cohesion: 0.13
@@ -1685,24 +1677,24 @@ Cohesion: 0.21
 Nodes (4): rollup-plugin-visualizer, vite-plugin-pwa, localApi(), config
 
 ### Community 103 - "KnowledgeGraphDrawer.tsx"
-Cohesion: 0.16
-Nodes (12): disciplineColors, KnowledgeGraphDrawer(), Props, ConceptNeighborhood, GraphEdge, GraphNode, KnowledgeGraphService, MEDICAL_CURRICULUM_CONCEPTS (+4 more)
+Cohesion: 0.19
+Nodes (9): disciplineColors, KnowledgeGraphDrawer(), Props, ConceptNeighborhood, GraphEdge, GraphNode, KnowledgeGraphService, MEDICAL_CURRICULUM_CONCEPTS (+1 more)
 
-### Community 104 - "reportRequest"
-Cohesion: 0.21
-Nodes (8): StatusMessage(), StudyButton(), reportRequest(), state, useOwnerAccess(), TriageAssessmentCard(), action(), TriagePanel()
+### Community 104 - "tutor-metrics.ts"
+Cohesion: 0.28
+Nodes (12): bounded(), cairoDay(), dayKey(), header(), number(), readTutorUsage(), RECORD_TUTOR_LUA, recordTutorUsage() (+4 more)
 
-### Community 105 - "learning-service.ts"
-Cohesion: 0.22
-Nodes (10): prepareReward(), createLearningService(), account(), Dependencies, REWARDS, TITLES, gradeLearningAnswer(), LearningQuestion (+2 more)
+### Community 105 - "A-Plus (`A⁺`) Brand Identity Specification & Design System"
+Cohesion: 0.18
+Nodes (10): 1. Executive Summary & Brand Overview, 2. Brand Architecture & Naming System, 3. Creator Attribution (Nonchalant & Tasteful), 4. Visual Identity & Apple HIG Design System, 5. Directory of Brand Assets, 6. Ten Commandments for Future AI Coding Agents, A-Plus (`A⁺`) Brand Identity Specification & Design System, Core Color Tokens (+2 more)
 
 ### Community 106 - "Format Question Folder"
 Cohesion: 0.17
 Nodes (12): How to Use ASU Portal Data Format v2, Duplicate behavior, Exact prompt for generating future question batches, Files in this folder, Final safety checks before merging, Incoming batch format, Make the workflow amazing and nearly one-click, Organized question intake folder structure (+4 more)
 
-### Community 107 - "question-reports.ts"
-Cohesion: 0.07
-Nodes (30): handler(), Request, Response, handler(), checkReportRateLimit(), handler(), DbClient, handler() (+22 more)
+### Community 107 - "useAcademicYear.ts"
+Cohesion: 0.22
+Nodes (13): fetchWithSession(), GetToken, academicYearKey(), cached(), hasFreshRead(), parsePreference(), pendingReads, readCloudYear() (+5 more)
 
 ### Community 108 - "Dimension Recs Medical"
 Cohesion: 0.17
@@ -1729,8 +1721,8 @@ Cohesion: 0.15
 Nodes (12): background_color, description, display, icons, lang, name, orientation, scope (+4 more)
 
 ### Community 114 - "vitest"
-Cohesion: 0.04
-Nodes (54): ALLOWED_SUBJECTS, Chapter, findJsonFiles(), ModuleMeta, Question, QuestionType, run(), Subject (+46 more)
+Cohesion: 0.03
+Nodes (85): validateModuleFile(), vitest, raw, live, bankBytes, chapterCounts, rawQuestions, bankManifest (+77 more)
 
 ### Community 115 - "Briefing 2026 10t18"
 Cohesion: 0.18
@@ -1746,15 +1738,15 @@ Nodes (15): 1. Reply to Yahia El-Serafy (`yahiaelserafy@gmail.com`), 2. Reply to
 
 ### Community 118 - "The menu bar"
 Cohesion: 0.04
-Nodes (54): Apple Pencil and Scribble, Barrel roll, Best practices, Change log, Custom drawing, Double tap, Hover, Platform considerations (+46 more)
+Nodes (66): Apple Pencil and Scribble, Barrel roll, Best practices, Change log, Custom drawing, Double tap, Hover, Platform considerations (+58 more)
 
-### Community 119 - "Inclusion"
-Cohesion: 0.03
-Nodes (64): Accessibility, Change log, Cognitive, Hearing, Mobility, Platform considerations, Related guidelines, Speech (+56 more)
+### Community 119 - "SF Symbols"
+Cohesion: 0.04
+Nodes (61): Buttons, Best practices, Change log, Content, Platform considerations, Related guidelines, Role, Style (+53 more)
 
 ### Community 120 - "confirmed"
-Cohesion: 0.17
-Nodes (20): Cost budget, Coverage and prior runs, Full audit planning, Full audit workflow, Run profiles and scope, confirmed(), evidence(), needsValidation() (+12 more)
+Cohesion: 0.14
+Nodes (18): Coverage and prior runs, Full audit workflow, LIMITS, confirmed(), errorsFor(), evidence(), needsValidation(), producerShapedFindings() (+10 more)
 
 ### Community 121 - "App icons"
 Cohesion: 0.10
@@ -1766,15 +1758,15 @@ Nodes (19): 10. Phase 5 Addendum: 2027 Renal Revision Questions Intake, 11. Fina
 
 ### Community 123 - "ASU Medical Portal — Cloudflare Complete Migration Architecture"
 Cohesion: 0.15
-Nodes (12): 1. Executive Summary & Why We Migrated, 1. High-Resolution Medical Image & Histology Viewer, 2. Cloudflare Infrastructure Topology, 2. Startup Flash (FOUC) Elimination, 3. Production Credentials & Identifiers, 3. Real-Time Sync & Presence Frequency, 4. D1 Database Schema Overview, 5. Supabase Data Ingestion Tool (+4 more)
+Nodes (13): 1. Executive Summary & Why We Migrated, 1. High-Resolution Medical Image & Histology Viewer, 2. Cloudflare Infrastructure Topology, 2. Startup Flash (FOUC) Elimination, 3. Production Credentials & Identifiers, 3. Real-Time Sync & Presence Frequency, 4. D1 Database Schema Overview, 5. Historical Supabase data ingestion (+5 more)
 
 ### Community 124 - "Question Distribution File"
 Cohesion: 0.18
 Nodes (11): MCNS-2 Central Nervous System Question Bank (MEDARK v2), Chapter Distribution, Enrichment Credits, File Structure, Git Commit, Known Limitations & Review List, Overview, Question Breakdown (+3 more)
 
 ### Community 125 - "storage.ts"
-Cohesion: 0.07
-Nodes (42): chapter, props, ACCENT, BASE_FIELDS, BaseField, ChapterState, emptyChapterState(), FALLBACK (+34 more)
+Cohesion: 0.08
+Nodes (40): FlaggedQuestionsScreen, FlaggedQuestionsScreen(), invalidResult, getHistoryDate(), getRelativeDayName(), HistoryScreen(), HistoryScreenProps, isSameDay() (+32 more)
 
 ### Community 126 - "Valid Validate Cleaner"
 Cohesion: 0.25
@@ -1784,9 +1776,9 @@ Nodes (10): Issue, main(), parseBlocks(), ParsedBlock, readStdin(), Severity, VA
 Cohesion: 0.18
 Nodes (11): Quiz Resume + Cloud Sync — Implementation Spec, Architecture Overview, Build Schedule, Chunk 1: Expand `useQuizEngine` — Accept Saved State, Chunk 2: Auto-Save + Resume Detection, Chunk 3: Resume Dialog UI, Chunk 4: Integration & Tests, Data Flow Diagram (+3 more)
 
-### Community 128 - "AIChatPanel.tsx"
-Cohesion: 0.21
-Nodes (8): AIChatPanel(), AIChatPanelProps, t, useAutoResizeTextarea(), ChatMessage, MakeProps, useHintSystem(), UseHintSystemOptions
+### Community 128 - "import-supabase-export.ts"
+Cohesion: 0.35
+Nodes (9): coerceValue(), detectTableFromFilename(), FLOAT_COLUMNS, importRecordsToD1(), INTEGER_COLUMNS, main(), parseCsv(), processFile() (+1 more)
 
 ### Community 129 - "Question Distribution Audit"
 Cohesion: 0.18
@@ -1796,9 +1788,9 @@ Nodes (11): MCNS-2 Question Bank — Final Biological Quality Report, Chapter Di
 Cohesion: 0.15
 Nodes (12): 1. Executive Summary, 2. Chapter Question Volume Breakdown, 3. Deduplication Ledger (Summary of 35 Merges), 4. Verification & Regression Acceptance Gates, Anatomy & Embryology (Chapter 101) — 8 Merges, Bank-Wide Metric Impact (`MUG-3.json`), Biochemistry (Chapter 104) — 1 Merge, Histology (Chapter 102) — 6 Merges (+4 more)
 
-### Community 131 - "The menu bar"
-Cohesion: 0.03
-Nodes (74): Boxes, Best practices, Content, Platform considerations, Related guidelines, Color, Best practices, Change log (+66 more)
+### Community 131 - "Designing for games"
+Cohesion: 0.04
+Nodes (61): Branding, Best practices, Change log, Platform considerations, Related guidelines, Controls, Anatomy, Best practices (+53 more)
 
 ### Community 132 - "EvidenceTests"
 Cohesion: 0.16
@@ -1809,20 +1801,20 @@ Cohesion: 0.20
 Nodes (10): Design principles, Agency, Change log, Craft, Delight, Familiarity, Flexibility, Purpose (+2 more)
 
 ### Community 134 - "The menu bar"
-Cohesion: 0.04
-Nodes (62): Context menus, Best practices, Change log, Content, Platform considerations, Related guidelines, Dock menus, Best practices (+54 more)
+Cohesion: 0.05
+Nodes (47): Dock menus, Best practices, Platform considerations, Related guidelines, Edit menus, Best practices, Change log, Content (+39 more)
 
 ### Community 135 - "2. Canonical Bank Architecture (`MLS-1.json`)"
 Cohesion: 0.22
 Nodes (8): 1. Executive Summary & Verification Gates, 2. Canonical Bank Architecture (`MLS-1.json`), 3. Complete File-by-File Accounting Ledger (All 122 Files), Chapter 1: Upper Limb Anatomy & Injuries (1,241 Questions), Chapter 2: Lower Limb Anatomy & Injuries (410 Questions), Chapter 3: Spine & Musculoskeletal Pathologies (483 Questions), Master Locomotor (MLS-1) Multi-Source Intake & Medical Verification Report, Quality & Semantic Verification Gates
 
-### Community 136 - "re"
-Cohesion: 0.04
-Nodes (51): adjudicate_anat1(), adjudicate_anat2(), adjudicate_anat3(), adjudicate_anat4(), adjudicate_patho_lab(), adjudicate_patho_mus(), adjudicate_anat(), adjudicate_patho_lab() (+43 more)
+### Community 136 - "apply_git_medical_overhaul.py"
+Cohesion: 0.12
+Nodes (7): stable_json(), extract_question_pair(), generate_explanation(), get_dept(), norm(), parse_options_sequential(), parse_split_layout()
 
-### Community 137 - "LearningHub.tsx"
-Cohesion: 0.09
-Nodes (33): isModuleDataLoaded(), continuationQuestions(), findContinuation(), LearningEntry, cairoDate(), calendarActivity(), ModuleScope, scopeHistory() (+25 more)
+### Community 137 - "LearningProvider.tsx"
+Cohesion: 0.15
+Nodes (21): DashboardCacheEntry, learningState, LearningDashboard, LearningDashboardResponse, LearningProfile, LearningSubmission, LearningXpHint, applyLearningResponse() (+13 more)
 
 ### Community 138 - "Question Search Implementation"
 Cohesion: 0.20
@@ -1833,8 +1825,8 @@ Cohesion: 0.20
 Nodes (10): Unified Learning Hub: progress, performance, activity and rewards, Current implementation evidence, Definitions students can trust, Delivery phases, Design specification, Product outcome, Proposed navigation, Required acceptance tests (+2 more)
 
 ### Community 140 - "PortalEntry.tsx"
-Cohesion: 0.10
-Nodes (21): 4.2 Bilingual Integration & Route Isolation, @vercel/analytics, ErrorBoundary, Props, State, Language, LanguageProvider(), translations (+13 more)
+Cohesion: 0.09
+Nodes (35): 6.13 The Secret Starlight Velvet Theme Engine (`src/app/config/secretThemes.ts` & `src/styles/starlight-theme.css`), 4.2 Bilingual Integration & Route Isolation, NotFoundPage, dispatchSecurityNotice(), SecurityNoticePayload, SecurityNoticeToast(), isStarlightEligible(), isUserStarlightEligible() (+27 more)
 
 ### Community 141 - "Option Chat Tutor"
 Cohesion: 0.20
@@ -1844,9 +1836,9 @@ Nodes (10): AI Chat Tutor — Design & Implementation Spec, AI Knowledge (Option
 Cohesion: 0.20
 Nodes (10): ASU PDF/OCR Medical Text Cleaner — Faithful Extraction Stage, 1. Preserve source text before cleaning, 2. Question boundaries and page continuations, 3. OCR corrections, 4. Answer extraction and reconciliation, 5. Images, SATA and duplicates, 6. Normalized block format, 7. Review records and accounting (+2 more)
 
-### Community 143 - "App"
-Cohesion: 0.24
-Nodes (10): App(), { MockUserButton }, CACHED_SESSION_KEY, CachedSession, clearCachedSession(), getCachedSession(), isOptimisticallyAuthenticated(), setCachedSession() (+2 more)
+### Community 143 - "validate-banks.ts"
+Cohesion: 0.14
+Nodes (11): ALLOWED_SUBJECTS, Chapter, findJsonFiles(), ModuleMeta, Question, QuestionType, run(), Subject (+3 more)
 
 ### Community 144 - "Text Extraction Source"
 Cohesion: 0.20
@@ -1856,9 +1848,9 @@ Nodes (10): ASU PDF/OCR Medical Text Cleaner — Faithful Extraction Stage, 1. P
 Cohesion: 0.07
 Nodes (30): 10 Draft and approve text before image enrichment, 11 Apply the established formatting, 12 Review every note and its image pairing, 13 Package with stable identities, 14 Handle existing deck updates safely, 15 Validate the package and test imports, 16 Release and continue, 17 Exam emphasis, subject coverage and future updates (+22 more)
 
-### Community 146 - "biochemistry_txt_intake.py"
-Cohesion: 0.12
-Nodes (17): apply(), digest(), main(), questions(), content_hash(), historical_index(), main(), parse_text() (+9 more)
+### Community 146 - "apply"
+Cohesion: 0.10
+Nodes (9): apply(), digest(), main(), questions(), main(), extract_book_passage(), extract_keywords(), search_book() (+1 more)
 
 ### Community 147 - "drawer.tsx"
 Cohesion: 0.20
@@ -1877,8 +1869,8 @@ Cohesion: 0.22
 Nodes (9): BRIEFING — 2026-06-10T22:05:00+03:00, Artifact Index, Audit Progress, Audit Scope, Current Parent, 🔒 Key Constraints, Key Decisions Made, Mission (+1 more)
 
 ### Community 151 - "@testing-library/react"
-Cohesion: 0.07
-Nodes (32): @testing-library/react, @testing-library/user-event, getHomeSnapshot(), HOME_SNAPSHOT_KEY, HomeSnapshot, saveHomeSnapshot(), labels, PortalShell() (+24 more)
+Cohesion: 0.06
+Nodes (48): @testing-library/react, StudyMode, YearModules, PortalShell(), TimerMode, UrgencyLevel, useTimer(), UseTimerOptions (+40 more)
 
 ### Community 152 - "Milestone 3 Handoff Report: Full-Bank Medical Accuracy Verification & Option Repair"
 Cohesion: 0.18
@@ -1896,9 +1888,9 @@ Nodes (30): 10 Draft and approve text before image enrichment, 11 Apply the esta
 Cohesion: 0.11
 Nodes (15): Fix suggestion, Source, What happened, Skill Feedback, Steps, Core Principles, Debugging, Making and Committing Schema Changes (+7 more)
 
-### Community 156 - "SF Symbols"
-Cohesion: 0.03
-Nodes (68): App Shortcuts, Best practices, Change log, Editorial guidelines, Platform considerations, Related guidelines, Branding, Best practices (+60 more)
+### Community 156 - "Live Activities"
+Cohesion: 0.11
+Nodes (20): App Shortcuts, Best practices, Change log, Editorial guidelines, Platform considerations, Related guidelines, Live Activities, Anatomy (+12 more)
 
 ### Community 157 - "Audit Briefing 2026"
 Cohesion: 0.22
@@ -1957,8 +1949,8 @@ Cohesion: 0.39
 Nodes (8): buildSystemPrompt(), buildUserPrompt(), callLLM(), cleanJsonResponse(), enrichBatch(), main(), Question, sleep()
 
 ### Community 171 - "Implementation Startup Loading"
-Cohesion: 0.09
-Nodes (23): ASUCodes: website design and experience master plan, Completed locally, Direction, Final local pass — 9 October 2026, Priority and implementation sequence, Release checks, Shared design system, Whole-site coverage and next work (+15 more)
+Cohesion: 0.25
+Nodes (8): ASUCodes: website design and experience master plan, Completed locally, Direction, Final local pass — 9 October 2026, Priority and implementation sequence, Release checks, Shared design system, Whole-site coverage and next work
 
 ### Community 172 - "Biochemistry Intake October"
 Cohesion: 0.22
@@ -2052,17 +2044,17 @@ Nodes (9): Skill, Ending Discovery, Guardrails, Handling Different Entry Points,
 Cohesion: 0.22
 Nodes (10): NavigationMenu(), NavigationMenuContent(), NavigationMenuIndicator(), NavigationMenuItem(), NavigationMenuLink(), NavigationMenuList(), NavigationMenuTrigger(), navigationMenuTriggerStyle (+2 more)
 
-### Community 195 - "parse-inerd-essays.py"
-Cohesion: 0.29
-Nodes (5): extract_qa_pairs(), infer_chapter(), infer_subject(), normalize_whitespace(), parse_file()
+### Community 195 - "Startup and loading: implementation master plan"
+Cohesion: 0.13
+Nodes (15): Startup and loading: implementation master plan, Current source findings, Data, cache and update strategy, Implementation sequence, Measurements and acceptance targets, Objective, Readiness model, Tests (+7 more)
 
 ### Community 196 - "pathlib"
-Cohesion: 0.04
-Nodes (19): fix(), extract_bank_essays(), jaccard(), load_bank(), load_inerd(), main(), map_inered_to_valid_subject(), normalize() (+11 more)
+Cohesion: 0.06
+Nodes (12): opts(), patch(), txt(), fix(), deduplicate(), infer_chapter(), infer_subject(), is_noise_line() (+4 more)
 
-### Community 197 - "ReplyComposer"
-Cohesion: 0.26
-Nodes (9): humanizeAIExplanation(), replyTemplate(), reviewContext(), safeStorage, Pending, ReplyComposer(), handleInsertAiExplanation(), mockReport (+1 more)
+### Community 197 - "AIChatPanel.tsx"
+Cohesion: 0.21
+Nodes (8): AIChatPanel(), AIChatPanelProps, t, useAutoResizeTextarea(), ChatMessage, MakeProps, useHintSystem(), UseHintSystemOptions
 
 ### Community 198 - "What Skill Ending"
 Cohesion: 0.22
@@ -2096,9 +2088,9 @@ Nodes (8): BRIEFING — 2026-06-10T18:40:00Z, Artifact Index, 🔒 Key Constrain
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: How do raw clinical and medical questions flow through convertSubQuestion() in the Question Intake & Schema Pipeline into the runtime Question[] array consumed by QuizPayload?, Source Nodes
 
-### Community 206 - "StudyTrackerSelectorModal.tsx"
-Cohesion: 0.21
-Nodes (11): AcademicYearProfilePageProps, LOCAL_TRANSLATIONS, Props, Step, StudyTrackerSelectorModal(), YEAR_METADATA, ModuleDeckGroup, ModuleInfo (+3 more)
+### Community 206 - "biochemistry_organization.py"
+Cohesion: 0.27
+Nodes (4): main(), questions(), reorganize(), OrganizationTests
 
 ### Community 207 - "Changelog"
 Cohesion: 0.12
@@ -2108,13 +2100,13 @@ Nodes (16): [1.2.0](https://github.com/supabase/agent-skills/compare/v1.1.1...v1
 Cohesion: 0.50
 Nodes (3): 1. Global Page Accounting Summary, 2. Question Intake & Deduplication Summary, Master Page-by-Page Audit Report (GIT Assessment 2 Past Exams)
 
-### Community 209 - "Onboarding"
-Cohesion: 0.05
-Nodes (43): Apple In-App Purchase, Auto-renewable subscriptions, Best practices, Change log, Platform considerations, Entering data, Best practices, Change log (+35 more)
+### Community 209 - "Apple Pay"
+Cohesion: 0.08
+Nodes (25): App Clips, App Clip Codes, Change log, Creating content for an App Clip card, Designing your App Clip, Legal requirements, Platform considerations, Printing guidelines (+17 more)
 
 ### Community 211 - "6. Admin Command Center, Analytics & Master Leaderboard Subsystems"
 Cohesion: 0.15
-Nodes (13): 6.10 30-Point Performance Optimization, Egress Elimination & Apple HIG Skeletons Architecture, 6.11 Pre-Launch Security Toolkit Architecture, 6.12 The Anti-Average Custom 404 Experience (`src/pages/NotFoundPage.tsx`), 6.14 GIT Practical Exam Engine & Specimen Inspection Suite (`src/app/components/SpecimenViewer.tsx` & `src/app/data/practical/mgl-3-practical.json`), 6.1 Security & Authentication Architecture, 6.2 Real-Time Online Presence Engine, 6.3 Admin Master Leaderboard & Student Search, 6.4 Human-First Question Studio & On-The-Spot Editor (+5 more)
+Nodes (13): 6.10 Study performance and offline state, 6.11 Runtime trust boundaries, 6.12 The Anti-Average Custom 404 Experience (`src/pages/NotFoundPage.tsx`), 6.14 GIT Practical Exam Engine & Specimen Inspection Suite (`src/app/components/SpecimenViewer.tsx` & `src/app/data/practical/mgl-3-practical.json`), 6.1 Security & Authentication Architecture, 6.2 Real-Time Online Presence Engine, 6.3 Admin Master Leaderboard & Student Search, 6.4 Human-First Question Studio & On-The-Spot Editor (+5 more)
 
 ### Community 212 - "classify-cns-questions.py"
 Cohesion: 0.29
@@ -2156,17 +2148,17 @@ Nodes (8): Skill, Anti-patterns, Checklist, Quick start, See also, Troubleshooti
 Cohesion: 0.25
 Nodes (8): AI Tutoring Hints — Setup Guide, Adding a custom provider, Configuration, Files you may need to touch, How it works, Providers, Rate limits, Testing hints locally
 
-### Community 222 - "pulseEngine.ts"
-Cohesion: 0.14
-Nodes (5): Burst, fx, Mood, pulse, PulseEngine
+### Community 222 - "comprehensive-analysis.ts"
+Cohesion: 0.18
+Nodes (9): bankData, confirmed, fixes, FixRecord, Issue, issues, Question, questionMap (+1 more)
 
-### Community 223 - "MatchingQuestion.tsx"
+### Community 223 - "cross-match-essays.py"
+Cohesion: 0.31
+Nodes (7): extract_bank_essays(), jaccard(), load_bank(), load_inerd(), main(), map_inered_to_valid_subject(), normalize()
+
+### Community 224 - "MatchingQuestion.tsx"
 Cohesion: 0.27
 Nodes (8): hapticError(), hapticSuccess(), hapticTap(), MatchingProps, MatchingQuestion(), t, pairs, scrambled
-
-### Community 224 - "ref_motion"
-Cohesion: 0.11
-Nodes (10): App(), ThemeToggle(), ThemeToggleProps, @clerk/themes, LoginScreen, FEATURES, MedicalImageViewerModal(), MedicalImageViewerModalProps (+2 more)
 
 ### Community 225 - "Writing Guidelines for Postgres References"
 Cohesion: 0.12
@@ -2204,9 +2196,9 @@ Nodes (7): CardShell(), IconBadge(), ModuleCard(), PremiumCardsDemo(), StudyMode
 Cohesion: 0.25
 Nodes (8): Phase 6 — Final Review Report, 1. Build Status, 2. Defect Scan, 3. File Inventory — New Files Created in Phases 1–6, 4. Commit History (Phases 1–6), 5. Coverage, 6. Known Issues, 7. Verdict
 
-### Community 234 - "extract-chunks.ts"
-Cohesion: 0.28
-Nodes (7): buildChunks(), __dirname, ensureDir(), __filename, main(), RAW_PATH, REPO_ROOT
+### Community 234 - "Memory Safety, Binary, and Kernel Hunting"
+Cohesion: 0.20
+Nodes (10): Binary loading and runtime attack classes (subagent_type: `general`), Bounds, integer, and representation attack classes (subagent_type: `general`), Core discipline (include in every agent prompt for this domain), FFI and ABI attack classes (subagent_type: `general`), Kernel and privileged-interface attack classes (subagent_type: `general`), Lifetime, type, and concurrency attack classes (subagent_type: `general`), Memory Safety, Binary, and Kernel Hunting, Universal moves (apply across the above) (+2 more)
 
 ### Community 235 - "Audit Mcns Contradiction"
 Cohesion: 0.25
@@ -2222,15 +2214,15 @@ Nodes (4): zustand, XPHUD(), GamificationState, useGamificationStore
 
 ### Community 238 - "sync.ts"
 Cohesion: 0.08
-Nodes (40): handler(), Req, Res, handler(), Req, Res, @aws-sdk/client-s3, auditAndRestore() (+32 more)
+Nodes (38): handler(), Req, Res, DbClient, handler(), mergeAccountValue(), setWithTTL(), @aws-sdk/client-s3 (+30 more)
 
 ### Community 239 - "AdminPortal.tsx"
 Cohesion: 0.08
-Nodes (27): 6.6 Concurrency Control, Deletion & Instant Restoration Lifecycle, @clerk/clerk-react, DeleteQuestionModal(), DeleteQuestionModalProps, InlineQuestionEditor(), InlineQuestionEditorProps, refreshQuestionCorrections(), startCorrectionsRefresh() (+19 more)
+Nodes (30): DeleteQuestionModal(), DeleteQuestionModalProps, InlineQuestionEditor(), InlineQuestionEditorProps, authenticatedRequest(), reportRequest(), AdminOverview, state (+22 more)
 
-### Community 240 - "AdminIndustrialDashboard.tsx"
-Cohesion: 0.31
-Nodes (6): AdminOverview, AdminIndustrialDashboard(), Toast, mockList, mockOverview, renderDashboard()
+### Community 240 - "Project Memory & Knowledge Scratchpad (MEMORY.md)"
+Cohesion: 0.20
+Nodes (9): 1. Project Identity & Architecture Core, 2. Inviolable Architectural & UI Invariants, 3. The 4-Layer Memory Operating System, 4. Installed Skills & Tooling Roles, 5. Key File & Routing Anchors, 6. MGL-3 GIT Practical Bank Architecture & Navigation Invariants, 7. MUG-3 Urogenital System Architecture & Master Question Intake, Approved medical-card Extra layout (12 November 2026) (+1 more)
 
 ### Community 241 - "What Opsx Explore"
 Cohesion: 0.29
@@ -2241,40 +2233,40 @@ Cohesion: 0.29
 Nodes (7): Skill, iii primitives, Ports, Retrieval model, See also, Storage and lifecycle, Viewer
 
 ### Community 243 - "useVersionCheck.ts"
-Cohesion: 0.31
-Nodes (8): readStoredQuizActive(), SiteUpdateNotice(), applyAppUpdate(), AppVersionInfo, CURRENT_BUILD_VERSION, fetchRemoteVersion(), isNewerVersion(), useVersionCheck()
+Cohesion: 0.17
+Nodes (11): ErrorBoundary, Props, State, readStoredQuizActive(), SiteUpdateNotice(), applyAppUpdate(), AppVersionInfo, CURRENT_BUILD_VERSION (+3 more)
 
 ### Community 244 - "analytics.ts"
-Cohesion: 0.22
-Nodes (17): StudentEmailReplyModal(), usePageTracking(), getGoogleSiteVerification(), getMeasurementId(), initAnalytics(), trackAnkiDownload(), trackEvent(), trackPageView() (+9 more)
+Cohesion: 0.15
+Nodes (20): StudentEmailReplyModal(), StudentEmailReplyModalProps, getGoogleSiteVerification(), getMeasurementId(), initAnalytics(), trackAnkiDownload(), trackEvent(), trackQuestionAnswer() (+12 more)
 
 ### Community 245 - "Security Audit"
-Cohesion: 0.15
-Nodes (13): Anti-patterns, Core principles, Full audit setup, Operating modes, Platform terminology, Recommend the smallest effective source fix, Require a boundary and result, Respect source visibility (+5 more)
+Cohesion: 0.14
+Nodes (14): Anti-patterns, Core principles, Cost budget, Full audit planning, Operating modes, Platform terminology, Recommend the smallest effective source fix, Require a boundary and result (+6 more)
 
-### Community 246 - "HIG reference lookup"
-Cohesion: 0.04
-Nodes (56): AirPlay, Best practices, Change log, Platform considerations, Referring to AirPlay, Using AirPlay icons, Collaboration and sharing, Best practices (+48 more)
+### Community 246 - "File management"
+Cohesion: 0.10
+Nodes (19): File management, Change log, Creating and opening files, Platform considerations, Quick Look previews, Related guidelines, Saving work, Path controls (+11 more)
 
 ### Community 247 - "enrich-via-api.ts"
 Cohesion: 0.29
 Nodes (10): API_KEY, buildSystemPrompt(), buildUserPrompt(), callLLM(), cleanJsonResponse(), CONFIG, enrichBatch(), main() (+2 more)
 
-### Community 248 - "celebrate.ts"
-Cohesion: 0.24
-Nodes (7): canvas-confetti, LazyConfettiManager, ConfettiManager(), getConfettiColors(), moduleConfettiColors, FX, FxKey
+### Community 248 - "analyze-questions.ts"
+Cohesion: 0.20
+Nodes (9): bankData, confirmed, fixes, FixRecord, Issue, issues, Question, questionMap (+1 more)
 
-### Community 249 - "SupportPage.tsx"
-Cohesion: 0.16
-Nodes (16): BASE_BRAND, DEFAULT_FULL_TITLE, ensureMetaTag(), formatPageTitle(), updateDocumentTitle(), updatePageHead(), NotFoundPage(), refundUrl() (+8 more)
+### Community 249 - "parse-inerd-essays.py"
+Cohesion: 0.29
+Nodes (5): extract_qa_pairs(), infer_chapter(), infer_subject(), normalize_whitespace(), parse_file()
 
 ### Community 250 - "Desktop, Mobile, and Local IPC Hunting"
 Cohesion: 0.18
 Nodes (10): Application-state and device-lifecycle attack classes (subagent_type: `general`), Core discipline (include in every agent prompt for this domain), Deep-link, callback, and navigation attack classes (subagent_type: `general`), Desktop, Mobile, and Local IPC Hunting, Local IPC and exported-component attack classes (subagent_type: `general`), Privileged-helper and local-file attack classes (subagent_type: `general`), Universal moves (apply across the above), Validation rules (apply before reporting ANY finding here) (+2 more)
 
 ### Community 251 - "HIG reference lookup"
-Cohesion: 0.04
-Nodes (60): Action sheets, Best practices, Platform considerations, Related guidelines, Activity views, Best practices, Platform considerations, Related guidelines (+52 more)
+Cohesion: 0.03
+Nodes (79): Action sheets, Best practices, Platform considerations, Related guidelines, Activity views, Best practices, Platform considerations, Related guidelines (+71 more)
 
 ### Community 252 - "Apple Design Skill"
 Cohesion: 0.22
@@ -2336,17 +2328,9 @@ Nodes (7): Opsx Explore, Ending Discovery, Guardrails, OpenSpec Awareness, The S
 Cohesion: 0.29
 Nodes (7): CNS Question Bank Enrichment — Resume Status, Files, How to Continue in a New Session, Progress, Script Settings (verified working), What Was Done, Why It Stopped
 
-### Community 267 - "ASU Medical Portal — Code Audit Report"
+### Community 267 - "BRIEFING — 2026-06-10T19:03:30Z"
 Cohesion: 0.25
-Nodes (8): ASU Medical Portal — Code Audit Report, 🔴 Critical, Files Touched by the Audit, 🟠 High, 🟢 Low, 🟡 Medium, Recommended Fix Order, Summary
-
-### Community 268 - "recover-missing.ts"
-Cohesion: 0.25
-Nodes (7): blocks024, blocks032, markdownMatch, part7Match, parts032, raw024, raw032
-
-### Community 269 - "🏥 ASU Medical Portal — Improvement Roadmap (v2)"
-Cohesion: 0.25
-Nodes (8): 🏥 ASU Medical Portal — Improvement Roadmap (v2), ✅ DONE — Already Shipped (18 items), 🔥 P0 — Burn-Down Next (Ship These First), 🔥 P1 — High Priority, ⚡ P2 — Medium Priority, 📋 Stack for Implementation, 🎓 Student Impact Score, 🗓️ Suggested Implementation Order
+Nodes (8): BRIEFING — 2026-06-10T19:03:30Z, Artifact Index, Current Parent, 🔒 Key Constraints, Key Decisions Made, Mission, 🔒 My Identity, Review Scope
 
 ### Community 270 - "Owner Administration Student"
 Cohesion: 0.17
@@ -2408,9 +2392,9 @@ Nodes (7): Opsx Explore.Prompt, Ending Discovery, Guardrails, OpenSpec Awareness
 Cohesion: 0.29
 Nodes (7): Explore, Ending Discovery, Guardrails, OpenSpec Awareness, The Stance, What You Don't Have To Do, What You Might Do
 
-### Community 285 - "validate-findings.test.cjs"
-Cohesion: 0.18
-Nodes (6): LIMITS, errorsFor(), rejectMutation(), TERMINAL_CONTROL_BYTES, validatorPath, validateDocument()
+### Community 285 - "learning-service.ts"
+Cohesion: 0.31
+Nodes (8): LearningQuestionSnapshot, prepareReward(), createLearningService(), account(), Dependencies, REWARDS, TITLES, setup()
 
 ### Community 286 - "What Opsx Explore"
 Cohesion: 0.29
@@ -2460,9 +2444,9 @@ Nodes (10): Core hunting method — include in every hunter prompt, Core validat
 Cohesion: 0.39
 Nodes (4): extract_keywords(), main(), normalize(), search_book_for_answer()
 
-### Community 298 - "prerender-seo-shells.mjs"
-Cohesion: 0.32
-Nodes (7): dataPath, distDir, escapeHtml(), extractModuleNames(), manifestPath, prerender(), root
+### Community 298 - "TriagePanel.tsx"
+Cohesion: 0.36
+Nodes (5): StatusMessage(), StudyButton(), TriageAssessmentCard(), action(), TriagePanel()
 
 ### Community 299 - "Handoff Caveats Conclusion"
 Cohesion: 0.33
@@ -2520,13 +2504,13 @@ Nodes (6): callLLM(), clean(), enrichBatch(), main(), needsE(), sleep()
 Cohesion: 0.52
 Nodes (6): callLLM(), clean(), enrichBatch(), main(), needsE(), sleep()
 
-### Community 313 - "HistoryScreen.tsx"
-Cohesion: 0.43
-Nodes (6): invalidResult, getHistoryDate(), getRelativeDayName(), HistoryScreen(), HistoryScreenProps, isSameDay()
+### Community 313 - "question-quality.ts"
+Cohesion: 0.46
+Nodes (6): contentFingerprint(), normalizeContent(), QuestionContent, questionQualityIssues(), resolveAnswerIndex(), all
 
-### Community 314 - "store/progress.tsx"
-Cohesion: 0.43
-Nodes (6): AccountProgress(), load(), ProgressProvider(), Ctx, ProgressContext, ProgressState
+### Community 314 - "ASU Medical Portal — Full Optimization Execution Prompt"
+Cohesion: 0.25
+Nodes (8): ASU Medical Portal — Full Optimization Execution Prompt, EXECUTION ORDER, 🔴 P0 — Critical (Fix Immediately), 🟠 P1 — High Priority, 🟡 P2 — Medium Priority, 🟢 P3 — Low Priority, PRIORITY LEGEND, VERIFICATION
 
 ### Community 316 - "Supabase Postgres Best Practices"
 Cohesion: 0.33
@@ -2632,9 +2616,9 @@ Nodes (6): ASU Portal Batch Import Workflow, Accepted incoming batch format, Bes
 Cohesion: 0.33
 Nodes (6): Fix Group A Summary - CNS Question Dataset Validation Errors, Files Fixed (0 errors each):, Files Remaining (5 still need fixes):, Notes:, Status: PARTIALLY COMPLETE (4/8 files fixed), Validation Command Used:
 
-### Community 360 - "AdminOverviewPanel.tsx"
-Cohesion: 0.43
-Nodes (5): AdminOverviewPanel(), format(), labels, reports, show()
+### Community 360 - "cachedSession.ts"
+Cohesion: 0.46
+Nodes (6): CACHED_SESSION_KEY, CachedSession, clearCachedSession(), getCachedSession(), isOptimisticallyAuthenticated(), setCachedSession()
 
 ### Community 361 - "StreakCalendar.tsx"
 Cohesion: 0.40
@@ -2748,6 +2732,10 @@ Nodes (6): Opsx Sync, ADDED Requirements, MODIFIED Requirements, REMOVED Require
 Cohesion: 0.33
 Nodes (6): Skill, ADDED Requirements, MODIFIED Requirements, REMOVED Requirements, RENAMED Requirements, Specs Synced: <change-name>
 
+### Community 390 - "year1-quality-release.test.ts"
+Cohesion: 0.25
+Nodes (5): biochemistry, duplicates, exclusions, laterRemovals, summary
+
 ### Community 391 - "Requirements Opsx Sync"
 Cohesion: 0.33
 Nodes (6): Opsx Sync, ADDED Requirements, MODIFIED Requirements, REMOVED Requirements, RENAMED Requirements, Specs Synced: <change-name>
@@ -2800,9 +2788,9 @@ Nodes (6): Opsx Sync, ADDED Requirements, MODIFIED Requirements, REMOVED Require
 Cohesion: 0.14
 Nodes (14): 10. Verification and delivery gates, 1. Scope, preservation and inventory, 2. Inspect the real source before choosing extraction, 3. Choose the least altered faithful representation, 4. Crop boundaries, panels, captions and keys, 5. Visual acceptance: inspect every selected image, 6. Online enrichment, 7. Pair with the exact recall target (+6 more)
 
-### Community 419 - "generate-placeholders.ts"
-Cohesion: 0.40
-Nodes (5): buildPlaceholder(), existingModules, main(), ModuleInfo, MODULES
+### Community 419 - "audit-question-quality.ts"
+Cohesion: 0.53
+Nodes (4): auditBankDeep(), collectJsonFiles(), DeepAuditFinding, main()
 
 ### Community 420 - "Pathology Parasitology Chunk"
 Cohesion: 0.40
@@ -2820,29 +2808,25 @@ Nodes (5): Raw Chunk 032, CNS Biochemistry, CNS Pathology (from “CNS pathology
 Cohesion: 0.40
 Nodes (5): Raw Chunk 078, Section 6: Sensory Questions (Short Answer), Section 7: Motor Questions (Short Answer), Section 8: Anatomy Short Answer Questions (Essay Style), Section 9: Multiple Choice Questions from Online Assessment (1–9)
 
-### Community 424 - "Centred Extra workflow verification"
-Cohesion: 0.40
-Nodes (4): Centred Extra workflow verification, Evidence, Scope and next step, What is now standard
+### Community 424 - "extract_supplement_v3.py"
+Cohesion: 0.90
+Nodes (4): add_candidate(), clean_option(), compute_fingerprint(), normalize_text()
 
-### Community 425 - "generate-bank-manifest.mjs"
-Cohesion: 0.40
-Nodes (4): imports, manifest, root, walk()
+### Community 425 - "Phase 6: Produce target-neutral reports from final records"
+Cohesion: 0.50
+Nodes (4): `FINDINGS-DETAIL.md`, `NEEDS-VALIDATION.md`, Phase 6: Produce target-neutral reports from final records, `REPORT.md`
 
 ### Community 427 - "Owner Dashboard Configuration"
 Cohesion: 0.40
 Nodes (5): Owner dashboard, Configuration, Report priorities, Tutor accounting, Verification
 
-### Community 428 - "Local Learning Review"
-Cohesion: 0.40
-Nodes (5): Learning hub and XP — local review build, Integrity and storage, Student experience, Verification and local limits, XP rules
+### Community 428 - "React + TypeScript + Vite"
+Cohesion: 0.19
+Nodes (11): AI tutor model migration (2026-10-08), Groq activation, Learning hub and XP — local review build, Integrity and storage, Student experience, Verification and local limits, XP rules, React + TypeScript + Vite (+3 more)
 
 ### Community 429 - "ASUCodes release status"
 Cohesion: 0.20
 Nodes (10): Admin and student experience implementation, ASUCodes release status, 11 October follow-up, Actual remaining gates, Deployed, Documentation rules, Learning Progress and XP Implementation Plan, Constraints and checks (+2 more)
-
-### Community 430 - "useTimer.ts"
-Cohesion: 0.40
-Nodes (4): TimerMode, UrgencyLevel, useTimer(), UseTimerOptions
 
 ### Community 431 - "Checks Admin Report"
 Cohesion: 0.40
@@ -2872,6 +2856,10 @@ Nodes (5): Responsive verification — 8 October 2026, Browser evidence, Gates, 
 Cohesion: 0.40
 Nodes (5): Local student experience refinements — 9 October 2026, Changes, iPhone Safari background music, Owner-supplied cost breakdown, Verification
 
+### Community 438 - "admin-analytics-service.ts"
+Cohesion: 0.10
+Nodes (22): handler(), Request, Response, AnalyticsSummary, clearClerkUsersCache(), ClerkUserInfo, extractStudentEmail(), extractStudentName() (+14 more)
+
 ### Community 439 - "React Optional Peerdependenciesmeta"
 Cohesion: 0.40
 Nodes (5): peerDependenciesMeta, react, react-dom, optional, optional
@@ -2891,10 +2879,6 @@ Nodes (13): 1. Executive Summary & Verification Metrics, 2.1 OCR Corruption & Br
 ### Community 446 - "Shrinking Headder Scroll"
 Cohesion: 0.40
 Nodes (5): Shrinking headder on scroll, Best Practices, Browser support and fallback strategies, Example code, How to implement
-
-### Community 447 - "ChapterSelect.tsx"
-Cohesion: 0.09
-Nodes (25): allChapters, ErrorBoundary, Preview(), compactSnapshot(), FlowBreadcrumbs(), FlowCrumb, subscribeCompact(), activeTopicCount() (+17 more)
 
 ### Community 448 - "Implementation Name Schema"
 Cohesion: 0.50
@@ -3300,10 +3284,6 @@ Nodes (3): CNS Question Sorting Report, Cross-Chapter Moves, Within-Chapter Subj
 Cohesion: 0.67
 Nodes (3): CNS Sorting Statistics, After, Before
 
-### Community 562 - "generate-version.mjs"
-Cohesion: 0.15
-Nodes (9): fails, files, files, out, report, buildTime, root, timestamp (+1 more)
-
 ### Community 1199 - "Agent Skills, Design & Memory Playbook"
 Cohesion: 0.15
 Nodes (13): 1. Project Directory Structure, 1. Tier 1: Directives & Brand Invariants (`CLAUDE.md`, `AGENTS.md`, `MEMORY.md`), 2. Standard `repomix.config.json` Template, 2. Tier 2: Structural Memory (`Graphify`), 3. One-Command Setup Script for Any Machine, 3. Tier 3: Episodic Session Memory (`claude-mem` + `agentmemory`), 4. Tier 4: Snapshot Context Packaging (`Repomix`), Agent Skills, Design & Memory Playbook (+5 more)
@@ -3312,25 +3292,13 @@ Nodes (13): 1. Project Directory Structure, 1. Tier 1: Directives & Brand Invari
 Cohesion: 0.22
 Nodes (8): 1. Intake Summary, 1. Physiology Q42 (Slide 131) — Intrapleural Pressure Becoming Positive, 2. Key Medical Adjudications & Source Key Corrections, 2. Physiology Q33 (Slide 113) — Site of Maximum Airway Resistance, 3. Automated Test Verification & Schema Compliance, 3. Physiology Q36 (Slide 119) — Alveolar Ventilation Calculation, 4. Microbiology Q15 (Slide 35) — Rhinocerebral Fungal Morphology, Verification Report: Year 2 Respiratory System (MRS-2) Past Exams & Formative Assessments Intake
 
-### Community 1214 - "Resource Exhaustion and Availability Hunting"
-Cohesion: 0.20
-Nodes (9): Computational amplification attack classes (subagent_type: `general`), Core discipline (include in every agent prompt for this domain), Failure and recovery attack classes (subagent_type: `general`), Quota and scheduling attack classes (subagent_type: `general`), Resource accumulation attack classes (subagent_type: `general`), Resource Exhaustion and Availability Hunting, Universal moves (apply across the above), Validation rules (apply before reporting ANY finding here) (+1 more)
-
 ### Community 1224 - "reorganize_year2_topics.py"
 Cohesion: 0.33
 Nodes (10): content(), digest(), norm(), reorganize_mcvs2(), classify_mcvs(), reorganize_mem2(), classify_mem(), reorganize_mrs2() (+2 more)
 
-### Community 1236 - "recover-024.ts"
-Cohesion: 0.33
-Nodes (5): blocks, idx, pieces, raw, rest
-
 ### Community 1237 - "Forward test of reusable medical workflows"
 Cohesion: 0.25
 Nodes (8): Final rerun after parent fixes, Forward test of reusable medical workflows, Portable validator execution and additional case, Scenario 1: GBM layers Basic card, Scenario 2: analgesic nephropathy wholefigure, Scenario 3: shared-deck images, lecture rename, future drug highlighting, Scenario 4: extract complete, review disconnected, appended notes, Skill gaps and ambiguity found
-
-### Community 1330 - "git-owner-corrections.test.ts"
-Cohesion: 0.25
-Nodes (4): LEDGER_DIR, CorrectionQuestion, preparedBank, questions
 
 ### Community 1333 - "Workflow validation record"
 Cohesion: 0.25
@@ -3339,10 +3307,6 @@ Nodes (8): 12 November2026 answer-layout revision, Acceptance and remaining boun
 ### Community 1336 - "Medical Anki and image workflows — start here"
 Cohesion: 0.33
 Nodes (6): Current answer layout — 12 November 2026, Give another AI this prompt, Medical Anki and image workflows — start here, Read in this order, Share or move to another computer, Verify and maintain
-
-### Community 1337 - "extract_supplement.py"
-Cohesion: 0.90
-Nodes (4): add_candidate(), clean_option(), compute_fingerprint(), normalize_text()
 
 ### Community 1338 - "extract_supplement_v2.py"
 Cohesion: 0.90
@@ -3361,24 +3325,24 @@ Cohesion: 0.40
 Nodes (5): devDependencies, tailwindcss, @tailwindcss/vite, vite, @vitejs/plugin-react
 
 ## Knowledge Gaps
-- **3557 isolated node(s):** `@emotion/react`, `@emotion/react@11.14.0`, `@emotion/styled`, `@emotion/styled@11.14.1`, `@mui/icons-material` (+3552 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5661 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **636 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **3556 isolated node(s):** `@emotion/react`, `@emotion/react@11.14.0`, `@emotion/styled`, `@emotion/styled@11.14.1`, `@mui/icons-material` (+3551 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5664 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **635 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `AIChatPanel.tsx`, `QuizInterface.tsx`, `MarksCalculator.tsx`, `src/app/App.tsx`, `LearningHub.tsx`, `question-reports.ts`, `PortalEntry.tsx`, `engine.ts`, `App`, `AdminPortal.tsx`, `Question`, `AnkiDecksPage.tsx`, `Triage Report Lease`, `ReportReplyComposer.tsx`, `@testing-library/react`, `question-reports.ts`, `Subject Import Batch`, `React Eslint Plugin`, `LearningHub.tsx`, `ref_node_fs`, `admin-analytics-service.ts`, `ref_react`, `Generatehint Constructor Hint`, `useTimer.ts`, `profanity-filter.ts`, `git-owner-corrections.test.ts`, `useTheme`, `ref_node_path`, `HistoryScreen.tsx`, `Usesoundengine Soundkey Audiopolicy`, `ChapterSelect.tsx`, `d1-client.ts`, `InteractiveBackground.tsx`, `import-ready.ts`, `ReplyComposer`, `data.ts`, `ref_path`, `Extract Chunks Buildchunks`, `MatchingQuestion.tsx`, `ref_lucide_react`, `ref_motion`, `Vite Config Figmaassetresolver`, `reportRequest`, `AdminOverviewPanel.tsx`, `learning-service.ts`, `question-reports.ts`, `Xphud Gamificationstore Zustand`, `sync.ts`, `AdminPortal.tsx`, `AdminIndustrialDashboard.tsx`, `useVersionCheck.ts`, `analytics.ts`, `SupportPage.tsx`, `storage.ts`?**
-  _High betweenness centrality (0.095) - this node is a cross-community bridge._
+- **Why does `Collections` connect `Lists and tables` to `hashlib`, `StudyEntry.tsx`, `pathlib`, `Collections`, `fitz`, `apply`, `Quality Replay Content`, `json`, `classify-cns-questions.py`, `execute_milestone3_medical_verification.py`, `SF Symbols`, `Layout`, `HIG reference lookup`, `Chapter Hybrid Force`, `cross-match-essays.py`?**
+  _High betweenness centrality (0.087) - this node is a cross-community bridge._
 - **Are the 170 inferred relationships involving `QuizPayload` (e.g. with `Forensic Audit Report` and `Progress`) actually correct?**
   _`QuizPayload` has 170 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `@emotion/react`, `@emotion/react@11.14.0`, `@emotion/styled` to the rest of the system?**
-  _3557 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _3556 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `QuizInterface.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.04811881188118812 - nodes in this community are weakly interconnected._
-- **Why does `Collections` connect `StudyEntry.tsx` to `pathlib`, `re`, `biochemistry_txt_intake.py`, `Lists and tables`, `json`, `classify-cns-questions.py`, `HIG reference lookup`, `Quality Replay Content`, `Layout`, `Chapter Hybrid Force`?**
-  _High betweenness centrality (0.087) - this node is a cross-community bridge._
+  _Cohesion score 0.04078153684762654 - nodes in this community are weakly interconnected._
+- **Why does `vitest` connect `vitest` to `QuizInterface.tsx`, `import-supabase-export.ts`, `useQuizSession.ts`, `src/app/App.tsx`, `year1-quality-release.test.ts`, `LearningProvider.tsx`, `question-reports.ts`, `PortalEntry.tsx`, `engine.ts`, `validate-banks.ts`, `AdminPortal.tsx`, `Question`, `AnkiDecksPage.tsx`, `Triage Report Lease`, `ReportReplyComposer.tsx`, `@testing-library/react`, `question-reports.ts`, `learning-service.ts`, `Subject Import Batch`, `React Eslint Plugin`, `ref_node_fs`, `ReportReplyComposer.tsx`, `audit-question-quality.ts`, `Generatehint Constructor Hint`, `profanity-filter.ts`, `useTheme`, `admin-analytics-service.ts`, `refreshQuestionCorrections`, `question-quality.ts`, `ref_fs`, `Usesoundengine Soundkey Audiopolicy`, `d1-client.ts`, `AIChatPanel.tsx`, `learningQuestionVersions.test.ts`, `ref_react`, `MatchingQuestion.tsx`, `Vite Config Figmaassetresolver`, `cachedSession.ts`, `tutor-metrics.ts`, `useAcademicYear.ts`, `Xphud Gamificationstore Zustand`, `sync.ts`, `AdminPortal.tsx`, `useVersionCheck.ts`, `analytics.ts`, `storage.ts`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
 - **Are the 169 inferred relationships involving `SoundToggle()` (e.g. with `Forensic Audit Report` and `Progress`) actually correct?**
   _`SoundToggle()` has 169 INFERRED edges - model-reasoned connections that need verification._
 - **Should `StudyEntry.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.02560033851687295 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.024085309799595514 - nodes in this community are weakly interconnected._

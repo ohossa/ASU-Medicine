@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   verifyToken: vi.fn(async () => ({ sub: "student_year3" })),
@@ -21,7 +21,10 @@ vi.mock("../../../server/r2-client.js", () => ({
 describe("Sync Academic Year Preservation & Recovery (Cloudflare R2)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubEnv("CLERK_SECRET_KEY", "test");
   });
+
+  afterEach(() => vi.unstubAllEnvs());
 
   it("never flips Year 3 student to Year 1 when sync payload does not contain yearKey", async () => {
     const existingData = {

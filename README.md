@@ -22,12 +22,12 @@ A-Plus is a high-speed, altruistic medical training portal built to solve fragme
 
 ## Technology Stack
 
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, Lucide Icons, Framer Motion
-- **Database & Sync:** Supabase (PostgreSQL 15), Row-Level Security (RLS)
-- **Authentication:** Clerk Auth with custom Obsidian branding
-- **AI Medical Tutor:** Groq Llama 3.3 70B Versatile (real-time clinical explanations)
-- **Deployment:** Vercel Edge Network (`https://asu.codes`)
-- **Testing:** Vitest (171 test suites, 999 tests)
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, Framer Motion
+- **Database & Sync:** Cloudflare D1 for relational records and R2 for account progress blobs
+- **Authentication:** Clerk sessions and server-side authorization
+- **AI Medical Tutor:** Deployment-configured provider and model. See the [tutor model runbook](docs/AI_TUTOR_MODEL_MIGRATION.md).
+- **Deployment:** Vercel serves asu.codes and the APIs. GitHub Actions also builds and deploys the static Pages mirror.
+- **Testing:** Vitest, TypeScript, the Vite production build, and browser smoke checks
 
 ---
 
@@ -35,7 +35,7 @@ A-Plus is a high-speed, altruistic medical training portal built to solve fragme
 
 ```bash
 # Install dependencies
-npm install
+npm ci
 
 # Start local development server
 npm run dev
@@ -53,6 +53,8 @@ npm run build
 
 - [Question intake and verified release](QUESTION_IMPORT_WORKFLOW.md)
 - [Website navigation, Apple design and release checks](WEBSITE_UI_WORKFLOW.md)
+- [My Progress, session restoration and sync recovery](docs/LEARNING_PROGRESS_XP.md)
+- [Cloudflare, Vercel and storage operations](docs/CLOUDFLARE_MIGRATION.md)
 - [Brand identity specification & design system](docs/BRANDING.md)
 - [Master architecture encyclopedia](docs/ARCHITECTURE_ENCYCLOPEDIA.md)
 - [Question schema & importer specification](data-format-v2/schema.md)

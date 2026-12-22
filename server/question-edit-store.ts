@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { evalRedis } from './report-store.js';
 import { ReportError } from './report-service.js';
 import type { EditStore, QuestionEdit } from './question-edit-service.js';
-import { d1Query, d1QueryFirst, d1Execute, isD1Configured } from './d1-client.js';
+import { d1Query, d1QueryFirst, isD1Configured } from './d1-client.js';
 
 const prefix = 'asu_question_edits:v1:';
 
@@ -33,7 +33,7 @@ function rowToEdit(row: any): QuestionEdit {
   };
 }
 
-// In-memory fallback cache to guarantee zero downtime and test isolation
+// In-memory edits support local development and tests without external storage.
 const inMemoryEdits = new Map<string, Map<string, QuestionEdit>>();
 const inMemoryHistory = new Map<string, QuestionEdit[]>();
 
@@ -47,13 +47,11 @@ export const editStore: EditStore = {
       try {
         const data = await d1Query<any>(
           'SELECT * FROM question_edits WHERE module_code = ?',
-          [moduleCode]
+          [moduleCode],
         );
-        if (Array.isArray(data)) {
-          return data.map(rowToEdit);
-        }
-      } catch (err) {
-        console.warn('D1 question_edits list failed, falling back:', err);
+        return data.map(rowToEdit);
+      } catch {
+        throw new ReportError(503, 'Published question edits are temporarily unavailable. Please retry.');
       }
     }
 
@@ -76,86 +74,54 @@ export const editStore: EditStore = {
 
     if (isD1Configured()) {
       try {
-        let existing = await d1QueryFirst<any>(
-          'SELECT id, revision, question_data FROM question_edits WHERE id = ?',
-          [id]
+        const existing = await d1QueryFirst<{ id: string; revision: number; question_data: string }>(
+          `SELECT id, revision, question_data FROM question_edits
+           WHERE module_code = ? AND question_id = ?
+           ORDER BY (id = ?) DESC, revision DESC, id LIMIT 1`,
+          [edit.moduleCode, edit.questionId, id],
         );
+        const conflict = () => new ReportError(409, 'This question was edited in another window. Reload before saving.');
+        if ((existing?.revision ?? 0) !== revision) throw conflict();
 
-        // Fallback: If not found by chapter-specific id, search by module_code and question_id
-        // in case the question was moved between chapters
-        if (!existing) {
-          const byQ = await d1QueryFirst<any>(
-            'SELECT id, revision, question_data FROM question_edits WHERE module_code = ? AND question_id = ?',
-            [edit.moduleCode, edit.questionId]
+        const nextEdit: QuestionEdit = { ...edit, revision: revision + 1, updatedAt: now };
+        const previous = existing && JSON.parse(existing.question_data);
+        const history = [nextEdit, ...(Array.isArray(previous?.history) ? previous.history : [])].slice(0, 50);
+        const data = JSON.stringify({
+          baseVersion: edit.baseVersion,
+          question: edit.question,
+          subjectId: edit.subjectId,
+          targetChapterId: edit.targetChapterId,
+          targetSubjectId: edit.targetSubjectId,
+          deleted: Boolean(edit.deleted),
+          history,
+        });
+
+        const result = existing
+          ? await d1QueryFirst<{ id: string }>(
+            `UPDATE question_edits
+             SET chapter_id = ?, question_data = ?, revision = ?, author_id = ?, updated_at = ?
+             WHERE id = ? AND revision = ? RETURNING id`,
+            [edit.chapterId, data, nextEdit.revision, edit.updatedBy, now, existing.id, revision],
+          )
+          : await d1QueryFirst<{ id: string }>(
+            `INSERT INTO question_edits (id, module_code, chapter_id, question_id, question_data, revision, author_id, updated_at)
+             SELECT ?, ?, ?, ?, ?, ?, ?, ?
+             WHERE NOT EXISTS (SELECT 1 FROM question_edits WHERE module_code = ? AND question_id = ?)
+             RETURNING id`,
+            [id, edit.moduleCode, edit.chapterId, edit.questionId, data, nextEdit.revision, edit.updatedBy, now, edit.moduleCode, edit.questionId],
           );
-          if (byQ) {
-            existing = byQ;
-            if (byQ.id !== id) {
-              await d1Execute('DELETE FROM question_edits WHERE id = ?', [byQ.id]);
-            }
-          }
+        if (!result) {
+          // A retry after a lost D1 response may find the exact write already committed.
+          const confirmed = await d1QueryFirst<{ id: string }>(
+            'SELECT id FROM question_edits WHERE id = ? AND revision = ? AND question_data = ? AND updated_at = ?',
+            [existing?.id ?? id, nextEdit.revision, data, now],
+          );
+          if (!confirmed) throw conflict();
         }
-
-        const currentRevision = existing ? Number(existing.revision) : 0;
-        if (currentRevision !== Number(revision)) {
-          throw new ReportError(409, 'This question was edited in another window. Reload before saving.');
-        }
-
-        const nextRevision = currentRevision + 1;
-        const nextEdit: QuestionEdit = {
-          ...edit,
-          revision: nextRevision,
-          updatedAt: now,
-        };
-
-        const existingData = typeof existing?.question_data === 'string' ? JSON.parse(existing.question_data) : existing?.question_data;
-        const existingHistory = Array.isArray(existingData?.history) ? existingData.history : [];
-        const history = [nextEdit, ...existingHistory].slice(0, 50);
-
-        await d1Execute(
-          `INSERT INTO question_edits (id, module_code, chapter_id, question_id, question_data, revision, author_id, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-           ON CONFLICT(id) DO UPDATE SET
-             module_code = excluded.module_code,
-             chapter_id = excluded.chapter_id,
-             question_id = excluded.question_id,
-             question_data = excluded.question_data,
-             revision = excluded.revision,
-             author_id = excluded.author_id,
-             updated_at = excluded.updated_at`,
-          [
-            id,
-            edit.moduleCode,
-            edit.chapterId,
-            edit.questionId,
-            JSON.stringify({
-              baseVersion: edit.baseVersion,
-              question: edit.question,
-              subjectId: edit.subjectId,
-              targetChapterId: edit.targetChapterId,
-              targetSubjectId: edit.targetSubjectId,
-              deleted: Boolean(edit.deleted),
-              history,
-            }),
-            nextRevision,
-            edit.updatedBy,
-            now,
-          ]
-        );
-
-        // Mirror in memory
-        if (!inMemoryEdits.has(edit.moduleCode)) {
-          inMemoryEdits.set(edit.moduleCode, new Map());
-        }
-        inMemoryEdits.get(edit.moduleCode)!.set(id, nextEdit);
-
-        const histList = inMemoryHistory.get(edit.moduleCode) || [];
-        inMemoryHistory.set(edit.moduleCode, [nextEdit, ...histList].slice(0, 50));
-
         return nextEdit;
       } catch (err) {
         if (err instanceof ReportError) throw err;
-        console.warn('D1 question_edits save failed, falling back:', err);
+        throw new ReportError(503, 'The question edit could not be confirmed. Reload before retrying.');
       }
     }
 
@@ -170,7 +136,9 @@ export const editStore: EditStore = {
       return decode(response[1]);
     } catch (err) {
       if (err instanceof ReportError) throw err;
-      console.warn('Redis save edit failed, falling back to in-memory store:', err);
+      if (process.env.NODE_ENV === 'production') {
+        throw new ReportError(503, 'The question edit could not be confirmed. Reload before retrying.');
+      }
     }
 
     // In-memory fallback
@@ -209,9 +177,7 @@ export const editStore: EditStore = {
               historyList.push(...d.history);
             }
           }
-          if (historyList.length > 0) {
-            return historyList.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-          }
+          return historyList.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
         }
       } catch (err) {
         console.warn('D1 question_edits history failed, falling back:', err);

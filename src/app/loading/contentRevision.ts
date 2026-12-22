@@ -1,4 +1,4 @@
-import { sha256 } from "../lib/publishedEdits";
+import { sha256 } from "../lib/publishedEdits.js";
 /** Assessment content only: chapter moves and source provenance do not reset an attempt. */
 export function assessmentContent(
   q: Record<string, unknown>,
