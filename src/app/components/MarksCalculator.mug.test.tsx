@@ -23,6 +23,8 @@ describe('Urogenital (MUG-3) marks calculator integration',()=>{
     }
     expect(screen.getByLabelText('Computer lab').closest('div')).toHaveTextContent('/ 50');
     expect(screen.getByLabelText('Real lab').closest('div')).toHaveTextContent('/ 10');
+    expect(screen.getByLabelText('Final — Paper 1').closest('div')).toHaveTextContent('/ 40');
+    expect(screen.getByLabelText('Final — Paper 2').closest('div')).toHaveTextContent('/ 40');
     expect(screen.getByText(/10 credit points · 200 marks/)).toBeInTheDocument();
     expect(screen.getByText(/Pass requires both ≥120 overall and ≥32\/80 across the two final papers/)).toBeInTheDocument();
     expect(screen.getByText('Total: 200 marks')).toBeInTheDocument();
