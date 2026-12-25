@@ -26,8 +26,8 @@ export const MUG_MARKS_PRESET: ModulePreset = {
  {id:'mug-computer-lab',name:'Computer lab',max:50},
  {id:'mug-real-lab',name:'Real lab',max:10},
  {id:'mug-activities',name:'Activities',max:10},
- {id:'mug-final-1',name:'Final — Paper 1',max:30},
- {id:'mug-final-2',name:'Final — Paper 2',max:50}],
+ {id:'mug-final-1',name:'Final — Paper 1',max:40},
+ {id:'mug-final-2',name:'Final — Paper 2',max:40}],
  boundaries:{A:170,B:150,C:130,D:120},
  finalPass:{sectionIds:['mug-final-1','mug-final-2'],minimum:32}
 };
