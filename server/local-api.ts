@@ -15,6 +15,7 @@ export function localApi():Plugin{return {name:'asu-local-api',apply:'serve',con
     '/api/learning':'/api/learning.ts',
     '/api/admin-analytics':'/api/admin-analytics.ts',
     '/api/presence':'/api/presence.ts',
+    '/api/support-exchange-rate':'/api/support-exchange-rate.ts',
     '/api/hint':'/api/hint.ts',
     '/api/cron-maintenance':'/api/cron-maintenance.ts'
   };

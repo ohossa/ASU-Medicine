@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { SUPPORT, refundUrl } from "./config";
 import { RUNNING_COSTS, COST_CONVERSION, DOMAIN_ANNUAL_USD, MONTHLY_TOTAL_USD, costAmount } from "./costs";
+import { SUPPORT_EXCHANGE_RATE_SOURCE, supportExchangeRateSchema } from "../../../shared/support-exchange-rate";
+import type { SupportExchangeRate } from "../../../shared/support-exchange-rate";
 import { ThemeToggle } from "../../app/components/ThemeToggle";
 import { StarlightToggle } from "../../app/components/StarlightToggle";
 import { LanguageToggle } from "../../app/components/LanguageToggle";
@@ -61,7 +63,10 @@ export default function SupportPage() {
     [method, setMethod] = useState<Method>("instapay"),
     [status, setStatus] = useState("");
   const t = (en: string, arabic: string) => (ar ? arabic : en);
-  const rateDate = new Date(COST_CONVERSION.rateDate).toLocaleDateString(
+  const [referenceRate, setReferenceRate] = useState<SupportExchangeRate | null>(null);
+  const rate = referenceRate?.rate ?? COST_CONVERSION.egpPerUsd;
+  const rateDate = referenceRate?.date ?? COST_CONVERSION.rateDate;
+  const formattedRateDate = new Date(rateDate).toLocaleDateString(
     ar ? "ar-EG-u-nu-latn" : "en-GB",
     { dateStyle: "long", timeZone: "UTC" },
   );
@@ -69,6 +74,26 @@ export default function SupportPage() {
   useEffect(() => {
     updateDocumentTitle(ar ? "الدعم" : "Support");
   }, [ar]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function loadRate() {
+      try {
+        const response = await fetch("/api/support-exchange-rate", { signal: controller.signal });
+        if (!response.ok) return;
+
+        const result = supportExchangeRateSchema.safeParse(await response.json());
+        if (result.success && result.data.date >= COST_CONVERSION.rateDate && !controller.signal.aborted) {
+          setReferenceRate(result.data);
+        }
+      } catch {
+        // The page already displays a dated fallback while offline or if the feed fails.
+      }
+    }
+
+    void loadRate();
+    return () => controller.abort();
+  }, []);
 
   async function copy(value: string, label: string) {
     try {
@@ -465,9 +490,9 @@ export default function SupportPage() {
               <tbody>{RUNNING_COSTS.map(item => <tr key={item.en}>
                 <th scope="row">{ar ? item.ar : item.en}</th>
                 <td dir="ltr">${costAmount(item.monthlyUsd)}</td>
-                <td dir="ltr">{costAmount(item.monthlyUsd * COST_CONVERSION.egpPerUsd)}</td>
+                <td dir="ltr">{costAmount(item.monthlyUsd * rate)}</td>
               </tr>)}</tbody>
-              <tfoot><tr><th scope="row">{t("Monthly total", "الإجمالي الشهري")}</th><td dir="ltr">${costAmount(MONTHLY_TOTAL_USD)}</td><td dir="ltr">{costAmount(MONTHLY_TOTAL_USD * COST_CONVERSION.egpPerUsd)}</td></tr></tfoot>
+              <tfoot><tr><th scope="row">{t("Monthly total", "الإجمالي الشهري")}</th><td dir="ltr">${costAmount(MONTHLY_TOTAL_USD)}</td><td dir="ltr">{costAmount(MONTHLY_TOTAL_USD * rate)}</td></tr></tfoot>
             </table>
             <p className="support-cost-footnote">
               {t(
@@ -476,11 +501,17 @@ export default function SupportPage() {
               )}
             </p>
             <p className="support-cost-footnote">
-              {t("EGP estimates use the Central Bank of Egypt’s USD selling rate of", "تقديرات الجنيه تستخدم سعر بيع الدولار لدى البنك المركزي المصري البالغ")}{" "}
-              <bdi>1 USD ≈ {costAmount(COST_CONVERSION.egpPerUsd)} EGP</bdi>{" "}
-              {t("on", "في")} <time dateTime={COST_CONVERSION.rateDate}>{rateDate}</time>.{" "}
-              <a href={COST_CONVERSION.sourceUrl} target="_blank" rel="noopener noreferrer">
-                {t("Exchange-rate reference", "مرجع سعر الصرف")}
+              {referenceRate
+                ? t("Central Bank of Egypt reference rate", "السعر المرجعي للبنك المركزي المصري")
+                : t("Saved estimate", "تقدير محفوظ")}{" "}
+              <bdi>1 USD ≈ {rate.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 })} EGP</bdi>{" "}
+              {t("on", "في")} <time dateTime={rateDate}>{formattedRateDate}</time>.{" "}
+              <a
+                href={referenceRate ? SUPPORT_EXCHANGE_RATE_SOURCE : COST_CONVERSION.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {referenceRate ? "Frankfurter" : t("Exchange-rate reference", "مرجع سعر الصرف")}
               </a>. {t("Your bank’s rate and fees may differ.", "قد يختلف سعر البنك ورسومه.")}
             </p>
           </aside>
