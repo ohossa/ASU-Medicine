@@ -5,9 +5,14 @@ import {
   waitFor,
   cleanup,
 } from "@testing-library/react";
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import SupportPage from "./SupportPage";
 import { SUPPORT, refundUrl } from "./config";
+const fetchRate = vi.fn<typeof fetch>();
+beforeEach(() => {
+  fetchRate.mockReset().mockResolvedValue(new Response(null, { status: 503 }));
+  vi.stubGlobal("fetch", fetchRate);
+});
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
@@ -44,6 +49,26 @@ describe("Support ASUCodes", () => {
     expect(arabicTable).toHaveTextContent("$50.83");
     expect(arabicTable).toHaveTextContent("2,743.98");
     expect(screen.getByText(/24 ديسمبر 2026/)).toBeInTheDocument();
+  });
+  it("recalculates the EGP rows and total when the dated rate arrives", async () => {
+    fetchRate.mockResolvedValueOnce(Response.json({
+      base: "USD", quote: "EGP", rate: 54.1234, date: "2026-12-24",
+    }));
+    render(<SupportPage />);
+    expect(await screen.findByText("1 USD ≈ 54.1234 EGP")).toBeInTheDocument();
+    expect(fetchRate).toHaveBeenCalledWith("/api/support-exchange-rate", expect.anything());
+    expect(screen.getByRole("row", { name: /Hosting/ })).toHaveTextContent("1,082.47");
+    expect(screen.getByRole("row", { name: /Monthly total/ })).toHaveTextContent(/\$50\.83.*2,751\.27/);
+    expect(screen.getByRole("link", { name: /Frankfurter/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "العربية" }));
+    expect(screen.getByRole("row", { name: /الإجمالي الشهري/ })).toHaveTextContent("2,751.27");
+    expect(fetchRate).toHaveBeenCalledTimes(1);
+  });
+  it("retains and labels the dated fallback when the rate cannot be fetched", async () => {
+    fetchRate.mockRejectedValueOnce(new TypeError("Offline"));
+    render(<SupportPage />);
+    expect(await screen.findByText(/Saved estimate/)).toBeInTheDocument();
+    expect(screen.getByRole("row", { name: /Monthly total/ })).toHaveTextContent("2,743.98");
   });
   it("leaves the amount to the payment app for every method", () => {
     render(<SupportPage />);
