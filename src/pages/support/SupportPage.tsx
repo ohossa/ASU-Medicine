@@ -16,7 +16,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { SUPPORT, refundUrl } from "./config";
-import { RUNNING_COSTS, COST_CONVERSION, MONTHLY_TOTAL_USD, costAmount } from "./costs";
+import { RUNNING_COSTS, COST_CONVERSION, DOMAIN_ANNUAL_USD, MONTHLY_TOTAL_USD, costAmount } from "./costs";
 import { ThemeToggle } from "../../app/components/ThemeToggle";
 import { StarlightToggle } from "../../app/components/StarlightToggle";
 import { LanguageToggle } from "../../app/components/LanguageToggle";
@@ -61,6 +61,10 @@ export default function SupportPage() {
     [method, setMethod] = useState<Method>("instapay"),
     [status, setStatus] = useState("");
   const t = (en: string, arabic: string) => (ar ? arabic : en);
+  const rateDate = new Date(COST_CONVERSION.rateDate).toLocaleDateString(
+    ar ? "ar-EG-u-nu-latn" : "en-GB",
+    { dateStyle: "long", timeZone: "UTC" },
+  );
 
   useEffect(() => {
     updateDocumentTitle(ar ? "الدعم" : "Support");
@@ -465,11 +469,20 @@ export default function SupportPage() {
               </tr>)}</tbody>
               <tfoot><tr><th scope="row">{t("Monthly total", "الإجمالي الشهري")}</th><td dir="ltr">${costAmount(MONTHLY_TOTAL_USD)}</td><td dir="ltr">{costAmount(MONTHLY_TOTAL_USD * COST_CONVERSION.egpPerUsd)}</td></tr></tfoot>
             </table>
-            <p className="support-cost-footnote">{t(
-              "Domain is billed at $70 per year; $5.83 is its monthly average. These are current running-cost estimates and may change with usage.",
-              "تجديد النطاق يُدفع سنوياً بمبلغ 70 دولاراً؛ 5.83 دولار هو المتوسط الشهري. هذه تقديرات تكاليف التشغيل الحالية وقد تتغير حسب الاستخدام.",
-            )}</p>
-            <p className="support-cost-footnote">{t("EGP estimates use", "التقديرات بالجنيه تستخدم")} <bdi>1 USD ≈ {costAmount(COST_CONVERSION.egpPerUsd)} EGP</bdi>. {t("Checked 5 November 2026.", "تم التحقق في 5 نوفمبر 2026.")} <a href={COST_CONVERSION.sourceUrl} target="_blank" rel="noopener noreferrer">{t("Exchange-rate reference", "مرجع سعر الصرف")}</a>. {t("Your bank’s rate and fees may differ.", "قد يختلف سعر البنك ورسومه.")}</p>
+            <p className="support-cost-footnote">
+              {t(
+                `Domain renewal costs $${DOMAIN_ANNUAL_USD} per year. The table shows the monthly average. Costs may vary with usage.`,
+                `تجديد النطاق يكلف ${DOMAIN_ANNUAL_USD} دولاراً سنوياً. يعرض الجدول المتوسط الشهري. قد تتغير التكاليف حسب الاستخدام.`,
+              )}
+            </p>
+            <p className="support-cost-footnote">
+              {t("EGP estimates use the Central Bank of Egypt’s USD selling rate of", "تقديرات الجنيه تستخدم سعر بيع الدولار لدى البنك المركزي المصري البالغ")}{" "}
+              <bdi>1 USD ≈ {costAmount(COST_CONVERSION.egpPerUsd)} EGP</bdi>{" "}
+              {t("on", "في")} <time dateTime={COST_CONVERSION.rateDate}>{rateDate}</time>.{" "}
+              <a href={COST_CONVERSION.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {t("Exchange-rate reference", "مرجع سعر الصرف")}
+              </a>. {t("Your bank’s rate and fees may differ.", "قد يختلف سعر البنك ورسومه.")}
+            </p>
           </aside>
         </section>
         <section className="support-bottom">
