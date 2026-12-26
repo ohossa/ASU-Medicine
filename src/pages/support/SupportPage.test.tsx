@@ -34,11 +34,16 @@ describe("Support ASUCodes", () => {
     render(<SupportPage />);
     const table = screen.getByRole("table", { name: "Monthly running costs" });
     expect(table).toHaveTextContent("$50.83");
-    expect(table).toHaveTextContent("2,784.14");
+    expect(table).toHaveTextContent("2,743.98");
+    expect(screen.getByText("1 USD ≈ 53.98 EGP")).toBeInTheDocument();
+    expect(screen.getByText(/24 December 2026/)).toHaveAttribute("datetime", "2026-12-24");
     expect(table).toHaveTextContent("$5.83");
-    expect(screen.getByText(/Domain is billed at \$70 per year/)).toBeInTheDocument();
+    expect(screen.getByText(/Domain renewal costs \$70 per year/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "العربية" }));
-    expect(screen.getByRole("table", { name: "تكاليف التشغيل الشهرية" })).toHaveTextContent("$50.83");
+    const arabicTable = screen.getByRole("table", { name: "تكاليف التشغيل الشهرية" });
+    expect(arabicTable).toHaveTextContent("$50.83");
+    expect(arabicTable).toHaveTextContent("2,743.98");
+    expect(screen.getByText(/24 ديسمبر 2026/)).toBeInTheDocument();
   });
   it("leaves the amount to the payment app for every method", () => {
     render(<SupportPage />);
