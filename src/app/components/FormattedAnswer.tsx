@@ -27,22 +27,105 @@ const HighlightText: React.FC<{ text: string; query: string }> = ({ text, query 
   );
 };
 
-export const renderTextWithFormatting = (text: string, query?: string) => {
-  if (!text) return null;
-  // Split by "**" to identify bold sections
-  const boldParts = text.split(/\*\*([^*]+)\*\*/g);
-  return boldParts.map((part, index) => {
-    const isBold = index % 2 === 1;
-    return isBold ? (
-      <strong className="font-bold text-gray-900 dark:text-white" key={index}>
-        {query ? <HighlightText text={part} query={query} /> : part}
-      </strong>
-    ) : (
-      <span key={index}>
-        {query ? <HighlightText text={part} query={query} /> : part}
+const isSpace = (ch: string | undefined) => ch === undefined || /\s/.test(ch);
+const isPunct = (ch: string | undefined) => ch !== undefined && /[\p{P}\p{S}]/u.test(ch);
+
+const isLeftFlanking = (input: string, start: number, len: number) => {
+  const prev = start > 0 ? input[start - 1] : undefined;
+  const next = input[start + len];
+  if (isSpace(next)) return false;
+  return !isPunct(next) || isSpace(prev) || isPunct(prev);
+};
+
+const isRightFlanking = (input: string, end: number, len: number) => {
+  const prev = end > 0 ? input[end - 1] : undefined;
+  const next = input[end + len];
+  if (isSpace(prev)) return false;
+  return !isPunct(prev) || isSpace(next) || isPunct(next);
+};
+
+const findClosingDelim = (input: string, from: number, len: number) => {
+  let j = from;
+  while (j <= input.length - len) {
+    if (input[j] === "*") {
+      let runEnd = j;
+      while (runEnd < input.length && input[runEnd] === "*") runEnd++;
+      if (runEnd - j === len && isRightFlanking(input, j, len)) return j;
+      j = runEnd;
+    } else {
+      j++;
+    }
+  }
+  return -1;
+};
+
+const parseInline = (input: string, query: string | undefined, prefix: string): React.ReactNode[] => {
+  const nodes: React.ReactNode[] = [];
+  let i = 0;
+  let tokIdx = 0;
+
+  while (i < input.length) {
+    if (input[i] === "*") {
+      let runEnd = i;
+      while (runEnd < input.length && input[runEnd] === "*") runEnd++;
+      const runLen = runEnd - i;
+
+      if ((runLen === 3 || runLen === 2 || runLen === 1) && isLeftFlanking(input, i, runLen)) {
+        const end = findClosingDelim(input, i + runLen, runLen);
+        if (end > i + runLen) {
+          const inner = input.slice(i + runLen, end);
+          const key = `${prefix}f${tokIdx++}`;
+          const children = parseInline(inner, query, `${key}-`);
+          if (runLen === 3) {
+            nodes.push(
+              <strong className="font-bold text-gray-900 dark:text-white" key={key}>
+                <em className="italic">{children}</em>
+              </strong>
+            );
+          } else if (runLen === 2) {
+            nodes.push(
+              <strong className="font-bold text-gray-900 dark:text-white" key={key}>
+                {children}
+              </strong>
+            );
+          } else {
+            nodes.push(
+              <em className="italic" key={key}>
+                {children}
+              </em>
+            );
+          }
+          i = end + runLen;
+          continue;
+        }
+      }
+
+      const raw = input.slice(i, runEnd);
+      nodes.push(
+        <span key={`${prefix}t${tokIdx++}`}>
+          {query ? <HighlightText text={raw} query={query} /> : raw}
+        </span>
+      );
+      i = runEnd;
+      continue;
+    }
+
+    const nextStar = input.indexOf("*", i);
+    const chunk = nextStar === -1 ? input.slice(i) : input.slice(i, nextStar);
+    nodes.push(
+      <span key={`${prefix}t${tokIdx++}`}>
+        {query ? <HighlightText text={chunk} query={query} /> : chunk}
       </span>
     );
-  });
+    i = nextStar === -1 ? input.length : nextStar;
+  }
+
+  return nodes;
+};
+
+export const renderTextWithFormatting = (text: string, query?: string) => {
+  if (!text) return null;
+  return parseInline(text, query, "");
 };
 
 export const FormattedAnswer: React.FC<FormattedAnswerProps> = ({ text, query }) => {
