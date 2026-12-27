@@ -112,7 +112,7 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     const ch207 = bank.chapters.find((c) => c.id === 207);
     expect(ch207).toBeDefined();
     const ch207Questions = ch207!.subjects.flatMap((s) => s.questions);
-    expect(ch207Questions.length).toBe(32);
+    expect(ch207Questions.length).toBe(33);
 
     // Verify all questions are MCQ with valid options and lectures 1-3
     for (const q of ch207Questions) {

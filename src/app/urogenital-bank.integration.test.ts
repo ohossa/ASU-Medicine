@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(3464);
+    expect(rawQuestions.length).toBe(3514);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -112,7 +112,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     );
 
     expect(practiceCount).toBe(2697);
-    expect(pastCount).toBe(767);
+    expect(pastCount).toBe(817);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
 
@@ -493,10 +493,10 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     }
     expect(findQuestionById(newCases.find((c) => /Case 15/.test(c.text))!.id)?.chapter.id).toBe(7);
 
-    // Zero duplicate IDs and valid ch 301 parasitology addition
+    // Zero duplicate IDs and valid ch 301 parasitology addition (38 new Final 2 MCQs added Dec 28)
     const ch301 = bank.chapters.find((c) => c.id === 301)!;
-    expect(ch301.subjects.reduce((sum, s) => sum + s.questions.length, 0)).toBe(254);
-    expect(ch301.subjects.find((s) => s.id === 'parasitology')!.questions).toHaveLength(1);
+    expect(ch301.subjects.reduce((sum, s) => sum + s.questions.length, 0)).toBe(292);
+    expect(ch301.subjects.find((s) => s.id === 'parasitology')!.questions).toHaveLength(3);
 
     // Pass 2 adversarial 6-agent audit regressions (dedup, routing, medical accuracy, formatting)
     for (const dropped of [
@@ -534,6 +534,55 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(findQuestionById('MUG3-CH1-ANAT-0086')?.question.modelAnswer).not.toMatch(/Urethral, deep & dorsal arteries/);
     expect(findQuestionById('MUG3-CH1-ANAT-9123')?.question.modelAnswer).toMatch(/do NOT pierce the perineal membrane/i);
     expect(findQuestionById('MUG3-CH1-ANAT-0106')?.question.modelAnswer).toMatch(/External iliac artery and vein[\s\S]*Obliterated umbilical/);
+  });
+
+  it('verifies December 2026 Urogenital_Final_Part_2_Past_Exams import (50 unique Past Exams MCQs, blind-audited)', () => {
+    const srcPrefix = 'Urogenital_Final_Part_2_Past_Exams.pdf';
+    const touched = rawQuestions.filter((q) =>
+      Array.isArray(q.sources) && q.sources.some((s: string) => s.startsWith(srcPrefix)),
+    );
+    expect(touched.length).toBeGreaterThanOrEqual(200);
+
+    const added = rawQuestions.filter((q) =>
+      Array.isArray(q.sources) && q.sources[0]?.startsWith(srcPrefix),
+    );
+    expect(added).toHaveLength(50);
+
+    // Every new question must reside in bankSection === 'past-exams' (ch 201-208 or ch 301), never practice ch 1-8
+    const pastExamIds = new Set(
+      bank.chapters
+        .filter((c) => c.bankSection === 'past-exams')
+        .flatMap((c) => c.subjects.flatMap((s) => s.questions.map((q) => q.id))),
+    );
+    for (const q of added) {
+      expect(pastExamIds.has(q.id), `${q.id} must live in past-exams`).toBe(true);
+      expect(q.type).toBe('mcq');
+      expect(q.options).toHaveLength(5);
+      expect(q.explanation!.trim().length).toBeGreaterThanOrEqual(25);
+      const blob = JSON.stringify(q);
+      expect(blob, `${q.id} Cyrillic homoglyph`).not.toMatch(/[\u0400-\u04ff]/);
+      expect(blob, `${q.id} HTML break`).not.toMatch(/<br\s*\/?>/i);
+      expect(blob, `${q.id} placeholder`).not.toMatch(/Review the related lecture material/i);
+      expect(checkAnswerCorrect(q as any, q.correctIndex!), `${q.id} grading`).toBe(true);
+    }
+
+    // Excluded flawed/ambiguous source items must NOT appear in the student bank
+    expect(rawQuestions.some((q) => /true regarding Prostatic cancer/i.test(q.text))).toBe(false);
+    expect(rawQuestions.some((q) => /androgen receptor blocker is listed as needing corticosteroids/i.test(q.text))).toBe(false);
+    expect(rawQuestions.some((q) => q.text === 'The male urethra emerges from which part of the prostate?')).toBe(false);
+
+    // Existing clean prostate fluid wording preserved (not overwritten with 'alkaline')
+    expect(findQuestionById('MUG3-CH203-PHYS-0117')?.question.options?.[0]).toMatch(/slightly acidic/i);
+
+    // Key new items spot-checked across CA-2 and Final 2 (ch 301)
+    expect(findQuestionById('MUG3-CH202-HIST-9148')?.question.options?.[1]).toBe('23 dyad chromosomes');
+    expect(findQuestionById('MUG3-CH202-HIST-9149')?.question.options?.[3]).toBe('Pseudostratified columnar epithelium with stereocilia');
+    expect(findQuestionById('MUG3-CH301-HIST-9172')?.question.options?.[1]).toBe('Corpora amylacea');
+    expect(findQuestionById('MUG3-CH301-PARA-9001')?.chapter.id).toBe(301);
+    expect(findQuestionById('MUG3-CH301-PHAR-9423')?.chapter.id).toBe(301);
+    expect(findQuestionById('MUG3-CH301-MICR-9006')?.chapter.id).toBe(301);
+    expect(findQuestionById('MUG3-CH301-PATH-9384')?.chapter.id).toBe(301);
+    expect(findQuestionById('MUG3-CH206-PHAR-9404')?.chapter.id).toBe(206);
   });
 
   it('allows question retrieval by ID across the entire bank', () => {
