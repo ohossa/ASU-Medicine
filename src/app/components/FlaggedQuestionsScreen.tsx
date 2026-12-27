@@ -220,7 +220,7 @@ export function FlaggedQuestionsScreen({ onBack, onPracticeQuiz, userButton }: F
                           <div className="font-bold text-xs uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2">Matches</div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {q.pairs.map((pair, idx) => (
-                              <div key={idx} className="flex items-center gap-2 p-2.5 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl">
+                              <div key={idx} className="flex items-center gap-2 p-2.5 bg-white dark:bg-gray-900 border border-gray-105 dark:border-gray-800 rounded-xl">
                                 <span className="font-bold text-clinical">{pair.premise}</span>
                                 <ChevronRight size={12} className="text-gray-300" />
                                 <span className="font-bold text-physiology">{pair.target}</span>

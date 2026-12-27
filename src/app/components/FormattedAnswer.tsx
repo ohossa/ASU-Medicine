@@ -15,7 +15,7 @@ const HighlightText: React.FC<{ text: string; query: string }> = ({ text, query 
         part.toLowerCase() === query.trim().toLowerCase() ? (
           <mark
             key={i}
-            className="rounded-[3px] px-0.5 bg-amber-200/75 text-amber-950 dark:bg-amber-500/20 dark:text-amber-400 font-medium"
+            className="rounded-[3px] px-0.5 bg-amber-500/25 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400 font-medium"
           >
             {part}
           </mark>
@@ -27,96 +27,23 @@ const HighlightText: React.FC<{ text: string; query: string }> = ({ text, query 
   );
 };
 
-const renderLeaf = (text: string, key: string, query?: string) => (
-  <span key={key}>{query ? <HighlightText text={text} query={query} /> : text}</span>
-);
-
-/**
- * Inline markdown tokenizer supporting ***bold+italic***, **bold** (including nested *italic*),
- * and *italic* without leaving raw asterisks behind or breaking on medical species names.
- */
-const parseInline = (input: string, query: string | undefined, prefix: string): React.ReactNode[] => {
-  const nodes: React.ReactNode[] = [];
-  let i = 0;
-  let plain = "";
-  let tokIdx = 0;
-
-  const flushPlain = () => {
-    if (plain) {
-      nodes.push(renderLeaf(plain, `${prefix}t${tokIdx++}`, query));
-      plain = "";
-    }
-  };
-
-  while (i < input.length) {
-    // ***bold italic***
-    if (input.startsWith("***", i)) {
-      const end = input.indexOf("***", i + 3);
-      if (end > i + 3 && !/\s/.test(input[i + 3]) && !/\s/.test(input[end - 1])) {
-        flushPlain();
-        const inner = input.slice(i + 3, end);
-        nodes.push(
-          <strong className="font-bold text-gray-900 dark:text-white" key={`${prefix}bi${tokIdx++}`}>
-            <em>{parseInline(inner, query, `${prefix}bi${tokIdx}-`)}</em>
-          </strong>
-        );
-        i = end + 3;
-        continue;
-      }
-    }
-
-    // **bold** (may contain nested *italic*)
-    if (input.startsWith("**", i)) {
-      const end = input.indexOf("**", i + 2);
-      if (end > i + 2 && !/\s/.test(input[i + 2]) && !/\s/.test(input[end - 1])) {
-        flushPlain();
-        const inner = input.slice(i + 2, end);
-        nodes.push(
-          <strong className="font-bold text-gray-900 dark:text-white" key={`${prefix}b${tokIdx++}`}>
-            {parseInline(inner, query, `${prefix}b${tokIdx}-`)}
-          </strong>
-        );
-        i = end + 2;
-        continue;
-      }
-    }
-
-    // *italic* (skip whitespace-padded '*' so math/bullets stay literal)
-    if (input[i] === "*" && input[i + 1] !== "*" && i + 1 < input.length && !/\s/.test(input[i + 1])) {
-      let end = i + 1;
-      while (end < input.length) {
-        if (input[end] === "*" && input[end + 1] !== "*" && input[end - 1] !== "*") {
-          break;
-        }
-        end++;
-      }
-      if (end < input.length && end > i + 1 && !/\s/.test(input[end - 1])) {
-        flushPlain();
-        const inner = input.slice(i + 1, end);
-        nodes.push(
-          <em className="italic" key={`${prefix}i${tokIdx++}`}>
-            {parseInline(inner, query, `${prefix}i${tokIdx}-`)}
-          </em>
-        );
-        i = end + 1;
-        continue;
-      }
-    }
-
-    plain += input[i++];
-  }
-
-  flushPlain();
-  return nodes;
-};
-
 export const renderTextWithFormatting = (text: string, query?: string) => {
   if (!text) return null;
-  return parseInline(text, query, "");
+  // Split by "**" to identify bold sections
+  const boldParts = text.split(/\*\*([^*]+)\*\*/g);
+  return boldParts.map((part, index) => {
+    const isBold = index % 2 === 1;
+    return isBold ? (
+      <strong className="font-bold text-gray-900 dark:text-white" key={index}>
+        {query ? <HighlightText text={part} query={query} /> : part}
+      </strong>
+    ) : (
+      <span key={index}>
+        {query ? <HighlightText text={part} query={query} /> : part}
+      </span>
+    );
+  });
 };
-
-const TABLE_DIVIDER_RE = /^\|(?:\s*:?-{2,}:?\s*\|)+$/;
-const INDENT_CLASSES = ["pl-1.5", "pl-6", "pl-10", "pl-14"];
 
 export const FormattedAnswer: React.FC<FormattedAnswerProps> = ({ text, query }) => {
   if (!text) return null;
@@ -125,8 +52,7 @@ export const FormattedAnswer: React.FC<FormattedAnswerProps> = ({ text, query })
   const blocks: { type: "text" | "table"; content: string[] }[] = [];
 
   for (const line of lines) {
-    const trimmed = line.trim();
-    const isTableLine = trimmed.startsWith("|") && trimmed.endsWith("|") && trimmed.length > 2;
+    const isTableLine = line.trim().startsWith("|") && line.trim().endsWith("|");
     if (isTableLine) {
       if (blocks.length > 0 && blocks[blocks.length - 1].type === "table") {
         blocks[blocks.length - 1].content.push(line);
@@ -155,7 +81,7 @@ export const FormattedAnswer: React.FC<FormattedAnswerProps> = ({ text, query })
             .map((s) => s.trim())
             .filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
 
-          const hasDivider = Boolean(rawRows[1] && TABLE_DIVIDER_RE.test(rawRows[1].trim()));
+          const hasDivider = rawRows[1] && rawRows[1].includes("---");
           const dataStartIndex = hasDivider ? 2 : 1;
 
           const dataRows = rawRows.slice(dataStartIndex).map((rowStr) => {
@@ -180,7 +106,7 @@ export const FormattedAnswer: React.FC<FormattedAnswerProps> = ({ text, query })
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-white/[0.05] bg-white/40 dark:bg-neutral-900/10">
+                <tbody className="divide-y divide-gray-150 dark:divide-white/[0.05] bg-white/40 dark:bg-neutral-900/10">
                   {dataRows.map((row, rIdx) => (
                     <tr key={rIdx} className="hover:bg-gray-50/40 dark:hover:bg-white/[0.01] transition-colors">
                       {row.map((cell, cIdx) => (
@@ -200,44 +126,21 @@ export const FormattedAnswer: React.FC<FormattedAnswerProps> = ({ text, query })
             <div key={blockIdx} className="space-y-2">
               {textLines.map((line, lineIdx) => {
                 const trimmed = line.trim();
-                if (!trimmed) return null;
-
-                const leadingSpaces = line.match(/^ */)?.[0].length ?? 0;
-                const indentTier = Math.min(Math.floor(leadingSpaces / 2), INDENT_CLASSES.length - 1);
-                const indentClass = INDENT_CLASSES[indentTier];
-
-                const bulletMatch = trimmed.match(/^(?:[•\-*])\s+(.*)$/);
-                if (bulletMatch) {
+                // Check if it is a list item starting with a bullet
+                if (trimmed.startsWith("•") || trimmed.startsWith("-")) {
+                  const content = trimmed.substring(1).trim();
                   return (
-                    <div key={lineIdx} className={`flex items-start gap-2.5 ${indentClass} py-0.5`}>
+                    <div key={lineIdx} className="flex items-start gap-2.5 pl-1.5 py-0.5">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                       <div className="text-gray-700 dark:text-neutral-300 text-[14px] leading-relaxed">
-                        {renderTextWithFormatting(bulletMatch[1], query)}
+                        {renderTextWithFormatting(content, query)}
                       </div>
                     </div>
                   );
                 }
-
-                const numMatch = trimmed.match(/^(\d+[.)])\s+(.*)$/);
-                if (numMatch) {
-                  return (
-                    <div key={lineIdx} className={`flex items-start gap-2 ${indentClass} py-0.5`}>
-                      <span className="shrink-0 min-w-[1.25rem] font-semibold text-gray-700 dark:text-neutral-200 text-[14px] leading-relaxed">
-                        {numMatch[1]}
-                      </span>
-                      <div className="text-gray-700 dark:text-neutral-300 text-[14px] leading-relaxed">
-                        {renderTextWithFormatting(numMatch[2], query)}
-                      </div>
-                    </div>
-                  );
-                }
-
                 return (
-                  <p
-                    key={lineIdx}
-                    className={`text-gray-700 dark:text-neutral-300 text-[14px] leading-relaxed whitespace-pre-wrap ${indentTier > 0 ? indentClass : ""}`}
-                  >
-                    {renderTextWithFormatting(trimmed, query)}
+                  <p key={lineIdx} className="text-gray-700 dark:text-neutral-300 text-[14px] leading-relaxed whitespace-pre-wrap">
+                    {renderTextWithFormatting(line, query)}
                   </p>
                 );
               })}

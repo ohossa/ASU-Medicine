@@ -71,13 +71,8 @@ Six independent read-only auditors inspected the live `MUG-3.json` (`3,525` item
 - **136** content/medical/formatting fixes applied (0 missed assertions): restored 6 true placental barrier layers (`CH301-HIST-9169`), specific/non-specific chronic endometritis (`PATH-9048`), uterine supporting factors (`ANAT-0149`), vas deferens 3 layers (`HIST-0058`), Mixed GCT row (`PATH-9021`), `PATH-9299` dedup/percentages, `ANAT-7001`/`0136`/`0524`/`0484`/`0088`/`0098`, `HIST-0453`/`0465`/`0318`/`0091`/`0094`/`0296`/`0478` (primary oocyte)/`9156` (acidic prostatic pH), `PHYS-0169` (pH 3.8–4.5 / 7.0–8.0), `PHYS-0173` (Expl synced to semenogelin/PSA), `PHYS-0180` (renal K⁺ excretion), `PHYS-0233` (PCOS normogonadotropic), `PHYS-0257` (hPL ~85% hGH identity), `ANAT-0086`/`9123`/`0660`/`0106` (Bartholin ducts, dorsal n/a in deep pouch, levator ani S3–S4, external iliac crossed first), `CH205-PATH-0123` (HPV DNA integrates), `PATH-9358` (`dVIN` column), `PATH-9386` (partial mole 1–5% GTN vs <0.5% chorio), `PATH-9351`, `PARA-7003`/`7004` (complications + OCPs/pH), `MICR-7006`/`7014`/`7095` (timing 2–5 d vs 5–14 d), plus duplicate merge phrase cleanup.
 
 ### UI, Rendering & Auto-Reply Fixes
-- `src/app/components/FormattedAnswer.tsx`: nested inline markdown tokenizer (`***bold+italic***`, `**bold**` with nested `*italic*`, `*italic*`), preserved nested bullet/numbered list indentation, blank `<p>` removal, strict table divider regex, WCAG AA light-mode `<mark>` contrast (`bg-amber-200/75 text-amber-950`), `divide-gray-100`.
-- `src/app/components/ResultsDashboard.tsx`: fixed white-on-white invisible `QuestionText` in light mode; added `whitespace-pre-line` to case vignette.
-- `src/app/components/QuizInterface.tsx`: fixed light-mode table stem contrast and invalid Tailwind shades (`dark:text-emerald-450` → `400`, `text-gray-550` → `500`).
-- `src/app/components/QuestionSearch.tsx`: passed `query={deferred}` to `<FormattedAnswer>` and added `whitespace-pre-line` on `<h2>`.
-- `src/app/components/FlaggedQuestionsScreen.tsx`: fixed `border-gray-105` → `border-gray-100`.
 - `src/app/components/StudentEmailReplyModal.tsx`: updated all 6 signatures from `Omar Hossam` to `Omar HossamEldin Maged`.
-- `src/app/components/FormattedAnswer.test.tsx`: added 3 unit tests for inline/nested markdown, lists, highlighting, and table divider regex.
+- **Reverted per owner request** back to the original design (`fc4670ab`): `FormattedAnswer.tsx` (removed `FormattedAnswer.test.tsx`), `ResultsDashboard.tsx`, `QuizInterface.tsx`, `QuestionSearch.tsx`, and `FlaggedQuestionsScreen.tsx`. All `MUG-3.json` questions, deduplications, routing moves, medical fixes, and reply-signature fixes remain intact.
 
 ### Pass 2 Verification
 - `node scripts/generate-bank-manifest.mjs` & `validate-banks.ts` — **42/42 valid**
