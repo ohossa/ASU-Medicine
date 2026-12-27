@@ -1263,8 +1263,8 @@ function MainApp() {
             {/* Main Dashboard page */}
             <Route path="/" element={
               <Dashboard studentYear={activeStudentYear ?? 3}
-                accountId={user?.id}
-                userButton={customUserButton}
+                userButton={customUserButton} 
+                onOpenTrackerSelector={() => navigate('/learning')}
               />
             } />
 

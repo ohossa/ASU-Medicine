@@ -1287,7 +1287,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
   /* ---------------------------------- Render --------------------------------- */
 
   return (
-    <div dir={isRTL ? 'rtl' : 'ltr'} className="study-shell min-h-screen antialiased">
+    <div dir={isRTL ? 'rtl' : 'ltr'} className="min-h-screen text-foreground antialiased transition-colors duration-300">
       {/* aria-live quiz announcer */}
       <div aria-live="polite" aria-atomic="true" className="sr-only" data-testid="quiz-announcer">
         {announcement}
@@ -1299,7 +1299,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
       </div>
 
       {/* Header */}
-      <header className="study-toolbar">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur-xl transition-colors duration-300">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:flex-nowrap sm:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
@@ -1463,12 +1463,12 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
             transition={{ duration: 0.12, ease: [0.25, 1, 0.5, 1] }}
           >
             {/* Question meta */}
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <span className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium ${style.borderOp15} ${style.bgOp10} ${style.text}`}>
                   <Target size={12} /> {typeLabels[question.type] ?? 'Question'}
                 </span>
-                <span className="text-sm text-[var(--study-muted)] tabular-nums">
+                <span className="text-xs text-gray-500 dark:text-white/35 tabular-nums">
                   {current + 1} / {total} · {answeredCount} answered
                 </span>
                 {question.repetitionCount && question.repetitionCount > 1 && (
@@ -1503,7 +1503,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
             </div>
 
             {/* Question card */}
-            <div className="study-question-surface p-5 sm:p-7">
+            <div className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-card p-5 shadow-sm dark:shadow-[0_8px_40px_rgba(0,0,0,0.4)] sm:p-7">
               {(question.media?.imageUrl || question.imageUrl) && (
                 <SpecimenViewer
                   imageUrl={(question.media?.imageUrl || question.imageUrl)!}
@@ -1513,7 +1513,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
 
               {question.type !== 'fillblank' && question.type !== 'case' && question.type !== 'casestudy' && renderFormattedText(
                 question.text,
-                "mb-6 text-base font-semibold leading-relaxed text-gray-900 dark:text-white sm:text-lg text-start whitespace-pre-line"
+                "mb-6 text-base font-semibold leading-relaxed text-gray-900 dark:text-white sm:text-lg text-left whitespace-pre-line"
               )}
               
               {renderAnswerArea()}
@@ -1556,11 +1556,11 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
         </AnimatePresence>
 
         {/* Footer navigation */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-8 flex items-center justify-between gap-3">
           <button
             onClick={() => handleGoTo(current - 1)}
             disabled={current === 0}
-            className="flex min-h-11 items-center gap-2 rounded-full border border-gray-200 dark:border-white/[0.08] bg-gray-50/50 dark:bg-white/[0.04] px-5 py-2.5 text-sm text-gray-700 dark:text-white/70 transition-colors hover:bg-gray-100 dark:hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex items-center gap-2 rounded-full border border-gray-200 dark:border-white/[0.08] bg-gray-50/50 dark:bg-white/[0.04] px-5 py-2.5 text-sm text-gray-700 dark:text-white/70 transition-colors hover:bg-gray-100 dark:hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-30"
           >
             <ArrowLeft size={15} className={isRTL ? 'rotate-180' : ''} /> Previous
           </button>
@@ -1568,14 +1568,14 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
           {current < total - 1 ? (
             <button
               onClick={() => handleGoTo(current + 1)}
-              className={`flex min-h-11 items-center gap-2 rounded-full border px-6 py-2.5 text-sm font-semibold transition-all ${style.border} ${style.bg} text-white hover:brightness-110 active:scale-95`}
+              className={`flex items-center gap-2 rounded-full border px-6 py-2.5 text-sm font-semibold transition-all ${style.border} ${style.bg} text-white hover:brightness-110 active:scale-95`}
             >
               Next <ArrowRight size={15} className={isRTL ? 'rotate-180' : ''} />
             </button>
           ) : (
             <button
               onClick={() => setConfirmFinish(true)}
-              className="flex min-h-11 items-center gap-2 rounded-full bg-gray-950 dark:bg-white px-6 py-2.5 text-sm font-semibold text-white dark:text-black hover:bg-gray-900 dark:hover:bg-gray-100 transition-all active:scale-95"
+              className="flex items-center gap-2 rounded-full bg-gray-950 dark:bg-white px-6 py-2.5 text-sm font-semibold text-white dark:text-black hover:bg-gray-900 dark:hover:bg-gray-100 transition-all active:scale-95"
             >
               <Check size={15} /> Finish
             </button>
