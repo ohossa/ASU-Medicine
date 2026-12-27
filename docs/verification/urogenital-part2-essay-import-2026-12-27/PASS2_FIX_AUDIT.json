@@ -1,0 +1,518 @@
+{
+  "baseCommit": "fc4670ab",
+  "date": "2026-12-27",
+  "bankBefore": 3525,
+  "bankAfter": 3464,
+  "duplicatesRemoved": 61,
+  "taxonomyMoves": 9,
+  "contentFixesApplied": 136,
+  "practiceTotal": 2697,
+  "pastExamsTotal": 767,
+  "ch301Total": 254,
+  "ch301Subjects": {
+    "anatomy": 20,
+    "histology": 12,
+    "physiology": 36,
+    "biochem": 2,
+    "pathology": 169,
+    "pharma": 8,
+    "microbiology": 6,
+    "parasitology": 1
+  },
+  "ch1to8": {
+    "1": 632,
+    "2": 488,
+    "3": 537,
+    "4": 116,
+    "5": 455,
+    "6": 217,
+    "7": 200,
+    "8": 52
+  },
+  "ch209Total": 10,
+  "final1PrimaryCount": 775,
+  "part2PrimaryCount": 177,
+  "dropped": [
+    {
+      "dropped": "MUG3-CH5-PATH-9107",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9137"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0050",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0068"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0209",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0154"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0661",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0484"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0480",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0660"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0510",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0162"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0667",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-7001"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-7010",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-7085"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0071",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0524"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0666",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9128"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0202",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9128"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0091",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9128"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH3-PHYS-1462",
+      "fromCh": 3,
+      "survivors": [
+        "MUG3-CH3-PHYS-0180",
+        "MUG3-CH3-PHYS-0179"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0514",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH3-PHYS-7004"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH3-PHYS-7098",
+      "fromCh": 3,
+      "survivors": [
+        "MUG3-CH3-PHYS-7007"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0057",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0522"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9059",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9131"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0207",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9134"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH3-PHYS-0253",
+      "fromCh": 3,
+      "survivors": [
+        "MUG3-CH3-PHYS-7021"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0664",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9124"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0085",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9124"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-9136",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0118"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH6-PHAR-7093",
+      "fromCh": 6,
+      "survivors": [
+        "MUG3-CH6-PHAR-9417"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0070",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0523"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9279",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH301-PATH-9380",
+        "MUG3-CH301-PATH-0213"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-7086",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0106"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0120",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9137"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9297",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH301-PATH-9379",
+        "MUG3-CH301-PATH-9380"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-3587",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9361"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0201",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0086",
+        "MUG3-CH1-ANAT-9124"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0531",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9133"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9074",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9046"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0663",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0086"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH7-MICR-9267",
+      "fromCh": 7,
+      "survivors": [
+        "MUG3-CH7-MICR-7023"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9127",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH301-PATH-0213"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-7075",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0154",
+        "MUG3-CH1-ANAT-7001"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH2-HIST-9075",
+      "fromCh": 2,
+      "survivors": [
+        "MUG3-CH2-HIST-9007",
+        "MUG3-CH301-HIST-9169"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH205-PATH-0118",
+      "fromCh": 301,
+      "survivors": [
+        "MUG3-CH5-PATH-9009"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH3-PHYS-9222",
+      "fromCh": 3,
+      "survivors": [
+        "MUG3-CH6-PHAR-9415"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-9111",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-7085"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9375",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9009"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9020",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH205-PATH-0093"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0658",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9114"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-7012",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9138"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9114",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9008"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9113",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9008"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH6-PHAR-7092",
+      "fromCh": 6,
+      "survivors": [
+        "MUG3-CH6-PHAR-9404",
+        "MUG3-CH6-PHAR-9405"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0130",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-7004"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0151",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-0149"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0061",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-9106"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0035",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-7087"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH2-HIST-0055",
+      "fromCh": 2,
+      "survivors": [
+        "MUG3-CH2-HIST-0356"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH2-HIST-0484",
+      "fromCh": 2,
+      "survivors": [
+        "MUG3-CH2-HIST-0478"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9044",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9360"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9043",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9360"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9120",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9359"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9123",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9301"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9070",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH5-PATH-9369"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH1-ANAT-0097",
+      "fromCh": 1,
+      "survivors": [
+        "MUG3-CH1-ANAT-7001"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH2-HIST-9008",
+      "fromCh": 2,
+      "survivors": [
+        "MUG3-CH301-HIST-9169"
+      ]
+    },
+    {
+      "dropped": "MUG3-CH5-PATH-9011",
+      "fromCh": 5,
+      "survivors": [
+        "MUG3-CH1-ANAT-7085"
+      ]
+    }
+  ],
+  "moved": [
+    {
+      "id": "MUG3-CH1-ANAT-9101",
+      "from": "ch1/anatomy L6",
+      "to": "ch1/anatomy L8"
+    },
+    {
+      "id": "MUG3-CH1-ANAT-9102",
+      "from": "ch1/anatomy L6",
+      "to": "ch1/anatomy L8"
+    },
+    {
+      "id": "MUG3-CH1-ANAT-9103",
+      "from": "ch1/anatomy L6",
+      "to": "ch1/anatomy L8"
+    },
+    {
+      "id": "MUG3-CH1-ANAT-9104",
+      "from": "ch1/anatomy L6",
+      "to": "ch1/anatomy L8"
+    },
+    {
+      "id": "MUG3-CH1-ANAT-9105",
+      "from": "ch1/anatomy L6",
+      "to": "ch1/anatomy L8"
+    },
+    {
+      "id": "MUG3-CH7-MICR-7006",
+      "from": "ch7/microbiology L2",
+      "to": "ch6/pharma L5"
+    },
+    {
+      "id": "MUG3-CH1-ANAT-9129",
+      "from": "ch1/anatomy L11",
+      "to": "ch1/anatomy L10"
+    },
+    {
+      "id": "MUG3-CH1-ANAT-7001",
+      "from": "ch301/anatomy L11",
+      "to": "ch301/anatomy L10"
+    },
+    {
+      "id": "MUG3-CH1-ANAT-7003",
+      "from": "ch301/anatomy L10",
+      "to": "ch301/anatomy L9"
+    }
+  ]
+}

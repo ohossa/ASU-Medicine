@@ -638,22 +638,22 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
         return (
           <>
           {table.before && <div className={`${fallbackClassName} min-w-0 [overflow-wrap:anywhere]`}>{table.before}</div>}
-          <div className="overflow-x-auto my-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] text-left">
+          <div className="overflow-x-auto my-4 rounded-2xl border border-gray-200 bg-white text-left dark:border-white/[0.08] dark:bg-white/[0.02]">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-white/[0.04] border-b border-white/[0.08]">
+                <tr className="bg-gray-50 border-b border-gray-200 dark:bg-white/[0.04] dark:border-white/[0.08]">
                   {headers.map((h, idx) => (
-                    <th key={idx} className="p-4 text-[10px] sm:text-xs font-bold text-white/60 uppercase tracking-wider">
+                    <th key={idx} className="p-4 text-[10px] sm:text-xs font-bold text-gray-600 dark:text-white/60 uppercase tracking-wider">
                       {h}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06]">
+              <tbody className="divide-y divide-gray-100 dark:divide-white/[0.06]">
                 {bodyRows.map((row, rIdx) => (
-                  <tr key={rIdx} className="hover:bg-white/[0.02] transition-colors">
+                  <tr key={rIdx} className="hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors">
                     {row.map((cell, cIdx) => (
-                      <td key={cIdx} className="p-4 text-xs sm:text-sm font-medium text-white/85">
+                      <td key={cIdx} className="p-4 text-xs sm:text-sm font-medium text-gray-800 dark:text-white/85">
                         {cell}
                       </td>
                     ))}
@@ -970,7 +970,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
                     </span>
                     {!isCorrect && (
                       <span className="text-gray-500 dark:text-white/50 block mt-0.5">
-                        Correct answer: <span className="text-emerald-600 dark:text-emerald-450 font-semibold">{correctAns}</span>
+                        Correct answer: <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{correctAns}</span>
                       </span>
                     )}
                   </div>
@@ -1342,7 +1342,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
               onClick={toggleGrid}
               aria-label="Question grid"
               className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors btn-press ${
-                showGrid ? `${style.border} ${style.bg} text-white` : 'border-gray-200 dark:border-white/[0.08] bg-gray-50/50 dark:bg-white/[0.04] text-gray-550 dark:text-white/50 hover:bg-gray-100 dark:hover:bg-white/[0.08]'
+                showGrid ? `${style.border} ${style.bg} text-white` : 'border-gray-200 dark:border-white/[0.08] bg-gray-50/50 dark:bg-white/[0.04] text-gray-500 dark:text-white/50 hover:bg-gray-100 dark:hover:bg-white/[0.08]'
               }`}
             >
               <Grid3X3 size={15} />

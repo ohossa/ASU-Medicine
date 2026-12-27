@@ -7,8 +7,8 @@
 
 ## Extraction & Badge Verification
 - **326 / 326** items extracted cleanly across all 8 sections (`Anatomy 89`, `Histology 47`, `Physiology 62`, `Pathology 64`, `Pharmacology 28`, `Microbiology 16`, `Parasitology 5`, `Integrated Cases 15`)
-- **50** PDF tables extracted via cell geometry + text dict spans (zero ligature corruption, **14** raw `<br>` tags cleaned)
-- **70** badges verified against raw PDF regex counts (`Past Exam`: 16, `Past Exam 2019`: 14, `Past Exam 2019 · 2024`: 2, `Past Exam 2020`: 9, `Past Exam 2024`: 4 → **45 total Past Exam items**; `Formative`: 19; `Predicted`: 6)
+- **50** PDF tables extracted cleanly via cell geometry + text dict spans (zero ligature corruption, **14** raw `<br>` tags cleaned; **46** table blocks in Pass 1 live `MUG-3.json` after deduplication)
+- **70** badge labels verified against raw PDF regex counts across **69** tagged items (`Past Exam`: 16, `Past Exam 2019`: 14, `Past Exam 2019 · 2024`: 2, `Past Exam 2020`: 9, `Past Exam 2024`: 4 → **45 total Past Exam items**; `Formative`: 19 [1 dual-tagged with `Past Exam`]; `Predicted`: 6)
 - Zero extraction leaks (`MedCortex`, running headers/footers, `<br>`).
 
 ## Reconciliation Summary (326 / 326)
@@ -57,3 +57,29 @@ All 326 items were audited independently across three read-only reviewers (Anato
 - `npm run build` (`typecheck` across app/node/api + `vite build` + `prerender-seo-shells.mjs`) — **PASSED** (`97` SEO HTML shells, `0` errors)
 - `npx vitest run src/app/urogenital-bank.integration.test.ts` (post type-fix) — **17/17 passed**
 - `npx vitest run src/test/reports/humanizer-reply.test.tsx` — **4/4 passed**
+
+## Pass 2 — Six-Agent Adversarial Audit & Fixes (Post-`fc4670ab`)
+Six independent read-only auditors inspected the live `MUG-3.json` (`3,525` items), all `144` Pass 1 merges against the raw PDF, all `164` live duplicate candidate pairs, all `308` taxonomy mappings, and all rendering/reply components (full log in `PASS2_FIX_AUDIT.json`).
+
+### Final Post-Pass-2 `MUG-3.json` Counts
+- Total: `3,525` → **`3,464`** (`−61` verified duplicates removed: `39` Tier-A definite + `19` Tier-B subsets + `3` collateral)
+- Practice (`ch 1–8`): **`2,697`** (`ch 1`: `632`, `ch 2`: `488`, `ch 3`: `537`, `ch 4`: `116`, `ch 5`: `455`, `ch 6`: `217`, `ch 7`: `200`, `ch 8`: `52`)
+- Past Exams (`ch 101–108`, `201–209`, `301`): **`767`** (`ch 209` untouched at `10`; `ch 101–108` & `201–209` remain 100% MCQ)
+- `ch 301` (`Past Final Papers & Essays`): **`254`** (`anatomy`: `20`, `histology`: `12`, `physiology`: `36`, `biochem`: `2`, `pathology`: `169`, `pharma`: `8`, `microbiology`: `6`, `parasitology`: `1`) — all **45 / 45** Past Exam items remain in `ch 301`
+- Primary counts: `FINAL_UROGENITAL_1.pdf` = **`775`**, `UrogenitalEssay part 2.pdf` = **`177`**
+- Taxonomy moves: **9** (`MUG3-CH1-ANAT-9101..9105` pelvic diaphragm `L6 → L8`; `MUG3-CH7-MICR-7006` JHR → `ch 6/pharma L5`; `ANAT-9129` → `L10`; `ANAT-7001` → `ch 301/anat L10`; `ANAT-7003` → `ch 301/anat L9`; plus `PATH-9020` merged into `ch 301/path L7` `0093` and `ch 5.lectureRange` → `Lectures 1–15`)
+- **136** content/medical/formatting fixes applied (0 missed assertions): restored 6 true placental barrier layers (`CH301-HIST-9169`), specific/non-specific chronic endometritis (`PATH-9048`), uterine supporting factors (`ANAT-0149`), vas deferens 3 layers (`HIST-0058`), Mixed GCT row (`PATH-9021`), `PATH-9299` dedup/percentages, `ANAT-7001`/`0136`/`0524`/`0484`/`0088`/`0098`, `HIST-0453`/`0465`/`0318`/`0091`/`0094`/`0296`/`0478` (primary oocyte)/`9156` (acidic prostatic pH), `PHYS-0169` (pH 3.8–4.5 / 7.0–8.0), `PHYS-0173` (Expl synced to semenogelin/PSA), `PHYS-0180` (renal K⁺ excretion), `PHYS-0233` (PCOS normogonadotropic), `PHYS-0257` (hPL ~85% hGH identity), `ANAT-0086`/`9123`/`0660`/`0106` (Bartholin ducts, dorsal n/a in deep pouch, levator ani S3–S4, external iliac crossed first), `CH205-PATH-0123` (HPV DNA integrates), `PATH-9358` (`dVIN` column), `PATH-9386` (partial mole 1–5% GTN vs <0.5% chorio), `PATH-9351`, `PARA-7003`/`7004` (complications + OCPs/pH), `MICR-7006`/`7014`/`7095` (timing 2–5 d vs 5–14 d), plus duplicate merge phrase cleanup.
+
+### UI, Rendering & Auto-Reply Fixes
+- `src/app/components/FormattedAnswer.tsx`: nested inline markdown tokenizer (`***bold+italic***`, `**bold**` with nested `*italic*`, `*italic*`), preserved nested bullet/numbered list indentation, blank `<p>` removal, strict table divider regex, WCAG AA light-mode `<mark>` contrast (`bg-amber-200/75 text-amber-950`), `divide-gray-100`.
+- `src/app/components/ResultsDashboard.tsx`: fixed white-on-white invisible `QuestionText` in light mode; added `whitespace-pre-line` to case vignette.
+- `src/app/components/QuizInterface.tsx`: fixed light-mode table stem contrast and invalid Tailwind shades (`dark:text-emerald-450` → `400`, `text-gray-550` → `500`).
+- `src/app/components/QuestionSearch.tsx`: passed `query={deferred}` to `<FormattedAnswer>` and added `whitespace-pre-line` on `<h2>`.
+- `src/app/components/FlaggedQuestionsScreen.tsx`: fixed `border-gray-105` → `border-gray-100`.
+- `src/app/components/StudentEmailReplyModal.tsx`: updated all 6 signatures from `Omar Hossam` to `Omar HossamEldin Maged`.
+- `src/app/components/FormattedAnswer.test.tsx`: added 3 unit tests for inline/nested markdown, lists, highlighting, and table divider regex.
+
+### Pass 2 Verification
+- `node scripts/generate-bank-manifest.mjs` & `validate-banks.ts` — **42/42 valid**
+- `npx vitest run` (excl. `mug3-audit-e2e.test.ts` + solo benchmark) — **192/192 (`1,154/1,154`) + `1/1` (`catalog-benchmark.test.ts`) = 193/193 files, 1,155/1,155 tests passing**
+- `npm run build` (`typecheck` app/node/api + `vite build` + `prerender-seo-shells.mjs`) — **PASSED** (`0` errors, `97` SEO HTML shells)

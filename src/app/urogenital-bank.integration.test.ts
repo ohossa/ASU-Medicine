@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(3525);
+    expect(rawQuestions.length).toBe(3464);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -111,8 +111,8 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       0,
     );
 
-    expect(practiceCount).toBe(2757);
-    expect(pastCount).toBe(768);
+    expect(practiceCount).toBe(2697);
+    expect(pastCount).toBe(767);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
 
@@ -298,16 +298,16 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     }
   });
 
-  it('verifies December 2026 FINAL UROGENITAL 1 import (799 primary after 2 merged into ch 301 twins, audited fixes)', () => {
+  it('verifies December 2026 FINAL UROGENITAL 1 import (775 primary after Pass 2 deduplication, audited fixes)', () => {
     const imported = rawQuestions.filter((q) =>
       Array.isArray(q.sources) && q.sources.some((s: string) => s.startsWith('FINAL_UROGENITAL_1.pdf')),
     );
-    expect(imported.length).toBeGreaterThanOrEqual(799);
+    expect(imported.length).toBeGreaterThanOrEqual(775);
 
     const addedOnly = rawQuestions.filter((q) =>
       Array.isArray(q.sources) && q.sources[0]?.startsWith('FINAL_UROGENITAL_1.pdf'),
     );
-    expect(addedOnly.length).toBe(799);
+    expect(addedOnly.length).toBe(775);
 
     // Excluded out-of-scope urinary-bladder CIS recall with erroneous memo key
     expect(rawQuestions.some((q) => /CIS of urinary bladder EXCEPT/i.test(q.text))).toBe(false);
@@ -370,8 +370,9 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     const latentSyph = addedOnly.find((q) => /recommended treatment for latent syphilis in a pregnant female/i.test(q.text));
     expect(latentSyph?.explanation).not.toMatch(/ampicillin/i);
 
-    const invasiveMole = addedOnly.find((q) => /Write short notes on invasive mole/i.test(q.text));
-    expect(invasiveMole?.modelAnswer).toMatch(/lungs or vagina/i);
+    // Invasive mole survivor (merged into full comparison table MUG3-CH5-PATH-9369)
+    const invasiveMole = findQuestionById('MUG3-CH5-PATH-9369')?.question;
+    expect(invasiveMole?.modelAnswer).toMatch(/lungs & vagina/i);
 
     const endomHyp = addedOnly.find((q) => /Causes of endometrial hyperplasia/i.test(q.text));
     expect(endomHyp?.modelAnswer).toMatch(/chronic anovulation.*PCOS/i);
@@ -429,7 +430,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     const part2New = rawQuestions.filter((q) =>
       Array.isArray(q.sources) && q.sources[0]?.startsWith('UrogenitalEssay part 2.pdf'),
     );
-    expect(part2New.length).toBe(182);
+    expect(part2New.length).toBe(177);
 
     // Every Past Exam-badged item from Part 2 MUST live in ch 301 (never practice ch 1-8 or CA MCQ chapters)
     const ch301Ids = new Set(
@@ -482,7 +483,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(findQuestionById('MUG3-CH8-PARA-7001')?.question.modelAnswer).toMatch(/500 mg PO BID × 7 days/i);
     expect(findQuestionById('MUG3-CH7-MICR-7012')?.question.modelAnswer).toMatch(/36 0\/7–37 6\/7/);
     expect(findQuestionById('MUG3-CH2-HIST-0296')?.question.modelAnswer).toMatch(/lactate/i);
-    expect(findQuestionById('MUG3-CH8-PARA-7003')?.question.modelAnswer).toMatch(/RAISING/);
+    expect(findQuestionById('MUG3-CH8-PARA-7003')?.question.modelAnswer).toMatch(/RAISED/);
 
     // 7 new integrated cases (C9-C15) exist in practice with structured subQuestions
     const newCases = part2New.filter((q) => q.type === 'case');
@@ -494,8 +495,45 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
 
     // Zero duplicate IDs and valid ch 301 parasitology addition
     const ch301 = bank.chapters.find((c) => c.id === 301)!;
-    expect(ch301.subjects.reduce((sum, s) => sum + s.questions.length, 0)).toBe(255);
+    expect(ch301.subjects.reduce((sum, s) => sum + s.questions.length, 0)).toBe(254);
     expect(ch301.subjects.find((s) => s.id === 'parasitology')!.questions).toHaveLength(1);
+
+    // Pass 2 adversarial 6-agent audit regressions (dedup, routing, medical accuracy, formatting)
+    for (const dropped of [
+      'MUG3-CH205-PATH-0118', 'MUG3-CH1-ANAT-0097', 'MUG3-CH2-HIST-9008', 'MUG3-CH5-PATH-9011',
+      'MUG3-CH1-ANAT-7086', 'MUG3-CH3-PHYS-7098', 'MUG3-CH5-PATH-9297', 'MUG3-CH5-PATH-9279',
+      'MUG3-CH1-ANAT-7075', 'MUG3-CH2-HIST-9075', 'MUG3-CH3-PHYS-9222', 'MUG3-CH5-PATH-9020',
+    ]) {
+      expect(findQuestionById(dropped), `${dropped} should be merged/removed`).toBeNull();
+    }
+    for (const id of ['MUG3-CH1-ANAT-9101', 'MUG3-CH1-ANAT-9102', 'MUG3-CH1-ANAT-9103', 'MUG3-CH1-ANAT-9104', 'MUG3-CH1-ANAT-9105']) {
+      expect(findQuestionById(id)?.question.lecture, `${id} pelvic diaphragm -> L8`).toBe(8);
+    }
+    expect(findQuestionById('MUG3-CH7-MICR-7006')?.chapter.id).toBe(6);
+    expect(findQuestionById('MUG3-CH7-MICR-7006')?.question.lecture).toBe(5);
+    expect(findQuestionById('MUG3-CH1-ANAT-9129')?.question.lecture).toBe(10);
+    expect(findQuestionById('MUG3-CH1-ANAT-7001')?.chapter.id).toBe(301);
+    expect(findQuestionById('MUG3-CH1-ANAT-7001')?.question.lecture).toBe(10);
+    expect(findQuestionById('MUG3-CH1-ANAT-7003')?.question.lecture).toBe(9);
+    expect(findQuestionById('MUG3-CH5-PATH-9048')?.question.modelAnswer).toMatch(/Actinomyces/i);
+    expect(findQuestionById('MUG3-CH1-ANAT-0149')?.question.modelAnswer).toMatch(/supporting factors/i);
+    expect(findQuestionById('MUG3-CH2-HIST-0058')?.question.modelAnswer).toMatch(/Mucosa.*Musculosa.*Adventitia/is);
+    expect(findQuestionById('MUG3-CH301-HIST-9169')?.question.modelAnswer).toMatch(/Basal lamina.*fetal capillary/i);
+    expect(findQuestionById('MUG3-CH5-PATH-9021')?.question.modelAnswer).toMatch(/Mixed Germ Cell Tumors/i);
+    expect(findQuestionById('MUG3-CH5-PATH-9299')?.question.modelAnswer).not.toMatch(/paternal only, paternal only/i);
+    expect(findQuestionById('MUG3-CH205-PATH-0123')?.question.modelAnswer).toMatch(/HPV \*\*DNA\*\* integrates/i);
+    expect(findQuestionById('MUG3-CH3-PHYS-0257')?.question.modelAnswer).toMatch(/human growth hormone/i);
+    expect(findQuestionById('MUG3-CH3-PHYS-0169')?.question.modelAnswer).not.toMatch(/4\.0–5\.0/);
+    expect(findQuestionById('MUG3-CH3-PHYS-0173')?.question.explanation).not.toMatch(/coagulate/i);
+    expect(findQuestionById('MUG3-CH3-PHYS-0233')?.question.modelAnswer).toMatch(/normogonadotropic/i);
+    expect(findQuestionById('MUG3-CH3-PHYS-0180')?.question.modelAnswer).toMatch(/potassium excretion/i);
+    expect(findQuestionById('MUG3-CH2-HIST-9156')?.question.modelAnswer).toMatch(/slightly acidic/i);
+    expect(findQuestionById('MUG3-CH7-MICR-7095')?.question.modelAnswer).toMatch(/2–5 days.*5–14 days/is);
+    expect(findQuestionById('MUG3-CH8-PARA-7004')?.question.modelAnswer).toMatch(/Complications:/i);
+    expect(findQuestionById('MUG3-CH5-PATH-9386')?.question.subQuestions?.[1]?.modelAnswer).toMatch(/~1–5%/);
+    expect(findQuestionById('MUG3-CH1-ANAT-0086')?.question.modelAnswer).not.toMatch(/Urethral, deep & dorsal arteries/);
+    expect(findQuestionById('MUG3-CH1-ANAT-9123')?.question.modelAnswer).toMatch(/do NOT pierce the perineal membrane/i);
+    expect(findQuestionById('MUG3-CH1-ANAT-0106')?.question.modelAnswer).toMatch(/External iliac artery and vein[\s\S]*Obliterated umbilical/);
   });
 
   it('allows question retrieval by ID across the entire bank', () => {

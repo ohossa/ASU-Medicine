@@ -119,7 +119,7 @@ function QuestionText({ text }: { text: string }) {
           const para = block.lines.join('\n').trim();
           if (!para) return null;
           return (
-            <p key={bi} className="whitespace-pre-line text-[15px] leading-relaxed text-white/85">
+            <p key={bi} className="whitespace-pre-line text-[15px] leading-relaxed text-gray-800 dark:text-white/85">
               {para}
             </p>
           );
@@ -133,22 +133,22 @@ function QuestionText({ text }: { text: string }) {
         const body = sepIndex > 0 ? rows.slice(sepIndex + 1) : rows;
 
         return (
-          <div key={bi} className="overflow-x-auto rounded-xl border border-white/[0.08]">
+          <div key={bi} className="overflow-x-auto rounded-xl border border-gray-200 dark:border-white/[0.08]">
             <table className="w-full text-sm">
               {header && (
                 <thead>
-                  <tr className="border-b border-white/[0.08] bg-white/[0.04]">
+                  <tr className="border-b border-gray-200 bg-gray-50 dark:border-white/[0.08] dark:bg-white/[0.04]">
                     {header.map((h, i) => (
-                      <th key={i} className="px-4 py-2.5 text-start font-semibold text-white/80">{h}</th>
+                      <th key={i} className="px-4 py-2.5 text-start font-semibold text-gray-900 dark:text-white/80">{h}</th>
                     ))}
                   </tr>
                 </thead>
               )}
               <tbody>
                 {body.map((cells, ri) => (
-                  <tr key={ri} className="border-b border-white/[0.05] last:border-0">
+                  <tr key={ri} className="border-b border-gray-100 last:border-0 dark:border-white/[0.05]">
                     {cells.map((c, ci) => (
-                      <td key={ci} className="px-4 py-2.5 text-white/65">{c}</td>
+                      <td key={ci} className="px-4 py-2.5 text-gray-700 dark:text-white/65">{c}</td>
                     ))}
                   </tr>
                 ))}
@@ -473,7 +473,7 @@ export function ResultsDashboard({
           <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-300">
             <Activity size={14} /> {getSubjectCaseLabel(q.subjectColor)}
           </p>
-          <p className="text-sm leading-relaxed text-gray-700 dark:text-white/75">{legacyText(q, 'caseText') ?? legacyText(q, 'description') ?? q.text}</p>
+          <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700 dark:text-white/75">{legacyText(q, 'caseText') ?? legacyText(q, 'description') ?? q.text}</p>
         </div>
       )}
       {(q.subQuestions ?? []).map((sq: SubQuestion, si: number) => {

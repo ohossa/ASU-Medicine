@@ -100,7 +100,7 @@ describe("replyTemplate Enhanced with Clean Context and Full Name", () => {
     expect(template).toContain("Omar HossamEldin Maged");
     expect(template).not.toContain("Omar Hossam (");
     expect(template).not.toContain("(Omar HossamEldin Maged)");
-    expect(template).not.toMatch(/\bOmar\b\s*\nASUCodes/); // Not just "Omar"
+    expect(template).not.toMatch(/\bOmar(?:\s+Hossam)?\s*\n(?:ASUCodes|A-Plus)/); // Not just "Omar" or "Omar Hossam"
 
     // Clean module and question context
     expect(template).toContain("MRS-2 · Question q-renal-042");

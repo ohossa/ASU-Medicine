@@ -447,7 +447,7 @@ export function QuestionSearch({
                           ? "Past exams"
                           : "Question bank"}
                       </p>
-                      <h2>
+                      <h2 className="whitespace-pre-line">
                         <Highlight text={e.question.text} />
                       </h2>
                       <p className="search-meta">
@@ -501,6 +501,7 @@ export function QuestionSearch({
                           )}
                           <h3>{ar ? "الإجابة" : "Answer"}</h3>
                           <FormattedAnswer
+                            query={deferred}
                             text={
                               answerText(e.question) ||
                               "No standalone answer; open the case to view its parts."
@@ -509,7 +510,7 @@ export function QuestionSearch({
                           {e.question.explanation && (
                             <>
                               <h3>{ar ? "التفسير" : "Explanation"}</h3>
-                              <FormattedAnswer text={e.question.explanation} />
+                              <FormattedAnswer text={e.question.explanation} query={deferred} />
                             </>
                           )}
                           <ReportQuestionButton
