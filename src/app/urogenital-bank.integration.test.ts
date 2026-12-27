@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(2547);
+    expect(rawQuestions.length).toBe(3347);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -111,7 +111,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       0,
     );
 
-    expect(practiceCount).toBe(1819);
+    expect(practiceCount).toBe(2619);
     expect(pastCount).toBe(728);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
@@ -296,6 +296,123 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       expect(question.options?.[question.correctIndex!]).toBe(answer);
       expect(checkAnswerCorrect(question, question.correctIndex!)).toBe(true);
     }
+  });
+
+  it('verifies December 2026 FINAL UROGENITAL 1 import (801 unique additions, zero duplicates, audited fixes)', () => {
+    const imported = rawQuestions.filter((q) =>
+      Array.isArray(q.sources) && q.sources.some((s: string) => s.startsWith('FINAL_UROGENITAL_1.pdf')),
+    );
+    expect(imported.length).toBeGreaterThanOrEqual(801);
+
+    const addedOnly = rawQuestions.filter((q) =>
+      Array.isArray(q.sources) && q.sources[0]?.startsWith('FINAL_UROGENITAL_1.pdf'),
+    );
+    expect(addedOnly.length).toBe(801);
+
+    // Excluded out-of-scope urinary-bladder CIS recall with erroneous memo key
+    expect(rawQuestions.some((q) => /CIS of urinary bladder EXCEPT/i.test(q.text))).toBe(false);
+
+    // Corrected adult unilateral cryptorchidism key (orchiectomy / remove cryptorchid testis) without meta-leak
+    const crypt = addedOnly.find((q) => /38yo man, left inguinal cryptorchid testis/i.test(q.text));
+    expect(crypt).toBeDefined();
+    expect(crypt!.correctIndex).toBe(2);
+    expect(crypt!.options![2]).toMatch(/Remove cryptorchid testis/i);
+    expect(crypt!.explanation).not.toMatch(/memo|ambiguous source PDF/i);
+
+    // Cleaned blue-dome cysts breast item (merged survivor with apocrine metaplasia)
+    const blueDome = addedOnly.find((q) => /blue-dome/i.test(q.text) && q.type === 'mcq');
+    expect(blueDome).toBeDefined();
+    expect(blueDome!.text).not.toMatch(/Wait/i);
+    expect(blueDome!.text).toMatch(/breast/i);
+
+    // Expanded Form C uterine wall layers model answer
+    const uterineLayers = addedOnly.find((q) => /List the 3 layers of the uterine wall/i.test(q.text));
+    expect(uterineLayers).toBeDefined();
+    expect(uterineLayers!.modelAnswer).toMatch(/Endometrium.*Myometrium.*Perimetrium/is);
+
+    // Critical 6-agent medical accuracy regression checks
+    const tunica = addedOnly.find((q) => /testicular coat is absent posteriorly/i.test(q.text));
+    expect(tunica?.options?.[tunica.correctIndex!]).toBe('Tunica vaginalis (visceral layer)');
+
+    const erection = addedOnly.find((q) => /SOMATIC nerve impulses from lower lumbar/i.test(q.text));
+    expect(erection?.explanation).toMatch(/sacral S2–S4/i);
+
+    const lhPeak = addedOnly.find((q) => /hours after the LH peak/i.test(q.text));
+    expect(lhPeak).toBeDefined();
+    expect(lhPeak?.explanation).not.toMatch(/memo/i);
+
+    const orchiopexy = addedOnly.find((q) => /orchiopexy.*before age/i.test(q.text));
+    expect(orchiopexy?.options?.[orchiopexy.correctIndex!]).toBe('1 year');
+
+    const fertilin = addedOnly.find((q) => /integrins on the oocyte plasma membrane/i.test(q.text));
+    expect(fertilin?.options?.[fertilin.correctIndex!]).toBe('Fertilin');
+
+    const colostrum = addedOnly.find((q) => /Spotter 10 — First Milk After Labor/i.test(q.text));
+    expect(colostrum?.text).toMatch(/LOW in fat and lactose/i);
+
+    const ergot = addedOnly.find((q) => /ergot alkaloids.*2nd-line uterotonic/i.test(q.text));
+    expect(ergot?.options?.[ergot.correctIndex!]).not.toMatch(/less toxic/i);
+
+    const smokerCase = addedOnly.find((q) => q.type === 'case' && /rifampicin for latent tuberculosis/i.test(q.text));
+    expect(smokerCase?.subQuestions?.[2]?.modelAnswer).toMatch(/Copper IUD/i);
+    expect(smokerCase?.subQuestions?.[2]?.modelAnswer).toMatch(/avoid POP/i);
+
+    const enza = addedOnly.find((q) => /carries a risk of SEIZURES/i.test(q.text));
+    expect(enza?.explanation).toMatch(/Abiraterone.*prednisone/i);
+
+    const trichPreg = addedOnly.find((q) => /Trichomonas vaginalis infection be treated during pregnancy/i.test(q.text));
+    expect(trichPreg?.options?.[trichPreg.correctIndex!]).toMatch(/safe in all trimesters/i);
+
+    const gbs = addedOnly.find((q) => /main predisposing factor for early-onset neonatal Group B Streptococcus/i.test(q.text));
+    expect(gbs?.explanation).toMatch(/36 0\/7–37 6\/7/);
+    expect(gbs?.explanation).toMatch(/screen-negative mothers/i);
+
+    const latentSyph = addedOnly.find((q) => /recommended treatment for latent syphilis in a pregnant female/i.test(q.text));
+    expect(latentSyph?.explanation).not.toMatch(/ampicillin/i);
+
+    const invasiveMole = addedOnly.find((q) => /Write short notes on invasive mole/i.test(q.text));
+    expect(invasiveMole?.modelAnswer).toMatch(/lungs or vagina/i);
+
+    const endomHyp = addedOnly.find((q) => /Causes of endometrial hyperplasia/i.test(q.text));
+    expect(endomHyp?.modelAnswer).toMatch(/chronic anovulation.*PCOS/i);
+
+    const targetoid = addedOnly.find((q) => q.type === 'case' && /Targetoid Pattern Case/i.test(q.text));
+    expect(targetoid?.subQuestions?.[2]?.modelAnswer).toMatch(/serosal surfaces/i);
+    expect(targetoid?.text).not.toMatch(/Stem completed/i);
+
+    const penileScc = addedOnly.find((q) => /Most common site of primary penile squamous cell carcinoma/i.test(q.text));
+    expect(penileScc).toBeDefined();
+
+    const koilo = findQuestionById(addedOnly.find((q) => /Koilocytosis.*Pap smear/i.test(q.text))!.id);
+    expect(koilo?.chapter.id).toBe(5);
+    expect(koilo?.question.lecture).toBe(10);
+    expect(koilo?.question.options?.[koilo.question.correctIndex!]).toBe('Human papillomavirus (HPV)');
+
+    // Lossy merge Mi10 restored (treatment in contrast essay)
+    const vagContrast = addedOnly.find((q) => /Contrast Candidiasis, Bacterial Vaginosis, and Trichomoniasis/i.test(q.text));
+    expect(vagContrast?.text).toMatch(/treatment/i);
+    expect(vagContrast?.modelAnswer).toMatch(/fluconazole/i);
+
+    // Zero inline ' | ' pipes, zero raw float marks, zero memo/editorial leaks in added items
+    for (const q of addedOnly) {
+      if (q.type === 'essay') {
+        expect(q.modelAnswer).not.toContain(' | ');
+        expect(q.explanation).not.toMatch(/^Key points \(/i);
+      }
+      expect(`${q.text} ${q.explanation}`).not.toMatch(/\bmemo\b|Original PDF uses|Stem completed|Dr\.\s*(?:Hegazy|Abdelhamid|Youssef)|PYQ recall/i);
+    }
+
+    // Taxonomy & schema sync checks
+    const ch209 = bank.chapters.find((c) => c.id === 209)!;
+    expect(ch209.subjects[0].questions).toHaveLength(10);
+    const ch301Path = bank.chapters.find((c) => c.id === 301)!.subjects.find((s) => s.id === 'pathology')!;
+    expect(ch301Path.lectureCount).toBe(15);
+    expect(ch301Path.lectureNames[14]).toBe('Diseases of the Vulva and Vagina');
+    expect(findQuestionById('MUG3-CH205-PATH-0063')?.chapter.id).toBe(201);
+    expect(findQuestionById('MUG3-CH203-PHYS-0116')?.chapter.id).toBe(206);
+    expect(findQuestionById('MUG3-CH1-ANAT-0736')).toBeNull();
+    expect(bank.chapters.find((c) => c.id === 4)!.subjects[0].questions.filter((q) => q.sources?.[0]?.startsWith('FINAL_UROGENITAL_1.pdf'))).toHaveLength(2);
+    expect(bank.chapters.find((c) => c.id === 7)!.subjects[0].questions.filter((q) => q.sources?.[0]?.startsWith('FINAL_UROGENITAL_1.pdf') && q.lecture === 1)).toHaveLength(7);
   });
 
   it('allows question retrieval by ID across the entire bank', () => {

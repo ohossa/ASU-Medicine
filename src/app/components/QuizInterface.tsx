@@ -43,6 +43,29 @@ import { FormattedAnswer } from './FormattedAnswer';
 import { triggerStarlightBurst } from './StarlightCelebration';
 import { SpecimenViewer } from './SpecimenViewer';
 
+function isRedundantEssayExplanation(
+  explanation: string,
+  modelAnswer: string | undefined,
+  type: string | undefined,
+): boolean {
+  if (type !== 'essay') return false;
+  const trimmed = explanation.trim();
+  if (/^(?:Key points|Part [A-Z0-9]+ model key|Exam rubric|Part [A-Z0-9]+ rubric)\b/i.test(trimmed)) {
+    return true;
+  }
+  if (/compare your response against the reference answer above\.?$/i.test(trimmed)) {
+    return true;
+  }
+  if (modelAnswer) {
+    const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const ma = norm(modelAnswer);
+    if (ma.length >= 20 && norm(trimmed).includes(ma.slice(0, Math.min(ma.length, 60)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
 interface Props {
   moduleCode?: string;
   studyMode?: QuizSessionSave["studyMode"];
@@ -1000,7 +1023,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
           <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-300">
             <Activity size={14} /> {getSubjectCaseLabel(q.subjectColor)}
           </p>
-          <p className="text-sm leading-relaxed text-gray-800 dark:text-white/75">{q.text}</p>
+          <p className="text-sm leading-relaxed text-gray-800 dark:text-white/75 whitespace-pre-line">{q.text}</p>
         </div>
 
         <div className="space-y-6">
@@ -1213,7 +1236,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
                     )}
                   </div>
                 )}
-                {(isCompleted || revealedSubEssays[subQ.id]) && subQ.explanation && (
+                {(isCompleted || revealedSubEssays[subQ.id]) && subQ.explanation && !isRedundantEssayExplanation(subQ.explanation, subQ.modelAnswer, subQ.type) && (
                   <div className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-500/[0.03] p-3">
                     <Lightbulb size={14} className="mt-0.5 shrink-0 text-emerald-500 dark:text-emerald-400" />
                     <div className="min-w-0">
@@ -1498,7 +1521,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
               {/* Explanations & key concept box (Shown once user answered the question) */}
               {answered && (
                 <div className="mt-6 space-y-4 border-t border-gray-200 dark:border-white/[0.06] pt-6 text-start">
-                  {question.explanation && (
+                  {question.explanation && !isRedundantEssayExplanation(question.explanation, question.modelAnswer, question.type) && (
                     <div className="flex items-start gap-3 rounded-xl border border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-500/[0.03] p-4">
                       <Lightbulb size={16} className="text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
                       <div>

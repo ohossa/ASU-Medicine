@@ -185,7 +185,7 @@ async function main(): Promise<void> {
       return;
     }
 
-    const converted = convertQuestion(incoming, bank.meta.moduleCode, chapter, subjectId, resolvedLecture);
+    const converted = convertQuestion(incoming, bank.meta.moduleCode, chapter, subjectId, resolvedLecture, bank.chapters);
     const validationError = validateQuestion(converted);
     if (validationError) {
       report.needsReview.push({ index, reason: validationError, text });
@@ -395,9 +395,9 @@ function getOrCreateSubject(chapter: Chapter, subjectId: SubjectColor): Subject 
   return created;
 }
 
-function convertQuestion(incoming: IncomingQuestion, moduleCode: string, chapter: Chapter, subject: SubjectColor, resolvedLecture?: number): Question {
+function convertQuestion(incoming: IncomingQuestion, moduleCode: string, chapter: Chapter, subject: SubjectColor, resolvedLecture?: number, allChapters: Chapter[] = [chapter]): Question {
   const type = inferType(incoming);
-  const id = nextQuestionId(moduleCode, chapter, subject);
+  const id = nextQuestionId(moduleCode, chapter, subject, allChapters);
   const base = {
     id,
     type,
@@ -481,17 +481,25 @@ function clamp(index: number, optionCount: number): number {
   return Math.min(Math.max(index, 0), optionCount - 1);
 }
 
-function nextQuestionId(moduleCode: string, chapter: Chapter, subject: SubjectColor): string {
+function nextQuestionId(moduleCode: string, chapter: Chapter, subject: SubjectColor, allChapters: Chapter[] = [chapter]): string {
   const modulePrefix = moduleCode.replace(/-/g, '');
   const subjectKey = SUBJECT_DISPLAY[subject].key;
   const prefix = `${modulePrefix}-CH${chapter.id}-${subjectKey}-`;
-  const maxSequence = chapter.subjects
+  const maxSequence = allChapters
+    .flatMap((ch) => ch.subjects)
     .flatMap((chapterSubject) => chapterSubject.questions)
-    .map((question) => question.id.startsWith(prefix) ? Number(question.id.slice(prefix.length)) : 0)
-    .filter(Number.isFinite)
+    .map((question) => {
+      if (!question.id.startsWith(prefix)) return 0;
+      const suffix = question.id.slice(prefix.length);
+      return /^\d+$/.test(suffix) ? Number(suffix) : 0;
+    })
     .reduce((max, sequence) => Math.max(max, sequence), 0);
 
-  return `${prefix}${String(maxSequence + 1).padStart(4, '0')}`;
+  const next = maxSequence + 1;
+  if (next > 9999) {
+    throw new Error(`Question ID sequence overflow for prefix ${prefix}: ${next} exceeds 4-digit format.`);
+  }
+  return `${prefix}${String(next).padStart(4, '0')}`;
 }
 
 function cleanStarText(text: string): string {
