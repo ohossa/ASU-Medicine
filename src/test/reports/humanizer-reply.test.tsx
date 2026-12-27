@@ -59,8 +59,10 @@ describe("reviewContext Prompt with Structural Humanizer Instructions", () => {
   it("includes founder name, anti-AI directives, and full question details for copying to external AI chat", () => {
     const prompt = reviewContext(mockReport);
 
-    // Identifies Omar HossamEldin Maged & Ain Shams Medicine
+    // Identifies Omar HossamEldin Maged & Ain Shams Medicine (without duplicated short name in brackets)
     expect(prompt).toContain("Omar HossamEldin Maged");
+    expect(prompt).not.toContain("Omar Hossam (");
+    expect(prompt).not.toContain("(Omar HossamEldin Maged)");
     expect(prompt).toContain("A-Plus");
     expect(prompt).toContain("asu.codes");
     expect(prompt).toContain("Faculty of Medicine, Ain Shams University");
@@ -94,8 +96,10 @@ describe("replyTemplate Enhanced with Clean Context and Full Name", () => {
   it("includes the module context, signs as Omar HossamEldin Maged, and contains placeholder", () => {
     const template = replyTemplate("correct", mockReport);
 
-    // Full name signature
+    // Full name signature (without duplicated short name in brackets)
     expect(template).toContain("Omar HossamEldin Maged");
+    expect(template).not.toContain("Omar Hossam (");
+    expect(template).not.toContain("(Omar HossamEldin Maged)");
     expect(template).not.toMatch(/\bOmar\b\s*\nASUCodes/); // Not just "Omar"
 
     // Clean module and question context

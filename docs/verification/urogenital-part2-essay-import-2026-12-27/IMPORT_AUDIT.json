@@ -1,0 +1,3076 @@
+{
+  "sourcePdf": "UrogenitalEssay part 2.pdf",
+  "date": "2026-12-27",
+  "totalSourceItems": 326,
+  "buckets": {
+    "MERGED_EXISTING": 88,
+    "ADDED_NEW": 176,
+    "MERGED_INTERNAL": 17,
+    "MERGED_EXISTING_PAST_EXAM": 5,
+    "RELOCATED_MERGED_PAST_EXAM": 34,
+    "ADDED_NEW_PAST_EXAM": 6
+  },
+  "bankBefore": 3347,
+  "bankAfter": 3525,
+  "practiceTotal": 2757,
+  "pastExamsTotal": 768,
+  "final1PrimaryCount": 799,
+  "chapterCounts": {
+    "1": 664,
+    "2": 492,
+    "3": 541,
+    "4": 116,
+    "5": 472,
+    "6": 218,
+    "7": 202,
+    "8": 52,
+    "101": 58,
+    "102": 26,
+    "103": 135,
+    "104": 52,
+    "105": 32,
+    "106": 32,
+    "107": 1,
+    "108": 0,
+    "201": 42,
+    "202": 14,
+    "203": 22,
+    "204": 0,
+    "205": 41,
+    "206": 11,
+    "207": 32,
+    "208": 5,
+    "209": 10,
+    "301": 255
+  },
+  "ch301SubjectCounts": {
+    "anatomy": 20,
+    "histology": 12,
+    "physiology": 36,
+    "biochem": 2,
+    "pathology": 170,
+    "pharma": 8,
+    "microbiology": 6,
+    "parasitology": 1
+  },
+  "records": [
+    {
+      "key": "Anatomy & Embryology|S1|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0052",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 8,
+      "upgraded": false,
+      "page": 4
+    },
+    {
+      "key": "Anatomy & Embryology|S1|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9101",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 6,
+      "page": 4
+    },
+    {
+      "key": "Anatomy & Embryology|S1|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9102",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 6,
+      "page": 4
+    },
+    {
+      "key": "Anatomy & Embryology|S1|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9103",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 6,
+      "page": 4
+    },
+    {
+      "key": "Anatomy & Embryology|S1|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9104",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 6,
+      "page": 4
+    },
+    {
+      "key": "Anatomy & Embryology|S1|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9105",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 6,
+      "page": 5
+    },
+    {
+      "key": "Anatomy & Embryology|S1|Q7",
+      "action": "MERGED_INTERNAL",
+      "target": "Anatomy & Embryology|S1|Q2",
+      "page": 5
+    },
+    {
+      "key": "Anatomy & Embryology|S2|Q1",
+      "action": "MERGED_EXISTING_PAST_EXAM",
+      "target": "MUG3-CH201-ANAT-0008",
+      "dropped": [
+        "MUG3-CH1-ANAT-0056"
+      ],
+      "ch": 301,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 5
+    },
+    {
+      "key": "Anatomy & Embryology|S2|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0057",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "upgraded": false,
+      "page": 5
+    },
+    {
+      "key": "Anatomy & Embryology|S2|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9106",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 5
+    },
+    {
+      "key": "Anatomy & Embryology|S2|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9107",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 6
+    },
+    {
+      "key": "Anatomy & Embryology|S2|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9108",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 6
+    },
+    {
+      "key": "Anatomy & Embryology|S2|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9109",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 6
+    },
+    {
+      "key": "Anatomy & Embryology|S2|Q7",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0063",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "upgraded": false,
+      "page": 6
+    },
+    {
+      "key": "Anatomy & Embryology|S2|Q8",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9110",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 6
+    },
+    {
+      "key": "Anatomy & Embryology|S2|Q9",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9111",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 6
+    },
+    {
+      "key": "Anatomy & Embryology|S3|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9112",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 7
+    },
+    {
+      "key": "Anatomy & Embryology|S3|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9113",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 7
+    },
+    {
+      "key": "Anatomy & Embryology|S3|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9114",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 7
+    },
+    {
+      "key": "Anatomy & Embryology|S3|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0066",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "upgraded": true,
+      "page": 7
+    },
+    {
+      "key": "Anatomy & Embryology|S3|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9115",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 7
+    },
+    {
+      "key": "Anatomy & Embryology|S3|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9116",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 8
+    },
+    {
+      "key": "Anatomy & Embryology|S3|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9117",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "page": 8
+    },
+    {
+      "key": "Anatomy & Embryology|S4|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0067",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 8,
+      "upgraded": false,
+      "page": 8
+    },
+    {
+      "key": "Anatomy & Embryology|S4|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0067",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 8,
+      "upgraded": true,
+      "page": 8
+    },
+    {
+      "key": "Anatomy & Embryology|S4|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9118",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 8,
+      "page": 9
+    },
+    {
+      "key": "Anatomy & Embryology|S4|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9119",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 8,
+      "page": 9
+    },
+    {
+      "key": "Anatomy & Embryology|S5|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0068",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "upgraded": false,
+      "page": 10
+    },
+    {
+      "key": "Anatomy & Embryology|S5|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9120",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "page": 10
+    },
+    {
+      "key": "Anatomy & Embryology|S5|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0523",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "upgraded": false,
+      "page": 10
+    },
+    {
+      "key": "Anatomy & Embryology|S5|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0524",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "upgraded": false,
+      "page": 10
+    },
+    {
+      "key": "Anatomy & Embryology|S5|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9121",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "page": 10
+    },
+    {
+      "key": "Anatomy & Embryology|S5|Q6",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0072",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "upgraded": false,
+      "page": 11
+    },
+    {
+      "key": "Anatomy & Embryology|S5|Q7",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0660",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "upgraded": true,
+      "page": 11
+    },
+    {
+      "key": "Anatomy & Embryology|S5|Q8",
+      "action": "MERGED_INTERNAL",
+      "target": "Anatomy & Embryology|S6|Q1",
+      "page": 11
+    },
+    {
+      "key": "Anatomy & Embryology|S6|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0484",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 7,
+      "upgraded": false,
+      "page": 11
+    },
+    {
+      "key": "Anatomy & Embryology|S6|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9122",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "page": 11
+    },
+    {
+      "key": "Anatomy & Embryology|S6|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9123",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "page": 12
+    },
+    {
+      "key": "Anatomy & Embryology|S6|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0084",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "upgraded": false,
+      "page": 12
+    },
+    {
+      "key": "Anatomy & Embryology|S6|Q5",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0086",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "upgraded": true,
+      "page": 13
+    },
+    {
+      "key": "Anatomy & Embryology|S6|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9124",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 9,
+      "page": 13
+    },
+    {
+      "key": "Anatomy & Embryology|S7|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0088",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 10,
+      "upgraded": false,
+      "page": 13
+    },
+    {
+      "key": "Anatomy & Embryology|S7|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0091",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 10,
+      "upgraded": true,
+      "page": 13
+    },
+    {
+      "key": "Anatomy & Embryology|S7|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9125",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 10,
+      "page": 14
+    },
+    {
+      "key": "Anatomy & Embryology|S7|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9126",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 10,
+      "page": 14
+    },
+    {
+      "key": "Anatomy & Embryology|S7|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9127",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 10,
+      "page": 14
+    },
+    {
+      "key": "Anatomy & Embryology|S7|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9128",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 10,
+      "page": 14
+    },
+    {
+      "key": "Anatomy & Embryology|S8|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9129",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 11,
+      "page": 15
+    },
+    {
+      "key": "Anatomy & Embryology|S8|Q2",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH1-ANAT-7001",
+      "fromCh": 1,
+      "ch": 301,
+      "subj": "anatomy",
+      "lec": 11,
+      "page": 15
+    },
+    {
+      "key": "Anatomy & Embryology|S8|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0098",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 10,
+      "upgraded": false,
+      "page": 15
+    },
+    {
+      "key": "Anatomy & Embryology|S8|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9130",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 10,
+      "page": 15
+    },
+    {
+      "key": "Anatomy & Embryology|S8|Q5",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0101",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 10,
+      "upgraded": true,
+      "page": 16
+    },
+    {
+      "key": "Anatomy & Embryology|S8|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9131",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 11,
+      "page": 16
+    },
+    {
+      "key": "Anatomy & Embryology|S8|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9132",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 11,
+      "page": 16
+    },
+    {
+      "key": "Anatomy & Embryology|S8|Q8",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0111",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 11,
+      "upgraded": false,
+      "page": 16
+    },
+    {
+      "key": "Anatomy & Embryology|S8|Q9",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9133",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 11,
+      "page": 16
+    },
+    {
+      "key": "Anatomy & Embryology|S8|Q10",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9134",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 11,
+      "page": 16
+    },
+    {
+      "key": "Anatomy & Embryology|S9|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9135",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 12,
+      "page": 17
+    },
+    {
+      "key": "Anatomy & Embryology|S9|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9136",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 12,
+      "page": 17
+    },
+    {
+      "key": "Anatomy & Embryology|S9|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9137",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 12,
+      "page": 17
+    },
+    {
+      "key": "Anatomy & Embryology|S9|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9138",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 12,
+      "page": 17
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-7020",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "upgraded": false,
+      "page": 17
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0129",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "upgraded": false,
+      "page": 17
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0136",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "upgraded": false,
+      "page": 18
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9139",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "page": 18
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q5",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0149",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "upgraded": false,
+      "page": 18
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q6",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0153",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "upgraded": true,
+      "page": 18
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q7",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH1-ANAT-0154",
+      "fromCh": 1,
+      "ch": 301,
+      "subj": "anatomy",
+      "lec": 13,
+      "page": 18
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q8",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0158",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "upgraded": false,
+      "page": 19
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q9",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0511",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "upgraded": false,
+      "page": 19
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q10",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0165",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "upgraded": true,
+      "page": 19
+    },
+    {
+      "key": "Anatomy & Embryology|S10|Q11",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9140",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "page": 19
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0168",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 14,
+      "upgraded": true,
+      "page": 19
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9141",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 14,
+      "page": 19
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0174",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 14,
+      "upgraded": true,
+      "page": 20
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9142",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 15,
+      "page": 20
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q5",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-7087",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 14,
+      "upgraded": true,
+      "page": 20
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9143",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 14,
+      "page": 20
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9144",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 15,
+      "page": 21
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q8",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9145",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 15,
+      "page": 21
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q9",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9146",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 14,
+      "page": 21
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q10",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9147",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 14,
+      "page": 22
+    },
+    {
+      "key": "Anatomy & Embryology|S11|Q11",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH1-ANAT-9148",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 14,
+      "page": 22
+    },
+    {
+      "key": "Anatomy & Embryology|S12|Q1",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH1-ANAT-0106",
+      "fromCh": 1,
+      "ch": 301,
+      "subj": "anatomy",
+      "lec": 11,
+      "page": 22
+    },
+    {
+      "key": "Anatomy & Embryology|S12|Q2",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH1-ANAT-7002",
+      "fromCh": 1,
+      "ch": 301,
+      "subj": "anatomy",
+      "lec": 13,
+      "page": 22
+    },
+    {
+      "key": "Anatomy & Embryology|S12|Q3",
+      "action": "MERGED_EXISTING_PAST_EXAM",
+      "target": "MUG3-CH301-ANAT-0004",
+      "dropped": [
+        "MUG3-CH1-ANAT-0883"
+      ],
+      "ch": 301,
+      "subj": "anatomy",
+      "lec": 9,
+      "page": 22
+    },
+    {
+      "key": "Anatomy & Embryology|S12|Q4",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH1-ANAT-7003",
+      "fromCh": 1,
+      "ch": 301,
+      "subj": "anatomy",
+      "lec": 10,
+      "page": 23
+    },
+    {
+      "key": "Anatomy & Embryology|S12|Q5",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH1-ANAT-7004",
+      "fromCh": 1,
+      "ch": 301,
+      "subj": "anatomy",
+      "lec": 13,
+      "page": 23
+    },
+    {
+      "key": "Anatomy & Embryology|S12|Q6",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH1-ANAT-0162",
+      "ch": 1,
+      "subj": "anatomy",
+      "lec": 13,
+      "upgraded": false,
+      "page": 23
+    },
+    {
+      "key": "Histology|S1|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9148",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 6,
+      "page": 25
+    },
+    {
+      "key": "Histology|S1|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0453",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 6,
+      "upgraded": false,
+      "page": 25
+    },
+    {
+      "key": "Histology|S1|Q3",
+      "action": "MERGED_INTERNAL",
+      "target": "Histology|S1|Q13",
+      "page": 25
+    },
+    {
+      "key": "Histology|S1|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0296",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 6,
+      "upgraded": true,
+      "page": 25
+    },
+    {
+      "key": "Histology|S1|Q5",
+      "action": "MERGED_INTERNAL",
+      "target": "Histology|S1|Q14",
+      "page": 26
+    },
+    {
+      "key": "Histology|S1|Q6",
+      "action": "MERGED_INTERNAL",
+      "target": "Histology|S1|Q14",
+      "page": 26
+    },
+    {
+      "key": "Histology|S1|Q7",
+      "action": "MERGED_INTERNAL",
+      "target": "Histology|S1|Q15",
+      "page": 26
+    },
+    {
+      "key": "Histology|S1|Q8",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0029",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 6,
+      "upgraded": true,
+      "page": 26
+    },
+    {
+      "key": "Histology|S1|Q9",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9149",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 6,
+      "page": 26
+    },
+    {
+      "key": "Histology|S1|Q10",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9150",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 6,
+      "page": 26
+    },
+    {
+      "key": "Histology|S1|Q11",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0037",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 6,
+      "upgraded": true,
+      "page": 27
+    },
+    {
+      "key": "Histology|S1|Q12",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9151",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 6,
+      "page": 27
+    },
+    {
+      "key": "Histology|S1|Q13",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0036",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 6,
+      "upgraded": true,
+      "page": 27
+    },
+    {
+      "key": "Histology|S1|Q14",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0465",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 6,
+      "upgraded": false,
+      "page": 27
+    },
+    {
+      "key": "Histology|S1|Q15",
+      "action": "ADDED_NEW_PAST_EXAM",
+      "target": "MUG3-CH301-HIST-9152",
+      "ch": 301,
+      "subj": "histology",
+      "lec": 6,
+      "page": 27
+    },
+    {
+      "key": "Histology|S2|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9153",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 7,
+      "page": 28
+    },
+    {
+      "key": "Histology|S2|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9154",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 7,
+      "page": 28
+    },
+    {
+      "key": "Histology|S2|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9155",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 7,
+      "page": 28
+    },
+    {
+      "key": "Histology|S2|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0058",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 7,
+      "upgraded": false,
+      "page": 28
+    },
+    {
+      "key": "Histology|S2|Q5",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0356",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 7,
+      "upgraded": false,
+      "page": 28
+    },
+    {
+      "key": "Histology|S2|Q6",
+      "action": "MERGED_INTERNAL",
+      "target": "Histology|S2|Q3",
+      "page": 28
+    },
+    {
+      "key": "Histology|S3|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9156",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 7,
+      "page": 29
+    },
+    {
+      "key": "Histology|S3|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9157",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 7,
+      "page": 29
+    },
+    {
+      "key": "Histology|S4|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9158",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 8,
+      "page": 29
+    },
+    {
+      "key": "Histology|S4|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9159",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 8,
+      "page": 29
+    },
+    {
+      "key": "Histology|S4|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0478",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 8,
+      "upgraded": true,
+      "page": 30
+    },
+    {
+      "key": "Histology|S4|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0318",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 8,
+      "upgraded": false,
+      "page": 30
+    },
+    {
+      "key": "Histology|S4|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9160",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 8,
+      "page": 30
+    },
+    {
+      "key": "Histology|S4|Q6",
+      "action": "MERGED_INTERNAL",
+      "target": "Histology|S4|Q1",
+      "page": 30
+    },
+    {
+      "key": "Histology|S4|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9161",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 8,
+      "page": 30
+    },
+    {
+      "key": "Histology|S5|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9162",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 9,
+      "page": 31
+    },
+    {
+      "key": "Histology|S5|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0091",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 9,
+      "upgraded": false,
+      "page": 31
+    },
+    {
+      "key": "Histology|S6|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9163",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 9,
+      "page": 31
+    },
+    {
+      "key": "Histology|S6|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-0094",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 9,
+      "upgraded": false,
+      "page": 31
+    },
+    {
+      "key": "Histology|S6|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH2-HIST-9084",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 9,
+      "upgraded": true,
+      "page": 31
+    },
+    {
+      "key": "Histology|S6|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9164",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 10,
+      "page": 31
+    },
+    {
+      "key": "Histology|S6|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9165",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 10,
+      "page": 32
+    },
+    {
+      "key": "Histology|S6|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9166",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 10,
+      "page": 32
+    },
+    {
+      "key": "Histology|S7|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9167",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 11,
+      "page": 32
+    },
+    {
+      "key": "Histology|S7|Q2",
+      "action": "MERGED_INTERNAL",
+      "target": "Histology|S7|Q4",
+      "page": 32
+    },
+    {
+      "key": "Histology|S7|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9168",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 11,
+      "page": 33
+    },
+    {
+      "key": "Histology|S7|Q4",
+      "action": "ADDED_NEW_PAST_EXAM",
+      "target": "MUG3-CH301-HIST-9169",
+      "ch": 301,
+      "subj": "histology",
+      "lec": 11,
+      "page": 33
+    },
+    {
+      "key": "Histology|S8|Q1",
+      "action": "MERGED_INTERNAL",
+      "target": "Histology|S9|Q1",
+      "page": 33
+    },
+    {
+      "key": "Histology|S8|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH2-HIST-9170",
+      "ch": 2,
+      "subj": "histology",
+      "lec": 10,
+      "page": 33
+    },
+    {
+      "key": "Histology|S9|Q1",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH2-HIST-9007",
+      "fromCh": 2,
+      "ch": 301,
+      "subj": "histology",
+      "lec": 10,
+      "page": 34
+    },
+    {
+      "key": "Histology|S9|Q2",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH2-HIST-9076",
+      "fromCh": 2,
+      "ch": 301,
+      "subj": "histology",
+      "lec": 6,
+      "page": 34
+    },
+    {
+      "key": "Histology|S9|Q3",
+      "action": "MERGED_EXISTING_PAST_EXAM",
+      "target": "MUG3-CH205-PATH-0123",
+      "dropped": [],
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 10,
+      "page": 34
+    },
+    {
+      "key": "Physiology|S1|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9192",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 36
+    },
+    {
+      "key": "Physiology|S1|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9193",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 36
+    },
+    {
+      "key": "Physiology|S1|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9194",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 36
+    },
+    {
+      "key": "Physiology|S1|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0169",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 11,
+      "upgraded": true,
+      "page": 36
+    },
+    {
+      "key": "Physiology|S1|Q5",
+      "action": "ADDED_NEW_PAST_EXAM",
+      "target": "MUG3-CH301-PHYS-9195",
+      "ch": 301,
+      "subj": "physiology",
+      "lec": 11,
+      "page": 36
+    },
+    {
+      "key": "Physiology|S1|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9196",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 37
+    },
+    {
+      "key": "Physiology|S1|Q7",
+      "action": "MERGED_INTERNAL",
+      "target": "Physiology|S1|Q4",
+      "page": 37
+    },
+    {
+      "key": "Physiology|S1|Q8",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9197",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 11,
+      "page": 37
+    },
+    {
+      "key": "Physiology|S1|Q9",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0173",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 11,
+      "upgraded": true,
+      "page": 37
+    },
+    {
+      "key": "Physiology|S1|Q10",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9198",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 11,
+      "page": 37
+    },
+    {
+      "key": "Physiology|S2|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9199",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 37
+    },
+    {
+      "key": "Physiology|S2|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0180",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 10,
+      "upgraded": false,
+      "page": 37
+    },
+    {
+      "key": "Physiology|S2|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9200",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 37
+    },
+    {
+      "key": "Physiology|S2|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9201",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 38
+    },
+    {
+      "key": "Physiology|S2|Q5",
+      "action": "MERGED_INTERNAL",
+      "target": "Physiology|S2|Q7",
+      "page": 38
+    },
+    {
+      "key": "Physiology|S2|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9202",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 38
+    },
+    {
+      "key": "Physiology|S2|Q7",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH3-PHYS-0183",
+      "fromCh": 3,
+      "ch": 301,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 38
+    },
+    {
+      "key": "Physiology|S3|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9203",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 11,
+      "page": 39
+    },
+    {
+      "key": "Physiology|S3|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9204",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 11,
+      "page": 39
+    },
+    {
+      "key": "Physiology|S3|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9205",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 11,
+      "page": 39
+    },
+    {
+      "key": "Physiology|S3|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0184",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 11,
+      "upgraded": true,
+      "page": 39
+    },
+    {
+      "key": "Physiology|S4|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9206",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 14,
+      "page": 39
+    },
+    {
+      "key": "Physiology|S4|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9207",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 12,
+      "page": 39
+    },
+    {
+      "key": "Physiology|S4|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9208",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 12,
+      "page": 39
+    },
+    {
+      "key": "Physiology|S4|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9209",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 13,
+      "page": 40
+    },
+    {
+      "key": "Physiology|S4|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9210",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 12,
+      "page": 40
+    },
+    {
+      "key": "Physiology|S4|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9211",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 14,
+      "page": 40
+    },
+    {
+      "key": "Physiology|S4|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9212",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 13,
+      "page": 40
+    },
+    {
+      "key": "Physiology|S4|Q8",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0214",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 13,
+      "upgraded": false,
+      "page": 40
+    },
+    {
+      "key": "Physiology|S4|Q9",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0216",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 13,
+      "upgraded": false,
+      "page": 40
+    },
+    {
+      "key": "Physiology|S4|Q10",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9213",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 12,
+      "page": 40
+    },
+    {
+      "key": "Physiology|S4|Q11",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9214",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 14,
+      "page": 40
+    },
+    {
+      "key": "Physiology|S4|Q12",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9215",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 13,
+      "page": 41
+    },
+    {
+      "key": "Physiology|S4|Q13",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0233",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 13,
+      "upgraded": true,
+      "page": 41
+    },
+    {
+      "key": "Physiology|S5|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9216",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 12,
+      "page": 41
+    },
+    {
+      "key": "Physiology|S5|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0227",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 14,
+      "upgraded": false,
+      "page": 41
+    },
+    {
+      "key": "Physiology|S5|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9217",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 17,
+      "page": 41
+    },
+    {
+      "key": "Physiology|S5|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9218",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 17,
+      "page": 41
+    },
+    {
+      "key": "Physiology|S5|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9219",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 14,
+      "page": 42
+    },
+    {
+      "key": "Physiology|S5|Q6",
+      "action": "MERGED_INTERNAL",
+      "target": "Physiology|S4|Q1",
+      "page": 42
+    },
+    {
+      "key": "Physiology|S5|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9220",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 17,
+      "page": 42
+    },
+    {
+      "key": "Physiology|S5|Q8",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9221",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 17,
+      "page": 42
+    },
+    {
+      "key": "Physiology|S5|Q9",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9222",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 14,
+      "page": 42
+    },
+    {
+      "key": "Physiology|S6|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9223",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 15,
+      "page": 42
+    },
+    {
+      "key": "Physiology|S6|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0249",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 15,
+      "upgraded": false,
+      "page": 42
+    },
+    {
+      "key": "Physiology|S6|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-7021",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 15,
+      "upgraded": true,
+      "page": 43
+    },
+    {
+      "key": "Physiology|S6|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0257",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 15,
+      "upgraded": false,
+      "page": 43
+    },
+    {
+      "key": "Physiology|S6|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9224",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 15,
+      "page": 43
+    },
+    {
+      "key": "Physiology|S7|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9225",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 16,
+      "page": 43
+    },
+    {
+      "key": "Physiology|S7|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9226",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 16,
+      "page": 43
+    },
+    {
+      "key": "Physiology|S7|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9227",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 16,
+      "page": 43
+    },
+    {
+      "key": "Physiology|S7|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH3-PHYS-0276",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 16,
+      "upgraded": false,
+      "page": 43
+    },
+    {
+      "key": "Physiology|S7|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH3-PHYS-9228",
+      "ch": 3,
+      "subj": "physiology",
+      "lec": 16,
+      "page": 44
+    },
+    {
+      "key": "Physiology|S7|Q6",
+      "action": "MERGED_INTERNAL",
+      "target": "Pharmacology|S4|Q2",
+      "page": 44
+    },
+    {
+      "key": "Physiology|S8|Q1",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH3-PHYS-7001",
+      "fromCh": 3,
+      "ch": 301,
+      "subj": "physiology",
+      "lec": 13,
+      "page": 44
+    },
+    {
+      "key": "Physiology|S8|Q2",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH3-PHYS-0188",
+      "fromCh": 3,
+      "ch": 301,
+      "subj": "physiology",
+      "lec": 11,
+      "page": 44
+    },
+    {
+      "key": "Physiology|S8|Q3",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH3-PHYS-7005",
+      "fromCh": 3,
+      "ch": 301,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 44
+    },
+    {
+      "key": "Physiology|S8|Q4",
+      "action": "MERGED_EXISTING_PAST_EXAM",
+      "target": "MUG3-CH301-PHYS-0102",
+      "dropped": [
+        "MUG3-CH3-PHYS-7006"
+      ],
+      "ch": 301,
+      "subj": "physiology",
+      "lec": 13,
+      "page": 44
+    },
+    {
+      "key": "Physiology|S8|Q5",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH3-PHYS-7004",
+      "fromCh": 3,
+      "ch": 301,
+      "subj": "physiology",
+      "lec": 10,
+      "page": 45
+    },
+    {
+      "key": "Physiology|S8|Q6",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH3-PHYS-7007",
+      "fromCh": 3,
+      "ch": 301,
+      "subj": "physiology",
+      "lec": 16,
+      "page": 45
+    },
+    {
+      "key": "Physiology|S8|Q7",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH3-PHYS-7008",
+      "fromCh": 3,
+      "ch": 301,
+      "subj": "physiology",
+      "lec": 16,
+      "page": 45
+    },
+    {
+      "key": "Physiology|S8|Q8",
+      "action": "MERGED_INTERNAL",
+      "target": "Physiology|S4|Q4",
+      "page": 45
+    },
+    {
+      "key": "Pathology|S1|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9348",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "page": 47
+    },
+    {
+      "key": "Pathology|S1|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9349",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "page": 47
+    },
+    {
+      "key": "Pathology|S1|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9350",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "page": 47
+    },
+    {
+      "key": "Pathology|S1|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9351",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "page": 47
+    },
+    {
+      "key": "Pathology|S1|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9352",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 9,
+      "page": 47
+    },
+    {
+      "key": "Pathology|S1|Q6",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9010",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "upgraded": false,
+      "page": 48
+    },
+    {
+      "key": "Pathology|S1|Q7",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9014",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "upgraded": false,
+      "page": 48
+    },
+    {
+      "key": "Pathology|S1|Q8",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9016",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "upgraded": true,
+      "page": 48
+    },
+    {
+      "key": "Pathology|S1|Q9",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9021",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "upgraded": true,
+      "page": 48
+    },
+    {
+      "key": "Pathology|S1|Q10",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9023",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "upgraded": true,
+      "page": 48
+    },
+    {
+      "key": "Pathology|S2|Q1",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9026",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 8,
+      "page": 49
+    },
+    {
+      "key": "Pathology|S2|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9353",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 8,
+      "page": 49
+    },
+    {
+      "key": "Pathology|S2|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9032",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 8,
+      "upgraded": true,
+      "page": 49
+    },
+    {
+      "key": "Pathology|S2|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9354",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 8,
+      "page": 49
+    },
+    {
+      "key": "Pathology|S2|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9355",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 8,
+      "page": 50
+    },
+    {
+      "key": "Pathology|S2|Q6",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9025",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 8,
+      "upgraded": false,
+      "page": 50
+    },
+    {
+      "key": "Pathology|S2|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9356",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 8,
+      "page": 50
+    },
+    {
+      "key": "Pathology|S3|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9136",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 15,
+      "upgraded": true,
+      "page": 50
+    },
+    {
+      "key": "Pathology|S3|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9357",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 15,
+      "page": 50
+    },
+    {
+      "key": "Pathology|S3|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9358",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 15,
+      "page": 50
+    },
+    {
+      "key": "Pathology|S3|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9359",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 15,
+      "page": 51
+    },
+    {
+      "key": "Pathology|S3|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9360",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 15,
+      "page": 51
+    },
+    {
+      "key": "Pathology|S3|Q6",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9037",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 15,
+      "upgraded": false,
+      "page": 51
+    },
+    {
+      "key": "Pathology|S3|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9361",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 15,
+      "page": 51
+    },
+    {
+      "key": "Pathology|S4|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9362",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 10,
+      "page": 52
+    },
+    {
+      "key": "Pathology|S4|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9363",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 10,
+      "page": 52
+    },
+    {
+      "key": "Pathology|S4|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9364",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 10,
+      "page": 52
+    },
+    {
+      "key": "Pathology|S4|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9365",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 10,
+      "page": 52
+    },
+    {
+      "key": "Pathology|S4|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9366",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 10,
+      "page": 52
+    },
+    {
+      "key": "Pathology|S5|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9050",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 11,
+      "upgraded": false,
+      "page": 53
+    },
+    {
+      "key": "Pathology|S5|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9129",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 11,
+      "upgraded": false,
+      "page": 53
+    },
+    {
+      "key": "Pathology|S5|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9367",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 11,
+      "page": 53
+    },
+    {
+      "key": "Pathology|S5|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9131",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 11,
+      "upgraded": true,
+      "page": 53
+    },
+    {
+      "key": "Pathology|S5|Q5",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9058",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 11,
+      "upgraded": true,
+      "page": 53
+    },
+    {
+      "key": "Pathology|S5|Q6",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9048",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 11,
+      "upgraded": false,
+      "page": 54
+    },
+    {
+      "key": "Pathology|S5|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9368",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 11,
+      "page": 54
+    },
+    {
+      "key": "Pathology|S6|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9299",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 12,
+      "upgraded": true,
+      "page": 54
+    },
+    {
+      "key": "Pathology|S6|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9369",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 12,
+      "page": 54
+    },
+    {
+      "key": "Pathology|S6|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9370",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 12,
+      "page": 54
+    },
+    {
+      "key": "Pathology|S7|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9074",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 13,
+      "upgraded": false,
+      "page": 55
+    },
+    {
+      "key": "Pathology|S7|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9371",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 13,
+      "page": 55
+    },
+    {
+      "key": "Pathology|S7|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9372",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 13,
+      "page": 55
+    },
+    {
+      "key": "Pathology|S7|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9085",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 13,
+      "upgraded": true,
+      "page": 55
+    },
+    {
+      "key": "Pathology|S7|Q5",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9046",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 13,
+      "upgraded": true,
+      "page": 55
+    },
+    {
+      "key": "Pathology|S7|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9373",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 13,
+      "page": 56
+    },
+    {
+      "key": "Pathology|S7|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9374",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 13,
+      "page": 56
+    },
+    {
+      "key": "Pathology|S7|Q8",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9020",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "upgraded": false,
+      "page": 56
+    },
+    {
+      "key": "Pathology|S8|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9375",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 56
+    },
+    {
+      "key": "Pathology|S8|Q2",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9008",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 56
+    },
+    {
+      "key": "Pathology|S8|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9376",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 57
+    },
+    {
+      "key": "Pathology|S8|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9301",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 14,
+      "upgraded": true,
+      "page": 57
+    },
+    {
+      "key": "Pathology|S8|Q5",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9134",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 14,
+      "upgraded": true,
+      "page": 57
+    },
+    {
+      "key": "Pathology|S8|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9377",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 57
+    },
+    {
+      "key": "Pathology|S8|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9378",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 57
+    },
+    {
+      "key": "Pathology|S8|Q8",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH5-PATH-9137",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 14,
+      "upgraded": true,
+      "page": 57
+    },
+    {
+      "key": "Pathology|S9|Q1",
+      "action": "ADDED_NEW_PAST_EXAM",
+      "target": "MUG3-CH301-PATH-9379",
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 58
+    },
+    {
+      "key": "Pathology|S9|Q2",
+      "action": "MERGED_EXISTING_PAST_EXAM",
+      "target": "MUG3-CH301-PATH-0213",
+      "dropped": [
+        "MUG3-CH5-PATH-9003"
+      ],
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 58
+    },
+    {
+      "key": "Pathology|S9|Q3",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9004",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 13,
+      "page": 58
+    },
+    {
+      "key": "Pathology|S9|Q4",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9005",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 11,
+      "page": 58
+    },
+    {
+      "key": "Pathology|S9|Q5",
+      "action": "ADDED_NEW_PAST_EXAM",
+      "target": "MUG3-CH301-PATH-9380",
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 58
+    },
+    {
+      "key": "Pathology|S9|Q6",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9009",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 58
+    },
+    {
+      "key": "Pathology|S9|Q7",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9006",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 7,
+      "page": 59
+    },
+    {
+      "key": "Pathology|S9|Q8",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9007",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 11,
+      "page": 59
+    },
+    {
+      "key": "Pathology|S9|Q9",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH5-PATH-9381",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "page": 59
+    },
+    {
+      "key": "Pharmacology|S1|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9404",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 4,
+      "page": 61
+    },
+    {
+      "key": "Pharmacology|S1|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9405",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 4,
+      "page": 61
+    },
+    {
+      "key": "Pharmacology|S1|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH6-PHAR-7094",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 4,
+      "upgraded": true,
+      "page": 61
+    },
+    {
+      "key": "Pharmacology|S1|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9406",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 4,
+      "page": 61
+    },
+    {
+      "key": "Pharmacology|S1|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9407",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 4,
+      "page": 61
+    },
+    {
+      "key": "Pharmacology|S2|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9408",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 4,
+      "page": 62
+    },
+    {
+      "key": "Pharmacology|S2|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9409",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 4,
+      "page": 62
+    },
+    {
+      "key": "Pharmacology|S2|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9410",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 4,
+      "page": 62
+    },
+    {
+      "key": "Pharmacology|S3|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9411",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 5,
+      "page": 62
+    },
+    {
+      "key": "Pharmacology|S3|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9412",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 5,
+      "page": 62
+    },
+    {
+      "key": "Pharmacology|S3|Q3",
+      "action": "MERGED_INTERNAL",
+      "target": "Pharmacology|S3|Q4",
+      "page": 63
+    },
+    {
+      "key": "Pharmacology|S3|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH7-MICR-7006",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 2,
+      "upgraded": true,
+      "page": 63
+    },
+    {
+      "key": "Pharmacology|S4|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9413",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 63
+    },
+    {
+      "key": "Pharmacology|S4|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9414",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 63
+    },
+    {
+      "key": "Pharmacology|S4|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9415",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 63
+    },
+    {
+      "key": "Pharmacology|S4|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9416",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 63
+    },
+    {
+      "key": "Pharmacology|S4|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9417",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 64
+    },
+    {
+      "key": "Pharmacology|S4|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9418",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 64
+    },
+    {
+      "key": "Pharmacology|S5|Q1",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH6-PHAR-7003",
+      "fromCh": 6,
+      "ch": 301,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 64
+    },
+    {
+      "key": "Pharmacology|S5|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9419",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 64
+    },
+    {
+      "key": "Pharmacology|S5|Q3",
+      "action": "MERGED_INTERNAL",
+      "target": "Pharmacology|S4|Q5",
+      "page": 64
+    },
+    {
+      "key": "Pharmacology|S5|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9420",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 65
+    },
+    {
+      "key": "Pharmacology|S5|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9421",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 65
+    },
+    {
+      "key": "Pharmacology|S5|Q6",
+      "action": "ADDED_NEW_PAST_EXAM",
+      "target": "MUG3-CH301-PHAR-9422",
+      "ch": 301,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 65
+    },
+    {
+      "key": "Pharmacology|S5|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9423",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 65
+    },
+    {
+      "key": "Pharmacology|S6|Q1",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH6-PHAR-7002",
+      "fromCh": 6,
+      "ch": 301,
+      "subj": "pharma",
+      "lec": 4,
+      "page": 65
+    },
+    {
+      "key": "Pharmacology|S6|Q2",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH6-PHAR-7004",
+      "fromCh": 6,
+      "ch": 301,
+      "subj": "pharma",
+      "lec": 6,
+      "page": 65
+    },
+    {
+      "key": "Pharmacology|S6|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH6-PHAR-9424",
+      "ch": 6,
+      "subj": "pharma",
+      "lec": 4,
+      "page": 66
+    },
+    {
+      "key": "Microbiology|S1|Q1",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH7-MICR-9265",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 2,
+      "page": 68
+    },
+    {
+      "key": "Microbiology|S1|Q2",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH7-MICR-9266",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 2,
+      "page": 68
+    },
+    {
+      "key": "Microbiology|S1|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH7-MICR-7005",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 2,
+      "upgraded": true,
+      "page": 68
+    },
+    {
+      "key": "Microbiology|S1|Q4",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH7-MICR-0150",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 2,
+      "upgraded": true,
+      "page": 68
+    },
+    {
+      "key": "Microbiology|S1|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH7-MICR-9267",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 2,
+      "page": 69
+    },
+    {
+      "key": "Microbiology|S1|Q6",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH7-MICR-9268",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 2,
+      "page": 69
+    },
+    {
+      "key": "Microbiology|S1|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH7-MICR-9269",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 2,
+      "page": 69
+    },
+    {
+      "key": "Microbiology|S1|Q8",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH7-MICR-9270",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 2,
+      "page": 69
+    },
+    {
+      "key": "Microbiology|S2|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH7-MICR-7012",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 3,
+      "upgraded": true,
+      "page": 70
+    },
+    {
+      "key": "Microbiology|S2|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH7-MICR-7014",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 3,
+      "upgraded": true,
+      "page": 70
+    },
+    {
+      "key": "Microbiology|S2|Q3",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH7-MICR-9271",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 3,
+      "page": 70
+    },
+    {
+      "key": "Microbiology|S2|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH7-MICR-9272",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 3,
+      "page": 70
+    },
+    {
+      "key": "Microbiology|S2|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH7-MICR-9273",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 3,
+      "page": 70
+    },
+    {
+      "key": "Microbiology|S2|Q6",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH7-MICR-7095",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 3,
+      "upgraded": true,
+      "page": 71
+    },
+    {
+      "key": "Microbiology|S2|Q7",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH7-MICR-9274",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 3,
+      "page": 71
+    },
+    {
+      "key": "Microbiology|S3|Q1",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH8-PARA-7001",
+      "fromCh": 8,
+      "ch": 301,
+      "subj": "parasitology",
+      "lec": 2,
+      "page": 71
+    },
+    {
+      "key": "Parasitology|S1|Q1",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH8-PARA-7024",
+      "ch": 8,
+      "subj": "parasitology",
+      "lec": 2,
+      "upgraded": true,
+      "page": 73
+    },
+    {
+      "key": "Parasitology|S1|Q2",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH8-PARA-7003",
+      "ch": 8,
+      "subj": "parasitology",
+      "lec": 2,
+      "upgraded": true,
+      "page": 73
+    },
+    {
+      "key": "Parasitology|S1|Q3",
+      "action": "MERGED_EXISTING",
+      "target": "MUG3-CH8-PARA-7004",
+      "ch": 8,
+      "subj": "parasitology",
+      "lec": 2,
+      "upgraded": true,
+      "page": 73
+    },
+    {
+      "key": "Parasitology|S1|Q4",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH8-PARA-9210",
+      "ch": 8,
+      "subj": "parasitology",
+      "lec": 2,
+      "page": 73
+    },
+    {
+      "key": "Parasitology|S1|Q5",
+      "action": "ADDED_NEW",
+      "target": "MUG3-CH8-PARA-9211",
+      "ch": 8,
+      "subj": "parasitology",
+      "lec": 2,
+      "page": 73
+    },
+    {
+      "key": "Integrated Cases|S1|C1",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9287",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 13,
+      "page": 75
+    },
+    {
+      "key": "Integrated Cases|S1|C2",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9288",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 10,
+      "page": 75
+    },
+    {
+      "key": "Integrated Cases|S1|C3",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9289",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 11,
+      "page": 76
+    },
+    {
+      "key": "Integrated Cases|S1|C4",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9290",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 76
+    },
+    {
+      "key": "Integrated Cases|S1|C5",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9291",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 7,
+      "page": 76
+    },
+    {
+      "key": "Integrated Cases|S1|C6",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9292",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 14,
+      "page": 76
+    },
+    {
+      "key": "Integrated Cases|S1|C7",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH3-PHYS-7093",
+      "fromCh": 3,
+      "ch": 301,
+      "subj": "physiology",
+      "lec": 13,
+      "page": 77
+    },
+    {
+      "key": "Integrated Cases|S1|C8",
+      "action": "RELOCATED_MERGED_PAST_EXAM",
+      "target": "MUG3-CH5-PATH-9293",
+      "fromCh": 5,
+      "ch": 301,
+      "subj": "pathology",
+      "lec": 11,
+      "page": 77
+    },
+    {
+      "key": "Integrated Cases|S1|C9",
+      "action": "ADDED_NEW_CASE",
+      "target": "MUG3-CH5-PATH-9382",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 5,
+      "page": 77
+    },
+    {
+      "key": "Integrated Cases|S1|C10",
+      "action": "ADDED_NEW_CASE",
+      "target": "MUG3-CH5-PATH-9383",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 7,
+      "page": 78
+    },
+    {
+      "key": "Integrated Cases|S1|C11",
+      "action": "ADDED_NEW_CASE",
+      "target": "MUG3-CH5-PATH-9384",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 13,
+      "page": 79
+    },
+    {
+      "key": "Integrated Cases|S1|C12",
+      "action": "ADDED_NEW_CASE",
+      "target": "MUG3-CH5-PATH-9385",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 8,
+      "page": 80
+    },
+    {
+      "key": "Integrated Cases|S1|C13",
+      "action": "ADDED_NEW_CASE",
+      "target": "MUG3-CH5-PATH-9386",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 12,
+      "page": 81
+    },
+    {
+      "key": "Integrated Cases|S1|C14",
+      "action": "ADDED_NEW_CASE",
+      "target": "MUG3-CH5-PATH-9387",
+      "ch": 5,
+      "subj": "pathology",
+      "lec": 13,
+      "page": 82
+    },
+    {
+      "key": "Integrated Cases|S1|C15",
+      "action": "ADDED_NEW_CASE",
+      "target": "MUG3-CH7-MICR-9275",
+      "ch": 7,
+      "subj": "microbiology",
+      "lec": 2,
+      "page": 83
+    }
+  ]
+}

@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(3347);
+    expect(rawQuestions.length).toBe(3525);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -111,8 +111,8 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       0,
     );
 
-    expect(practiceCount).toBe(2619);
-    expect(pastCount).toBe(728);
+    expect(practiceCount).toBe(2757);
+    expect(pastCount).toBe(768);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
 
@@ -298,16 +298,16 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     }
   });
 
-  it('verifies December 2026 FINAL UROGENITAL 1 import (801 unique additions, zero duplicates, audited fixes)', () => {
+  it('verifies December 2026 FINAL UROGENITAL 1 import (799 primary after 2 merged into ch 301 twins, audited fixes)', () => {
     const imported = rawQuestions.filter((q) =>
       Array.isArray(q.sources) && q.sources.some((s: string) => s.startsWith('FINAL_UROGENITAL_1.pdf')),
     );
-    expect(imported.length).toBeGreaterThanOrEqual(801);
+    expect(imported.length).toBeGreaterThanOrEqual(799);
 
     const addedOnly = rawQuestions.filter((q) =>
       Array.isArray(q.sources) && q.sources[0]?.startsWith('FINAL_UROGENITAL_1.pdf'),
     );
-    expect(addedOnly.length).toBe(801);
+    expect(addedOnly.length).toBe(799);
 
     // Excluded out-of-scope urinary-bladder CIS recall with erroneous memo key
     expect(rawQuestions.some((q) => /CIS of urinary bladder EXCEPT/i.test(q.text))).toBe(false);
@@ -393,10 +393,15 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(vagContrast?.text).toMatch(/treatment/i);
     expect(vagContrast?.modelAnswer).toMatch(/fluconazole/i);
 
-    // Zero inline ' | ' pipes, zero raw float marks, zero memo/editorial leaks in added items
+    // Zero non-table inline ' | ' pipes, zero raw float marks, zero memo/editorial leaks in added items
     for (const q of addedOnly) {
       if (q.type === 'essay') {
-        expect(q.modelAnswer).not.toContain(' | ');
+        for (const line of String(q.modelAnswer).split(/\r?\n/)) {
+          const trimmed = line.trim();
+          if (trimmed.includes(' | ')) {
+            expect(trimmed.startsWith('|') && trimmed.endsWith('|'), `${q.id} inline pipe: ${trimmed}`).toBe(true);
+          }
+        }
         expect(q.explanation).not.toMatch(/^Key points \(/i);
       }
       expect(`${q.text} ${q.explanation}`).not.toMatch(/\bmemo\b|Original PDF uses|Stem completed|Dr\.\s*(?:Hegazy|Abdelhamid|Youssef)|PYQ recall/i);
@@ -413,6 +418,84 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(findQuestionById('MUG3-CH1-ANAT-0736')).toBeNull();
     expect(bank.chapters.find((c) => c.id === 4)!.subjects[0].questions.filter((q) => q.sources?.[0]?.startsWith('FINAL_UROGENITAL_1.pdf'))).toHaveLength(2);
     expect(bank.chapters.find((c) => c.id === 7)!.subjects[0].questions.filter((q) => q.sources?.[0]?.startsWith('FINAL_UROGENITAL_1.pdf') && q.lecture === 1)).toHaveLength(7);
+  });
+
+  it('verifies December 2026 UrogenitalEssay part 2 import (zero duplicates, all Past Exams in ch 301, 3-agent medical fixes)', () => {
+    const part2Touched = rawQuestions.filter((q) =>
+      Array.isArray(q.sources) && q.sources.some((s: string) => s.startsWith('UrogenitalEssay part 2.pdf')),
+    );
+    expect(part2Touched.length).toBeGreaterThanOrEqual(300);
+
+    const part2New = rawQuestions.filter((q) =>
+      Array.isArray(q.sources) && q.sources[0]?.startsWith('UrogenitalEssay part 2.pdf'),
+    );
+    expect(part2New.length).toBe(182);
+
+    // Every Past Exam-badged item from Part 2 MUST live in ch 301 (never practice ch 1-8 or CA MCQ chapters)
+    const ch301Ids = new Set(
+      bank.chapters.find((c) => c.id === 301)!.subjects.flatMap((s) => s.questions.map((q) => q.id)),
+    );
+    for (const q of part2Touched) {
+      const hasPart2PastExam = q.sources.some(
+        (s: string) => s.startsWith('UrogenitalEssay part 2.pdf') && /Past Exam/.test(s),
+      );
+      if (hasPart2PastExam) {
+        expect(ch301Ids.has(q.id), `${q.id} with Part 2 Past Exam badge must be in ch 301`).toBe(true);
+      }
+      const blob = JSON.stringify(q);
+      expect(blob, `${q.id} <br> leak`).not.toMatch(/<br\s*\/?>/i);
+      expect(blob, `${q.id} MedCortex leak`).not.toMatch(/MedCortex|Urogenital Part 2/i);
+      expect(blob, `${q.id} typography defect`).not.toMatch(/S- chromosomes|d- chromosomes|S- phase|tubulo- alveolar|glycogen- rich|high- grade|Hepatosplenomegal y|foul- smelling|Trussel\b|Trusselll/);
+      expect(blob, `${q.id} Cowdry B`).not.toMatch(/Cowdry type B/i);
+      expect(blob, `${q.id} metronidazole CI`).not.toMatch(/metronidazole is contraindicated/i);
+      expect(blob, `${q.id} ceftriaxone 250mg`).not.toMatch(/Ceftriaxone 250 mg/i);
+      expect(blob, `${q.id} invasive mole`).not.toMatch(/Does NOT metastasize/i);
+      expect(blob, `${q.id} Colles fascia lata`).not.toMatch(/laterally to the fascia lata/i);
+      if (q.type === 'essay') {
+        expect(q.explanation!.trim()).not.toBe(String(q.modelAnswer).trim());
+        for (const line of String(q.modelAnswer).split(/\r?\n/)) {
+          const trimmed = line.trim();
+          if (trimmed.includes(' | ')) {
+            expect(trimmed.startsWith('|') && trimmed.endsWith('|'), `${q.id} inline pipe`).toBe(true);
+          }
+        }
+      }
+    }
+
+    // Relocated ch 301 Past Exam cases (C1-C8) + merged twins absent from practice ch 1-8
+    for (const id of [
+      'MUG3-CH5-PATH-9287', 'MUG3-CH5-PATH-9288', 'MUG3-CH5-PATH-9289', 'MUG3-CH5-PATH-9290',
+      'MUG3-CH5-PATH-9291', 'MUG3-CH5-PATH-9292', 'MUG3-CH3-PHYS-7093', 'MUG3-CH5-PATH-9293',
+      'MUG3-CH8-PARA-7001', 'MUG3-CH6-PHAR-7002', 'MUG3-CH1-ANAT-7003',
+    ]) {
+      expect(findQuestionById(id)?.chapter.id, `${id} should be in ch 301`).toBe(301);
+    }
+    for (const dropped of ['MUG3-CH1-ANAT-0056', 'MUG3-CH1-ANAT-0883', 'MUG3-CH3-PHYS-7006', 'MUG3-CH5-PATH-9003']) {
+      expect(findQuestionById(dropped)).toBeNull();
+    }
+
+    // Key medical corrections verified across Part 2 new & relocated survivors
+    expect(findQuestionById('MUG3-CH3-PHYS-7093')?.question.subQuestions?.[0]?.modelAnswer).toMatch(/pseudodecidualization/i);
+    expect(findQuestionById('MUG3-CH5-PATH-9293')?.question.subQuestions?.[1]?.modelAnswer).not.toMatch(/stale fish/i);
+    expect(findQuestionById('MUG3-CH1-ANAT-7003')?.question.modelAnswer).toMatch(/ischiopubic rami/i);
+    expect(findQuestionById('MUG3-CH6-PHAR-7002')?.question.modelAnswer).toMatch(/NOT prostate cancer/i);
+    expect(findQuestionById('MUG3-CH8-PARA-7001')?.question.modelAnswer).toMatch(/500 mg PO BID × 7 days/i);
+    expect(findQuestionById('MUG3-CH7-MICR-7012')?.question.modelAnswer).toMatch(/36 0\/7–37 6\/7/);
+    expect(findQuestionById('MUG3-CH2-HIST-0296')?.question.modelAnswer).toMatch(/lactate/i);
+    expect(findQuestionById('MUG3-CH8-PARA-7003')?.question.modelAnswer).toMatch(/RAISING/);
+
+    // 7 new integrated cases (C9-C15) exist in practice with structured subQuestions
+    const newCases = part2New.filter((q) => q.type === 'case');
+    expect(newCases).toHaveLength(7);
+    for (const c of newCases) {
+      expect(c.subQuestions.length).toBeGreaterThanOrEqual(3);
+    }
+    expect(findQuestionById(newCases.find((c) => /Case 15/.test(c.text))!.id)?.chapter.id).toBe(7);
+
+    // Zero duplicate IDs and valid ch 301 parasitology addition
+    const ch301 = bank.chapters.find((c) => c.id === 301)!;
+    expect(ch301.subjects.reduce((sum, s) => sum + s.questions.length, 0)).toBe(255);
+    expect(ch301.subjects.find((s) => s.id === 'parasitology')!.questions).toHaveLength(1);
   });
 
   it('allows question retrieval by ID across the entire bank', () => {
