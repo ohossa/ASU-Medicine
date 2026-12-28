@@ -41,7 +41,7 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
 
     expect(chapterCounts[101]).toBe(58);  // Anatomy & Embryology
     expect(chapterCounts[102]).toBe(26);  // Histology (relocated bladder SCC MUG3-CH205-PATH-0058 to ch205)
-    expect(chapterCounts[103]).toBe(135); // Physiology (misplaced micro, BPH & parenteral testosterone AE relocated and duplicate merged)
+    expect(chapterCounts[103]).toBe(134); // Physiology (misplaced micro, BPH, parenteral testosterone AE & CA-2 Assessment 2 Leydig cell tumor PATH-0046 relocated)
     expect(chapterCounts[104]).toBe(52);  // Biochemistry
     expect(chapterCounts[105]).toBe(32);  // Pathology (drug injury recall moved to CA2 Clinical)
     expect(chapterCounts[106]).toBe(32);  // Pharmacology
@@ -49,7 +49,7 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     expect(chapterCounts[108]).toBe(0);   // Parasitology
 
     const totalCa1 = Object.values(chapterCounts).reduce((a, b) => a + b, 0);
-    expect(totalCa1).toBe(336); // Fully deduplicated CA-1 questions
+    expect(totalCa1).toBe(335); // Fully deduplicated CA-1 questions
   });
 
   const pdfAnchoredQuestions = ca1Chapters.flatMap((c) =>
@@ -112,7 +112,7 @@ describe('CA-1 Past Exams Intake & Quality Verification (Deduplicated)', () => {
     const ch207 = bank.chapters.find((c) => c.id === 207);
     expect(ch207).toBeDefined();
     const ch207Questions = ch207!.subjects.flatMap((s) => s.questions);
-    expect(ch207Questions.length).toBe(33);
+    expect(ch207Questions.length).toBe(34);
 
     // Verify all questions are MCQ with valid options and lectures 1-3
     for (const q of ch207Questions) {

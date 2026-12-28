@@ -1979,9 +1979,10 @@
               "type": "mcq",
               "lecture": 13,
               "sources": [
-                "Anatomy/anatomy MCQs 1.pdf-Q20"
+                "Anatomy/anatomy MCQs 1.pdf-Q20",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | 2020 | Q p.106, A p.107"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which nodes receive lymph from the part of the vagina below the hymen in the course description?",
               "explanation": "The distal region below the hymen is described as draining to superficial inguinal nodes. The more proximal vagina drains to pelvic lymph nodes.",
               "options": [
@@ -7458,7 +7459,7 @@
                 "Anatomy/anatomy MCQs 1.pdf, PDF p. 2 Q8",
                 "Anatomy/anatomy MCQs 1.pdf, PDF p. 3 Q8"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which branches of the femoral artery contribute to the blood supply of the penile skin?",
               "explanation": "External pudendal branches from the femoral artery contribute to cutaneous supply. The internal pudendal artery provides the main supply to the erectile tissues.",
               "options": [
@@ -8133,7 +8134,7 @@
                 "Anatomy/MCQ Anatomy  (1).pdf-Q70",
                 "Anatomy/anatomy renal.pdf-Q71"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which ridge joins the two ureteric orifices on the internal surface of the bladder?",
               "explanation": "The interureteric ridge forms the upper border of the trigone and runs between its two ureteric openings.",
               "options": [
@@ -8295,7 +8296,7 @@
                 "Continuous Assessment Formative Week 5",
                 "Continuous Assessment Formative Week 6"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which extrauterine segment of the uterine tube lies between the ampulla and the uterine wall?",
               "options": [
                 "Infundibulum",
@@ -9321,12 +9322,11 @@
               "type": "mcq",
               "lecture": 14,
               "sources": [
-                "FINAL_UROGENITAL_1.pdf | Anatomy MCQs | Q66 | p.76",
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2023 / 2024 | Q p.119, A p.120"
+                "FINAL_UROGENITAL_1.pdf | Anatomy MCQs | Q66 | p.76"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 1,
               "text": "Before which embryonic week is it impossible to differentiate male and female gonads morphologically?",
-              "explanation": "Before the 7th week, the gonad is morphologically indifferent.",
+              "explanation": "Primitive sex cords proliferate in the indifferent gonad during late week 5–6; under SRY/TDF expression, they differentiate into medullary testis cords during the 7th week, making male and female gonads morphologically distinguishable.",
               "options": [
                 "5th week",
                 "7th week",
@@ -11619,8 +11619,8 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2023 / 2024 | Q p.172, A p.173"
               ],
               "repetitionCount": 2,
-              "text": "Which gland pattern is typical near the end of the proliferative phase of the endometrium?",
-              "explanation": "In the late proliferative phase glands are narrow and relatively straight. Secretory vacuoles and tortuous gland profiles develop after ovulation.",
+              "text": "Which gland pattern is typical of the early proliferative phase (or unopposed-estrogen anovulatory endometrium)?",
+              "explanation": "Early proliferative and unopposed-estrogen anovulatory endometrium characteristically show narrow, straight tubular glands (lengthening and becoming slightly coiled by the late proliferative phase). Secretory vacuoles and tortuous saw-tooth glands develop after ovulation under progesterone.",
               "options": [
                 "Narrow, straight glands",
                 "Tortuous glands with luminal secretion",
@@ -14323,7 +14323,7 @@
                 "Histology/Q.pdf-Q1",
                 "Histology Department Renal MCQ Pool (Dr. Hegazy)"
               ],
-              "repetitionCount": 4,
+              "repetitionCount": 5,
               "text": "The juxtaglomerular cells are formed of:",
               "explanation": "Renin-producing granular cells are modified vascular smooth muscle cells found mainly in the wall of the afferent arteriole.",
               "options": [
@@ -14476,7 +14476,7 @@
                 "Histology/renal mcq histology.pdf-Q23",
                 "Histology Department Renal MCQ Pool (Dr. Hegazy)"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "Macula densa cells, what is not true:",
               "explanation": "Macula densa cells are tall columnar DCT cells facing the afferent and efferent arterioles with apical microvilli, basal Golgi apparatus, and an extremely thin or absent basement membrane—not a thick one—allowing direct signaling to juxtaglomerular and lacis cells.",
               "options": [
@@ -16510,7 +16510,7 @@
                 "Histology/renal mcq histology.pdf-Q1",
                 "Histology Department Renal MCQ Pool (Dr. Hegazy)"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Glomerular capillaries are:",
               "explanation": "Glomerular capillaries possess simple squamous endothelium perforated by large fenestrations without bridging diaphragms, retaining blood cells while offering minimal resistance to plasma water and solutes.",
               "options": [
@@ -16529,7 +16529,7 @@
                 "Histology/renal mcq histology.pdf-Q3",
                 "Histology Department Renal MCQ Pool (Dr. Hegazy)"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "A nephron includes all of the following Except:",
               "explanation": "A nephron comprises the renal corpuscle, proximal convoluted tubule, loop of Henle, and distal convoluted tubule; multiple nephrons drain into collecting tubules, which belong to the collecting system rather than an individual nephron.",
               "options": [
@@ -16549,7 +16549,7 @@
                 "Histology/renal mcq histology.pdf-Q5",
                 "Histology Department Renal MCQ Pool (Dr. Hegazy)"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "2ry processes of podocytes are separated by:",
               "explanation": "Adjacent secondary podocyte pedicels leave elongated 20-30 nm filtration slits spanned by specialized zipper-like slit diaphragms that act as the final molecular size sieve of the blood-renal barrier.",
               "options": [
@@ -16569,7 +16569,7 @@
                 "renal mcq histology.pdf-p1-Q6",
                 "Histology Department Renal MCQ Pool (Dr. Hegazy)"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "Which of the following is NOT true about podocytes?",
               "explanation": "Filtration slits lie exclusively between interdigitating secondary foot processes (pedicels) planted on the glomerular basement membrane, not between primary major processes.",
               "options": [
@@ -16589,7 +16589,7 @@
                 "Histology/renal mcq histology.pdf-Q8",
                 "Histology Department Renal MCQ Pool (Dr. Hegazy)"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Renal corpuscles:",
               "explanation": "Renal corpuscles (glomeruli surrounded by Bowman's capsules) reside exclusively in the renal cortex; medullary pyramids contain only loops of Henle, collecting tubules, and vasa recta.",
               "options": [
@@ -16609,7 +16609,7 @@
                 "renal mcq histology.pdf-p2-Q12",
                 "Histology Department Renal MCQ Pool (Dr. Hegazy)"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "Regarding blood renal barrier:",
               "explanation": "The thick (300-360 nm) glomerular basement membrane is formed by fusion of endothelial and podocyte basal laminae, whereas capillary fenestrae lack diaphragms and filtration slits are bridged by slit diaphragms.",
               "options": [
@@ -16629,7 +16629,7 @@
                 "renal mcq histology.pdf-p3-Q16",
                 "Histology Department Renal MCQ Pool (Dr. Hegazy)"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "Renal pelvis is lined by:",
               "explanation": "The renal pelvis, calyces, ureters, and urinary bladder are lined by transitional epithelium (urothelium) adapted to distension and protection against hypertonic urine.",
               "options": [
@@ -16649,7 +16649,7 @@
                 "renal mcq histology.pdf-p3-Q20",
                 "Histology Department Renal MCQ Pool (Dr. Hegazy)"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "All cells in the kidney can divide& regenerate except:",
               "explanation": "Podocytes are terminally differentiated post-mitotic epithelial cells that cannot divide to replace lost cells, whereas tubular, endothelial, and mesangial cells retain regenerative mitotic capacity.",
               "options": [
@@ -17299,7 +17299,7 @@
               ],
               "repetitionCount": 2,
               "text": "What is the epithelial lining of intralobular/interlobular ducts of the mammary gland?",
-              "explanation": "Lactiferous/interlobular ducts are lined by a bilayer of cuboidal/columnar luminal cells and outer myoepithelial cells.",
+              "explanation": "Intralobular and interlobular ducts of the resting mammary gland feature inner cuboidal/low-columnar luminal cells backed by outer contractile myoepithelial cells (larger interlobular ducts become two-layered cuboidal); terminal lactiferous ducts near the nipple transition to stratified squamous epithelium.",
               "options": [
                 "Simple squamous epithelium",
                 "Pseudostratified ciliated",
@@ -17313,9 +17313,10 @@
               "type": "mcq",
               "lecture": 9,
               "sources": [
-                "FINAL_UROGENITAL_1.pdf | Histology MCQs | Q8 | p.135"
+                "FINAL_UROGENITAL_1.pdf | Histology MCQs | Q8 | p.135",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.166, A p.167"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which histological feature characterizes the mucosa of the fallopian (uterine) tube?",
               "explanation": "Especially in the ampulla, extensive branching mucosal folds maximize surface area for fertilization.",
               "options": [
@@ -17353,8 +17354,8 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.158, A p.159"
               ],
               "repetitionCount": 2,
-              "text": "Nondisjunction/arrest during the 1st meiotic division of oogenesis leads to:",
-              "explanation": "Prolonged arrest of primary oocytes in prophase I increases risk of meiotic nondisjunction (e.g., Trisomy 21).",
+              "text": "Prolonged arrest of primary oocytes in prophase I increases the risk of meiotic nondisjunction, most classically associated with which autosomal trisomy?",
+              "explanation": "Prolonged arrest of primary oocytes in diplotene of prophase I increases age-related meiotic nondisjunction—most classically Down syndrome (trisomy 21), though maternal meiosis I nondisjunction also causes other aneuploidies such as trisomies 18 and 13.",
               "options": [
                 "Klinefelter only",
                 "Down syndrome (Trisomy 21)",
@@ -17729,12 +17730,11 @@
               "type": "mcq",
               "lecture": 8,
               "sources": [
-                "FINAL_UROGENITAL_1.pdf | Histology MCQs | Q33 | p.139",
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | 2020 | Q p.162, A p.163"
+                "FINAL_UROGENITAL_1.pdf | Histology MCQs | Q33 | p.139"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 1,
               "text": "ZP3 and ZP4 glycoproteins functioning as sperm receptors are located in the:",
-              "explanation": "Zona pellucida (PAS+ glycoproteins) contains ZP3 & ZP4; cortical granules inhibit them after fertilization.",
+              "explanation": "The zona pellucida (PAS+ glycoprotein coat) contains ZP3 and ZP4 sperm receptors whose binding triggers the acrosomal reaction; after fertilization, cortical granule exocytosis modifies the zona (e.g., ZP2 cleavage) to block polyspermy.",
               "options": [
                 "Corona radiata",
                 "Zona pellucida",
@@ -18000,9 +18000,10 @@
               "type": "mcq",
               "lecture": 7,
               "sources": [
-                "FINAL_UROGENITAL_1.pdf | Histology MCQs | Q51 | p.142"
+                "FINAL_UROGENITAL_1.pdf | Histology MCQs | Q51 | p.142",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment 2 | Urogenital | Q p.142, A p.143"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which lining epithelium characterizes the lumen of the epididymis (with tall stereocilia)?",
               "explanation": "Absorbs excess fluid and adds maturation factors to sperm.",
               "options": [
@@ -21897,7 +21898,7 @@
                 "2027- Renal Revision Questions- 2.pdf-p21-Q9",
                 "Physiology/2027- Renal Revision Questions- 2.pdf — PDF p. 23, Q9"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which nephron cells adjust urinary potassium excretion by secreting potassium into the tubular lumen?",
               "explanation": "Principal cells secrete potassium through apical channels. Aldosterone and distal sodium delivery help regulate this secretion.",
               "options": [
@@ -22293,7 +22294,7 @@
                 "2027- Renal Revision Questions- 2.pdf-p46-Q179",
                 "Physiology/2027- Renal Revision Questions- 2.pdf — PDF p. 45, Q179"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which ratio estimates filtration fraction from clearance measurements?",
               "explanation": "Inulin clearance measures GFR. PAH clearance estimates effective renal plasma flow, so the ratio approximates filtration fraction.",
               "options": [
@@ -22849,7 +22850,7 @@
                 "2027- Renal Revision Questions- 3.pdf-p1-Q4",
                 "Physiology/2027- Renal Revision Questions- 3.pdf — PDF p. 2, Q4"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "A person filters 180 L of water and excretes 1.5 L of urine per day. Approximately what percentage of the filtered water is reabsorbed?",
               "explanation": "The kidneys reabsorb 178.5 of the 180 L filtered. Dividing 178.5 by 180 gives about 99.2%.",
               "options": [
@@ -23279,7 +23280,7 @@
                 "Na⁺–H⁺ exchanger"
               ],
               "correctIndex": 3,
-              "topic": "Urine Concentration & Dilution"
+              "topic": "Tubular Reabsorption & Secretion Mechanisms"
             },
             {
               "id": "MUG3-CH3-PHYS-2706",
@@ -23565,7 +23566,7 @@
                 "2027- Renal Revision Questions- 3.pdf-p33-Q316",
                 "Physiology/2027- Renal Revision Questions- 3.pdf — PDF pp. 32–33, Q316"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "In a simplified renal physiology model, 80% of 180 L of daily glomerular filtrate is reabsorbed by the proximal tubule and descending limb together. What volume is reabsorbed by those segments per day?",
               "explanation": "Multiply 180 L/day by the stated fraction of 0.80 to obtain 144 L/day.",
               "options": [
@@ -25395,7 +25396,7 @@
               "options": [
                 "Synthesis of testosterone",
                 "Synthesis of estrogen hormone",
-                "Maintenance of the blood—testes barrier",
+                "Maintenance of the blood–testis barrier",
                 "Synthesis of inhibin",
                 "Aromatization of testosterone"
               ],
@@ -25852,9 +25853,10 @@
               "type": "mcq",
               "lecture": 13,
               "sources": [
-                "FINAL_UROGENITAL_1.pdf | Physiology MCQs | Q11 | p.103"
+                "FINAL_UROGENITAL_1.pdf | Physiology MCQs | Q11 | p.103",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.207, A p.208"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "What directly triggers the onset of endometrial shedding (menstrual bleeding)?",
               "explanation": "Corpus luteum regression causes sudden progesterone/estrogen withdrawal → spiral artery spasm & shedding.",
               "options": [
@@ -25875,7 +25877,7 @@
               ],
               "repetitionCount": 2,
               "text": "Which endometrial change occurs during the secretory phase under progesterone control?",
-              "explanation": "Progesterone drives gland coiling, glycogen secretion, and stromal decidualization for implantation.",
+              "explanation": "Progesterone drives endometrial gland coiling, glycogen secretion, and stromal decidualization (predecidual change prior to implantation) to prepare for potential embryo implantation.",
               "options": [
                 "Decidual reaction with glycogen storage",
                 "Straight narrow glands only",
@@ -25889,9 +25891,10 @@
               "type": "mcq",
               "lecture": 10,
               "sources": [
-                "FINAL_UROGENITAL_1.pdf | Physiology MCQs | Q15 | p.104"
+                "FINAL_UROGENITAL_1.pdf | Physiology MCQs | Q15 | p.104",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.191, A p.192"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "What is a major effect of testosterone on the male fetus during intrauterine life?",
               "explanation": "Testosterone and DHT masculinize the internal ducts and external genitalia and aid testicular descent.",
               "options": [
@@ -26457,7 +26460,7 @@
               "explanation": "Estrogen (and progesterone) prepare the breast but block PRL milk synthesis until delivery.",
               "options": [
                 "Oxytocin",
-                "Estrogen",
+                "Estrogen (and progesterone)",
                 "Relaxin",
                 "hCS"
               ],
@@ -31417,7 +31420,7 @@
                 "Continuous Assessment Formative Week 3",
                 "Pathology/First renal pathology interactive session.pptx-slide11"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which immunofluorescence pattern best supports immune-complex glomerulonephritis?",
               "options": [
                 "Linear IgG along glomerular capillary walls",
@@ -31454,7 +31457,7 @@
                 "Continuous Assessment Formative Week 3",
                 "Pathology/First renal pathology interactive session.pptx-slide24"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "A 12-year-old boy develops dark urine, puffy eyelids and hypertension two weeks after tonsillitis. Two days later he is anuric and his serum creatinine rises sharply. Which biopsy findings best support postinfectious glomerulonephritis with a rapidly progressive course?",
               "options": [
                 "Endocapillary hypercellularity without crescents and subepithelial humps",
@@ -31510,7 +31513,7 @@
                 "Continuous Assessment Formative Week 3",
                 "Continuous Assessment Formative Week 6"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "An adult develops facial edema, hypertension, and dark urine several weeks after impetigo. Which test supports a preceding streptococcal skin infection?",
               "options": [
                 "Anti-DNase B titer",
@@ -31641,7 +31644,7 @@
                 "Pathology/patho genital.pdf, PDF p. 3 Q6",
                 "Pathology/patho genital.pdf, PDF p. 4 Q6"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "A prostate biopsy shows conventional acinar adenocarcinoma with predominant Gleason pattern 4 and secondary pattern 3. Give the Gleason score and ISUP Grade Group, and explain why the grade group differs from a tumor scored 3 + 4.",
               "explanation": "The order records which pattern predominates in this example. Predominant pattern 4 has a higher grade group even though both scores add to 7.",
               "modelAnswer": "Gleason score 7 (4 + 3), ISUP Grade Group 3. A tumor scored 3 + 4 is also Gleason 7 but is Grade Group 2 because pattern 3 predominates and pattern 4 is secondary."
@@ -32062,7 +32065,7 @@
                 "Pathology/MCQ dr. Tarek.pdf#S131-q14",
                 "Pathology/Khalifa Renal patho .pdf#S130-q01"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "lecture": 5,
               "text": "A 50-year-old man with a long smoking history has painless hematuria. Urine cytology is suspicious for high-grade urothelial malignancy, but cystoscopy shows no bladder lesion. CT urography shows an enhancing filling defect centered on the renal pelvis. Which diagnosis is most likely?",
               "options": [
@@ -33645,8 +33648,8 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.437, A p.438"
               ],
               "repetitionCount": 2,
-              "text": "Which serum marker is commonly elevated in prostatic intraepithelial neoplasia / prostate lesions?",
-              "explanation": "Prostate-Specific Antigen (PSA) is produced by prostatic epithelium and rises in BPH/PIN/carcinoma.",
+              "text": "Which serum marker is commonly elevated in prostatic adenocarcinoma (as well as BPH and prostatitis)?",
+              "explanation": "Prostate-specific antigen (PSA) is produced by prostatic epithelium and rises in prostatic adenocarcinoma, BPH, and prostatitis; isolated high-grade PIN alone typically does not raise serum PSA.",
               "options": [
                 "AFP",
                 "PSA",
@@ -36259,8 +36262,8 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.417, A p.418"
               ],
               "repetitionCount": 5,
-              "text": "A 30-year-old woman has a firm painless breast lump with cleft-like spaces lined by epithelium AND hypercellular malignant-looking stroma:",
-              "explanation": "Unlike fibroadenoma, phyllodes tumor displays stromal hypercellularity, leaf-like architecture, and risk of local recurrence.",
+              "text": "A 45-year-old woman has a firm, painless breast lump with cleft-like spaces lined by epithelium and hypercellular stroma forming leaf-like projections:",
+              "explanation": "Unlike fibroadenoma, phyllodes tumor displays stromal hypercellularity and leaf-like (phylloidal) architecture across a benign, borderline, and malignant spectrum, with risk of local recurrence.",
               "options": [
                 "Phyllodes tumor",
                 "Fibroadenoma",
@@ -39216,8 +39219,8 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.518, A p.519"
               ],
               "repetitionCount": 2,
-              "text": "Which of the following is a recognized clinical indication for anabolic androgens?",
-              "explanation": "Anabolic steroids/androgens stimulate bone matrix protein synthesis and have been indicated in osteoporosis.",
+              "text": "Which of the following is a historically listed textbook indication for anabolic androgens?",
+              "explanation": "Anabolic steroids/androgens stimulate bone matrix protein synthesis and were historically listed for osteoporosis, though modern guidelines no longer recommend them routinely (superseded by bisphosphonates, denosumab, SERMs, and bone-anabolic agents due to virilizing, hepatic, and cardiovascular risks).",
               "options": [
                 "Prostate carcinoma",
                 "Osteoporosis",
@@ -39506,8 +39509,8 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | 2020 | Q p.538, A p.539"
               ],
               "repetitionCount": 2,
-              "text": "Which androgen receptor blocker carries a risk of SEIZURES and is contraindicated in epilepsy?",
-              "explanation": "Enzalutamide carries seizure risk (contraindicated in epilepsy). Abiraterone (CYP17A1 inhibitor) requires prednisone/prednisolone to prevent ACTH-driven mineralocorticoid excess (hypokalemia, HTN, fluid retention). Apalutamide is an AR antagonist (rash, hypothyroidism, seizures) and strong CYP3A4 inducer.",
+              "text": "Which androgen receptor blocker carries a notable risk of seizures?",
+              "explanation": "Enzalutamide crosses the blood–brain barrier and antagonizes GABA-A receptors, lowering the seizure threshold and carrying an FDA seizure warning (use with caution in seizure history; discontinue if seizure occurs). By comparison, abiraterone (CYP17A1 inhibitor) requires prednisone/prednisolone to prevent ACTH-driven mineralocorticoid excess (hypokalemia, HTN, fluid retention), while apalutamide is an AR antagonist associated with rash, hypothyroidism, and seizures (and is a strong CYP3A4 inducer).",
               "options": [
                 "Flutamide",
                 "Bicalutamide",
@@ -40103,7 +40106,7 @@
               ],
               "repetitionCount": 2,
               "text": "Intracavernosal prostaglandin E1 used in refractory erectile dysfunction:",
-              "explanation": "Direct cAMP-mediated corporal smooth muscle relaxation.",
+              "explanation": "Alprostadil (prostaglandin E1) elevates intracellular cAMP to relax cavernosal smooth muscle. It is given intracavernosally or intraurethrally (providing a non-nitrate-interacting option when PDE5 inhibitors are contraindicated or ineffective); key adverse effects include local pain and priapism.",
               "options": [
                 "Tadalafil",
                 "Alprostadil",
@@ -41529,9 +41532,10 @@
               "sources": [
                 "Microbiology/Urogenital Module - Microbiology Department MCQs.pdf-p3-Q18",
                 "FINAL_UROGENITAL_1.pdf | Mock Form C MCQs | C-M8 | p.183",
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.308, A p.309"
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.308, A p.309",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.267, A p.268"
               ],
-              "repetitionCount": 3,
+              "repetitionCount": 4,
               "text": "A Tzanck smear prepared by scraping the base of a vesicular genital ulcer and stained with Giemsa reveals multinucleated giant cells with ground-glass nuclei and Cowdry A inclusion bodies. This confirms infection with:",
               "options": [
                 "Herpes simplex virus (HSV)",
@@ -42773,7 +42777,7 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.287, A p.288"
               ],
               "repetitionCount": 2,
-              "text": "A female has a positive VDRL with NO history or symptoms of syphilis. Most likely cause?",
+              "text": "An asymptomatic woman has a reactive VDRL with no history of syphilis. Besides latent syphilis, what important explanation must be excluded with confirmatory treponemal testing?",
               "explanation": "Nontreponemal tests (VDRL/RPR) can give biological false positives (e.g., SLE, pregnancy, viral infections).",
               "options": [
                 "Primary chancre hidden internally",
@@ -42944,12 +42948,12 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.318, A p.319"
               ],
               "repetitionCount": 2,
-              "text": "A newborn after prolonged rupture of membranes develops late-onset listeriosis. Complication?",
+              "text": "A newborn develops late-onset listeriosis (8–28 days after birth). Which serious complication is characteristic?",
               "explanation": "Late-onset neonatal Listeria monocytogenes classically presents as meningitis / encephalitis.",
               "options": [
                 "Congenital cataracts",
                 "Hydrocele",
-                "Encephalitis (meningoencephalitis)",
+                "Meningitis / meningoencephalitis (and sepsis)",
                 "Polycythemia"
               ],
               "correctIndex": 2
@@ -45292,7 +45296,7 @@
                 "Past Exams/💥Urogenital Assessment 1 MCQ.pdf#S118-p001-anatomy-q04",
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p84-2018 / 2019 / 2020"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "During urinary tract development, the ureteric bud grows out from which embryonic structure?",
               "explanation": "The ureteric bud sprouts from the distal mesonephric (Wolffian) duct near the cloaca and branches into the metanephric blastema to form the ureter, renal pelvis, calyces, and collecting ducts.",
               "options": [
@@ -46472,7 +46476,7 @@
                 "Past Exams/💥Urogenital Assessment 1 MCQ.pdf#S118-p005-histology-q03",
                 "Past Exams/Urogenital Past Exams- Assessment 1.pdf-p351-2018 / 2019 / 2020"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "The glomerular basement membrane forms by fusion of the basal laminae of which two cell types?",
               "explanation": "The thick three-layered glomerular basement membrane (lamina rara interna, lamina densa, lamina rara externa) develops by fusion of the basal laminae produced by glomerular endothelial cells and podocytes.",
               "options": [
@@ -47734,7 +47738,7 @@
               "text": "Which of the following represents a physiological function of the prostate gland?",
               "explanation": "The prostate contributes ~20-30% of seminal volume as a thin milky slightly acidic fluid rich in proteolytic prostate-specific antigen (fibrinolysin) that liquefies the coagulum to free motile sperm. Seminal vesicles supply the 60-70% fructose-rich fraction.",
               "options": [
-                "Secretes a slightly acidic or milky fluid that contributes to semen volume and liquefaction",
+                "Secretes a slightly acidic, milky fluid that contributes to semen volume and liquefaction",
                 "Serves as the primary site for physiological maturation and storage of spermatozoa",
                 "Produces the bulk (60–70%) of the seminal fluid volume rich in fructose",
                 "Secretes clear pre-ejaculatory mucus for urethral lubrication"
@@ -47818,29 +47822,6 @@
               ],
               "correctIndex": 0,
               "topic": "Physiological Changes during Puberty & Menopause"
-            },
-            {
-              "id": "MUG3-CH205-PATH-0046",
-              "type": "mcq",
-              "lecture": 7,
-              "sources": [
-                "ASS 2 - 2019 RESIT.pdf-Q14",
-                "Past Exams/ASS 2 - 2019 RESIT.pdf-Q10",
-                "FINAL_UROGENITAL_1.pdf | Pathology MCQs | Q25 | p.31",
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.342, A p.343",
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.459, A p.460"
-              ],
-              "repetitionCount": 5,
-              "text": "An 8 year old boy is brought to the physician by his parents who noticed the appearance of puberty symptoms on him. Physical examination revealed enlargement of the external genitalia and facial hair. Which of the following neoplasms is the most likely cause of precocious puberty in this patient?",
-              "explanation": "A functioning Leydig cell tumor can secrete androgens and cause early virilization. The characteristic mechanism is peripheral androgen excess.",
-              "options": [
-                "Seminoma",
-                "Yolk sac tumor",
-                "Leydig cell tumor",
-                "Pheochromocytoma",
-                "Craniopharyngioma"
-              ],
-              "correctIndex": 2
             },
             {
               "id": "MUG3-CH205-PATH-0055",
@@ -51988,7 +51969,7 @@
               "repetitionCount": 2,
               "text": "Which pair correctly gives the typical indole reactions of Proteus vulgaris and Proteus mirabilis, respectively?",
               "explanation": "The indole test detects breakdown of tryptophan to indole. The contrasting results help distinguish the two species.",
-              "topic": "Physiology of Micturition & Bladder Function",
+              "topic": "Urinary Tract Infections: Etiology, Pathogenesis & Diagnosis",
               "options": [
                 "Negative and positive",
                 "Positive and positive",
@@ -52081,7 +52062,7 @@
                 "Past Exams/💥Urogenital Assessment 1 MCQ.pdf-p2-recall-12",
                 "Past Exams/💥Urogenital Assessment 1 MCQ.pdf-p2-recall-17"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which embryonic structure gives rise to the uterine tubes?",
               "explanation": "The paired paramesonephric (Mullerian) ducts develop unfused cranially into the uterine tubes and fuse caudally into the uterovaginal canal forming the uterus, cervix, and upper third of the vagina.",
               "options": [
@@ -52243,7 +52224,7 @@
               "options": [
                 "Round ligament of the uterus",
                 "Genitofemoral nerve",
-                "ureter",
+                "Ureter",
                 "Internal iliac vein",
                 "Ovarian artery"
               ],
@@ -52359,7 +52340,7 @@
               "options": [
                 "Ischioanal fossa",
                 "Superficial perineal pouch",
-                "deep perineal pouch",
+                "Deep perineal pouch",
                 "Pelvic cavity",
                 "Subcutaneous tissue of the perineum"
               ],
@@ -52429,7 +52410,7 @@
                 "External oblique muscle",
                 "Transversus abdominis",
                 "Obturator internus",
-                "internal oblique muscle"
+                "Internal oblique muscle"
               ],
               "correctIndex": 4,
               "topic": "Male External Genital Organs"
@@ -52519,7 +52500,7 @@
                 "External spermatic fascia",
                 "Cremasteric fascia",
                 "Dartos fascia",
-                "internal spermatic fascia"
+                "Internal spermatic fascia"
               ],
               "correctIndex": 4,
               "topic": "Male External Genital Organs"
@@ -52736,7 +52717,7 @@
               ],
               "repetitionCount": 11,
               "text": "Which part of the male urethra is normally the widest?",
-              "explanation": "The prostatic urethra is the widest segment of the male urethra. Supplementary revision: this detail is in ASU Part 1, p. 25, outside the assigned CA2 pages.",
+              "explanation": "The prostatic urethra is the widest and most dilatable segment of the male urethra, whereas the membranous urethra is the narrowest and least dilatable segment.",
               "options": [
                 "Membranous urethra",
                 "Navicular fossa",
@@ -52805,7 +52786,7 @@
               "explanation": "The paired labioscrotal swellings fuse across the midline raphe under dihydrotestosterone to become the male scrotum, whereas they stay separate in females as the labia majora.",
               "options": [
                 "Labia minora",
-                "clitoris",
+                "Clitoris",
                 "Vestibule of the vagina",
                 "Labia majora",
                 "Mons pubis"
@@ -52935,8 +52916,8 @@
               "explanation": "The short intramural (uterine) portion piercing the myometrial wall (~1 cm long, ~1 mm lumen) is the narrowest segment of the entire Fallopian tube.",
               "options": [
                 "Ampulla",
-                "intramural part",
-                "isthmus",
+                "Intramural part",
+                "Isthmus",
                 "Infundibulum",
                 "Fimbriae"
               ],
@@ -53032,27 +53013,7 @@
                 "Urorectal septum"
               ],
               "correctIndex": 0,
-              "topic": "Diseases of the Vulva and Vagina"
-            },
-            {
-              "id": "MUG3-CH201-ANAT-9101",
-              "type": "mcq",
-              "lecture": 13,
-              "sources": [
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | 2020 | Q p.106, A p.107"
-              ],
-              "repetitionCount": 1,
-              "text": "The lower part of the vagina drains into which lymph nodes?",
-              "explanation": "Reflecting its urogenital sinus embryological origin, the lower vagina drains lymph to the superficial inguinal lymph nodes, whereas the upper vagina drains to the internal and external iliac nodes.",
-              "options": [
-                "Internal iliac lymph nodes",
-                "Para-aortic lymph nodes",
-                "Superficial inguinal lymph nodes",
-                "Sacral lymph nodes",
-                "External iliac lymph nodes"
-              ],
-              "correctIndex": 2,
-              "topic": "Female Internal Genital Organs"
+              "topic": "Development of the Genital System"
             },
             {
               "id": "MUG3-CH201-ANAT-9102",
@@ -53062,16 +53023,36 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | 2020 | Q p.123, A p.124"
               ],
               "repetitionCount": 1,
-              "text": "Which sex-determining factor is encoded on the short arm of the Y chromosome?",
+              "text": "Which gene located on the short arm of the Y chromosome (Yp11.2) initiates testicular differentiation?",
               "explanation": "The SRY gene on the short arm of the Y chromosome (Yp11.2) encodes the testis-determining factor (TDF), initiating Sertoli cell differentiation and testicular cord development in 46,XY embryos.",
               "options": [
                 "Androgen receptor gene",
-                "Testis-determining factor (TDF) gene",
+                "SRY (testis-determining factor, TDF) gene",
                 "FSH receptor gene",
                 "Estrogen receptor gene",
                 "Anti-Müllerian hormone receptor gene"
               ],
               "correctIndex": 1,
+              "topic": "Development of the Genital System"
+            },
+            {
+              "id": "MUG3-CH203-PHYS-0036",
+              "type": "mcq",
+              "lecture": 14,
+              "sources": [
+                "UG ass 2 -2020.pdf-Q2",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | 2020 | Q p.121, A p.122"
+              ],
+              "repetitionCount": 2,
+              "text": "Which structure is formed when the two sinovaginal bulbs fuse?",
+              "explanation": "Endodermal paired sinovaginal bulbs evaginating from the dorsal wall of the urogenital sinus fuse and proliferate to create the solid vaginal plate, which later canalizes to form the lower two-thirds of the vagina.",
+              "options": [
+                "Solid vaginal plate",
+                "Fundus of the uterus",
+                "Uterovaginal canal",
+                "Primordial uterine tubes"
+              ],
+              "correctIndex": 0,
               "topic": "Development of the Genital System"
             }
           ]
@@ -53172,7 +53153,7 @@
               ],
               "repetitionCount": 5,
               "text": "What does anti-Müllerian hormone do during typical male fetal development?",
-              "explanation": "Secreted by fetal Sertoli cells starting around week 7, anti-Mullerian hormone induces apoptosis and complete regression of the ipsilateral paramesonephric (Mullerian) ducts so uterus and tubes do not form.",
+              "explanation": "Secreted by fetal Sertoli cells starting around week 7, anti-Müllerian hormone induces apoptosis and complete regression of the ipsilateral paramesonephric (Müllerian) ducts so uterus and tubes do not form.",
               "options": [
                 "Stimulates the development of the uterus",
                 "Stimulates the development of paramesonephric ducts in males",
@@ -53221,7 +53202,7 @@
               ],
               "repetitionCount": 3,
               "text": "Which cell of the seminiferous epithelium has irregular processes that extend between developing germ cells?",
-              "explanation": "Tall columnar Sertoli nurse cells span from the tubular basement membrane to the lumen with deep cytoplasmic invaginations that cradle developing spermatocytes and spermatids.",
+              "explanation": "Tall columnar Sertoli nurse cells span from the tubular basement membrane to the lumen with deep cytoplasmic invaginations that cradle developing spermatocytes and spermatids, producing indistinct lateral cell boundaries on routine H&E.",
               "options": [
                 "Round spermatid",
                 "Primary spermatocyte",
@@ -53304,9 +53285,11 @@
               "lecture": 7,
               "sources": [
                 "CA2 recall compilation (2026-12-09), slides 126, 127",
-                "CA2 recall compilation (2026-12-09), slides 128, 129"
+                "CA2 recall compilation (2026-12-09), slides 128, 129",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.149, A p.150",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.151, A p.152"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 4,
               "text": "What can be found within the lumina of otherwise normal prostatic acini in older men?",
               "explanation": "Prostatic alveoli in older men commonly contain spherical laminated eosinophilic concretions called corpora amylacea formed from condensed secretory glycoproteins that often calcify.",
               "options": [
@@ -53344,9 +53327,10 @@
               "type": "mcq",
               "lecture": 8,
               "sources": [
-                "CA2 recall compilation (2026-12-09), slides 135, 136"
+                "CA2 recall compilation (2026-12-09), slides 135, 136",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.156, A p.157"
               ],
-              "repetitionCount": 1,
+              "repetitionCount": 2,
               "text": "Which luteal cells produce androstenedione as well as progesterone?",
               "explanation": "In the corpus luteum, outer small theca lutein cells synthesize androstenedione and progesterone, while large inner granulosa lutein cells aromatize androgens into estrogen and secrete abundant progesterone.",
               "options": [
@@ -53412,7 +53396,7 @@
               ],
               "repetitionCount": 4,
               "text": "Which cell secretes Müllerian-inhibiting hormone during fetal development?",
-              "explanation": "Fetal testicular Sertoli cells produce Mullerian-inhibiting hormone (anti-Mullerian hormone), whereas Leydig cells secrete testosterone to sustain mesonephric ducts.",
+              "explanation": "Fetal testicular Sertoli cells produce Müllerian-inhibiting hormone (anti-Müllerian hormone), whereas Leydig cells secrete testosterone to sustain mesonephric ducts.",
               "options": [
                 "Leydig cell",
                 "Spermatogonia",
@@ -53432,7 +53416,7 @@
               ],
               "repetitionCount": 1,
               "text": "How many dyad chromosomes does a secondary spermatocyte contain?",
-              "explanation": "After meiosis I separates homologous pairs, each secondary spermatocyte is haploid (1n) with 23 duplicated (dyad) chromosomes—each composed of two sister chromatids (46 chromatids total, 2C DNA). Meiosis II separates these sister chromatids into 23 single-chromatid spermatids.",
+              "explanation": "After meiosis I separates homologous pairs, each secondary spermatocyte is haploid (1n) with 23 duplicated (dyad) chromosomes—each composed of two sister chromatids (46 chromatids total, 2C DNA). Meiosis II separates these sister chromatids to yield two haploid (1n, 1C) spermatids, each containing 23 single-chromatid chromosomes.",
               "options": [
                 "46 dyad chromosomes",
                 "23 dyad chromosomes",
@@ -53442,26 +53426,6 @@
               ],
               "correctIndex": 1,
               "topic": "Histology of Testis & Spermatogenesis"
-            },
-            {
-              "id": "MUG3-CH202-HIST-9149",
-              "type": "mcq",
-              "lecture": 7,
-              "sources": [
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment 2 | Urogenital | Q p.142, A p.143"
-              ],
-              "repetitionCount": 1,
-              "text": "How is the lining epithelium of the epididymis described?",
-              "explanation": "The ductus epididymidis is lined by pseudostratified columnar epithelium composed of basal cells and tall principal cells bearing long, non-motile stereocilia (branched microvilli). Stereocilia increase surface area to reabsorb testicular fluid and secrete nutrients aiding sperm maturation.",
-              "options": [
-                "Simple cuboidal epithelium",
-                "Stratified squamous epithelium",
-                "Transitional epithelium",
-                "Pseudostratified columnar epithelium with stereocilia",
-                "Simple columnar epithelium with motile cilia"
-              ],
-              "correctIndex": 3,
-              "topic": "Genital Ducts & Male Accessory Sex Glands"
             },
             {
               "id": "MUG3-CH202-HIST-9150",
@@ -53481,6 +53445,26 @@
                 "Secondary oocyte"
               ],
               "correctIndex": 4,
+              "topic": "Histology of Ovary & Folliculogenesis"
+            },
+            {
+              "id": "MUG3-CH202-HIST-9151",
+              "type": "mcq",
+              "lecture": 8,
+              "sources": [
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | 2020 | Q p.162, A p.163"
+              ],
+              "repetitionCount": 1,
+              "text": "Sperm binding to receptors in which layer induces the acrosomal reaction?",
+              "explanation": "In classic fertilization models, capacitated sperm bind to ZP3/ZP4 glycoproteins in the zona pellucida, triggering calcium influx and acrosomal exocytosis. Released enzymes such as acrosin digest a path through the zona pellucida to reach the oolemma. (Modern studies also note cumulus-derived progesterone may trigger human acrosomal exocytosis.)",
+              "options": [
+                "Oolemma (ovum plasma membrane)",
+                "Perivitelline space",
+                "Corona radiata",
+                "Zona pellucida",
+                "Cumulus oophorus"
+              ],
+              "correctIndex": 3,
               "topic": "Histology of Ovary & Folliculogenesis"
             }
           ]
@@ -53646,7 +53630,7 @@
               "text": "In men, excess prolactin indirectly lowers which hormone?",
               "explanation": "Marked hyperprolactinemia suppresses pulsatile hypothalamic GnRH secretion, dropping pituitary LH and FSH output and thereby causing secondary hypogonadism with low serum testosterone in men.",
               "options": [
-                "inhibin",
+                "Inhibin",
                 "Aldosterone",
                 "Cortisol",
                 "Insulin",
@@ -53880,7 +53864,7 @@
               "explanation": "Sustained high estradiol (~200+ pg/mL for ~48 h) switches feedback to positive at the pituitary and hypothalamus, triggering the massive mid-cycle LH surge that ruptures the mature Graafian follicle.",
               "options": [
                 "Estrogen",
-                "progesterone",
+                "Progesterone",
                 "Luteinizing hormone",
                 "FSH",
                 "Inhibin B"
@@ -53962,7 +53946,7 @@
               "text": "Which pattern of hypothalamic GnRH release initiates puberty?",
               "explanation": "Childhood restraint on the arcuate hypothalamic pulse generator lifts at puberty, initiating nocturnal then sustained pulsatile GnRH release that stimulates pituitary LH and FSH secretion.",
               "options": [
-                "pulsatile release of GnRH",
+                "Pulsatile release of GnRH",
                 "Decreased secretion of FSH",
                 "Decreased secretion of LH",
                 "Continuous release of GnRH",
@@ -54003,7 +53987,7 @@
               ],
               "repetitionCount": 1,
               "text": "Which of the following is the main site for storage and concentration of spermatozoa?",
-              "explanation": "Spermatozoa mature, concentrate via luminal fluid reabsorption, and are stored in a quiescent state within the epididymis (particularly the cauda). They acquire progressive motility and fertilizing capacity during epididymal transit.",
+              "explanation": "Most histology and reproductive texts identify the epididymis (especially the cauda) as the main site for storage of quiescent spermatozoa and final concentration/maturation—note that efferent ductules perform ~90% of initial testicular fluid reabsorption, and Guyton & Hall diverges by describing the vas deferens as the largest storage site.",
               "options": [
                 "Seminiferous tubules",
                 "Vas deferens",
@@ -54023,7 +54007,7 @@
               ],
               "repetitionCount": 1,
               "text": "What happens to LH secretion when progesterone is high during the luteal phase?",
-              "explanation": "During the luteal phase, high progesterone (with estrogen) from the corpus luteum exerts negative feedback on the hypothalamus, reducing GnRH pulse frequency and inhibiting pituitary LH and FSH secretion.",
+              "explanation": "During the luteal phase, high progesterone (with estrogen) from the corpus luteum exerts negative feedback on the hypothalamus, reducing GnRH pulse frequency (via hypothalamic kisspeptin signaling) and inhibiting pituitary LH and FSH secretion; by contrast, sustained high unopposed estrogen triggers the preovulatory LH surge.",
               "options": [
                 "LH is stimulated by high progesterone",
                 "LH secretion is unaffected by progesterone",
@@ -54173,26 +54157,6 @@
               ],
               "correctIndex": 3,
               "topic": "Pathology of the Testis, Epididymis & Scrotum"
-            },
-            {
-              "id": "MUG3-CH203-PHYS-0036",
-              "type": "mcq",
-              "lecture": 15,
-              "sources": [
-                "UG ass 2 -2020.pdf-Q2",
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | 2020 | Q p.121, A p.122"
-              ],
-              "repetitionCount": 2,
-              "text": "Which structure is formed when the two sinovaginal bulbs fuse?",
-              "explanation": "Endodermal paired sinovaginal bulbs evaginating from the dorsal wall of the urogenital sinus fuse and proliferate to create the solid vaginal plate, which later canalizes to form the lower two-thirds of the vagina.",
-              "options": [
-                "Solid vaginal plate",
-                "Fundus of the uterus",
-                "Uterovaginal canal",
-                "Primordial uterine tubes"
-              ],
-              "correctIndex": 0,
-              "topic": "Diseases of the Vulva and Vagina"
             },
             {
               "id": "MUG3-CH203-PHYS-0133",
@@ -54810,7 +54774,7 @@
               ],
               "repetitionCount": 4,
               "text": "A woman has abnormal uterine bleeding. Endometrial biopsy shows crowded glands lined by mitotically active cells with cytologic atypia. What is the most likely diagnosis?",
-              "explanation": "Glandular crowding paired with cytologic nuclear atypia (enlarged round nucleoli, loss of polarity) distinguishes premalignant atypical endometrial hyperplasia from benign hyperplasia without atypia.",
+              "explanation": "Crowded endometrial glands with little intervening stroma, mitotic activity, and enlarged round nuclei with prominent nucleoli—without stromal invasion or desmoplasia—define atypical endometrial hyperplasia (EIN), the precursor lesion to Type I endometrioid carcinoma.",
               "options": [
                 "Proliferative-phase endometrium",
                 "Endometrial polyp",
@@ -55024,10 +54988,10 @@
               ],
               "repetitionCount": 1,
               "text": "Which of the following lesions is considered non-precancerous?",
-              "explanation": "Endocervical polyps are benign inflammatory or hyperplastic outgrowths considered non-precancerous. By contrast, CIN III, cervical adenocarcinoma in situ, vulvar intraepithelial neoplasia (HSIL/dVIN), and atypical endometrial hyperplasia (EIN) are all recognized premalignant precursor lesions.",
+              "explanation": "Endocervical polyps are benign inflammatory or hyperplastic outgrowths considered non-precancerous (though excised polyps still undergo routine histology because rare incidental malignancy occurs in ~0.1–1%, mainly postmenopausally). By contrast, CIN III, cervical adenocarcinoma in situ, vulvar intraepithelial neoplasia (HSIL/dVIN), and atypical endometrial hyperplasia (EIN) are all recognized premalignant precursor lesions.",
               "options": [
                 "Cervical intraepithelial neoplasia (CIN) III",
-                "Endometrial atypical hyperplasia",
+                "Atypical endometrial hyperplasia",
                 "Vulvar intraepithelial neoplasia (VIN)",
                 "Endocervical polyp",
                 "Cervical adenocarcinoma in situ"
@@ -55044,7 +55008,7 @@
               ],
               "repetitionCount": 1,
               "text": "What is the effect of elevated temperature on an undescended testis?",
-              "explanation": "Normal spermatogenesis requires scrotal temperatures cooler than core body temperature; prolonged intra-abdominal or inguinal heat exposure in an undescended testis causes progressive germ cell loss, tubular atrophy, interstitial fibrosis, and impaired spermatogenesis.",
+              "explanation": "Normal spermatogenesis requires scrotal temperatures ~2–3°C cooler than core body temperature; prolonged intra-abdominal or inguinal heat exposure in an undescended testis causes progressive germ cell loss, tubular atrophy, interstitial fibrosis, and impaired spermatogenesis.",
               "options": [
                 "Testicular atrophy and impaired spermatogenesis",
                 "Enhanced fertility",
@@ -55065,7 +55029,7 @@
               ],
               "repetitionCount": 2,
               "text": "Which exposure predisposes to atypical endometrial hyperplasia in a postmenopausal woman?",
-              "explanation": "Prolonged unopposed estrogen therapy stimulates continuous endometrial proliferation without progesterone opposition, predisposing postmenopausal women to atypical endometrial hyperplasia/EIN and Type I endometrioid carcinoma, whereas multiparity and progesterone oppose this effect.",
+              "explanation": "Prolonged unopposed estrogen therapy stimulates continuous endometrial proliferation without progesterone opposition, predisposing postmenopausal women to atypical endometrial hyperplasia/EIN and Type I endometrioid carcinoma, whereas multiparity and progesterone oppose this effect. Early menopause reduces lifetime estrogen exposure, and postpartum lactational amenorrhea suppresses ovulation/unopposed estrogen stimulation (and is not a postmenopausal exposure).",
               "options": [
                 "Multiparity",
                 "Early menopause",
@@ -55075,6 +55039,30 @@
               ],
               "correctIndex": 3,
               "topic": "Endometrial Hyperplasia & Carcinoma, Adenomyosis"
+            },
+            {
+              "id": "MUG3-CH205-PATH-0046",
+              "type": "mcq",
+              "lecture": 7,
+              "sources": [
+                "ASS 2 - 2019 RESIT.pdf-Q14",
+                "Past Exams/ASS 2 - 2019 RESIT.pdf-Q10",
+                "FINAL_UROGENITAL_1.pdf | Pathology MCQs | Q25 | p.31",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.342, A p.343",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.459, A p.460"
+              ],
+              "repetitionCount": 5,
+              "text": "An 8 year old boy is brought to the physician by his parents who noticed the appearance of puberty symptoms on him. Physical examination revealed enlargement of the external genitalia and facial hair. Which of the following neoplasms is the most likely cause of precocious puberty in this patient?",
+              "explanation": "A functioning Leydig cell tumor can secrete androgens and cause early virilization. The characteristic mechanism is peripheral androgen excess.",
+              "options": [
+                "Seminoma",
+                "Yolk sac tumor",
+                "Leydig cell tumor",
+                "Pheochromocytoma",
+                "Craniopharyngioma"
+              ],
+              "correctIndex": 2,
+              "topic": "Pathology of the Testis, Epididymis & Scrotum"
             }
           ]
         }
@@ -55355,7 +55343,7 @@
                 "Erythrocytosis (polycythemia via erythropoietin stimulation)"
               ],
               "correctIndex": 0,
-              "topic": "Male Reproductive Endocrinology & Spermatogenesis"
+              "topic": "Treatment of Prostate Diseases & Erectile Dysfunction"
             },
             {
               "id": "MUG3-CH206-PHAR-9404",
@@ -55366,7 +55354,7 @@
               ],
               "repetitionCount": 1,
               "text": "What distinguishes nandrolone from methyltestosterone?",
-              "explanation": "Nandrolone (19-nortestosterone) has a substantially higher anabolic-to-androgenic ratio (~10:1) than methyltestosterone (~1:1), favoring tissue-building effects over virilizing activity. Methyltestosterone is an oral 17-alpha-alkylated androgen with greater hepatotoxicity and androgenicity.",
+              "explanation": "Nandrolone (19-nortestosterone) has a substantially higher anabolic-to-androgenic ratio (~3:1 to 10:1 depending on bioassay, e.g., ~125:37 in Hershberger assays) than methyltestosterone (~1:1), favoring tissue-building effects over virilizing activity. Unlike non-alkylated injectable nandrolone esters (low risk of acute bland cholestasis, though high-dose abuse can still cause transaminase elevations/steatosis), oral 17-alpha-alkylated methyltestosterone carries significant risk of cholestatic jaundice, peliosis hepatis, and hepatic tumors.",
               "options": [
                 "Direct GnRH receptor antagonism",
                 "Selective alpha-1 antagonism",
@@ -55437,12 +55425,11 @@
                 "💥Practical UG Exam 2024.pdf-Q2",
                 "CA2 owner corrections (2026-12-11), p. 6",
                 "CA2 recall compilation (2026-12-09), slides 268, 269",
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | 2020 | Q p.251, A p.252",
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | Year | Q p.285, A p.286"
               ],
-              "repetitionCount": 5,
-              "text": "A woman has vaginal irritation and malodorous discharge. A saline wet mount shows motile, pear-shaped organisms with an undulating membrane. Which form is being observed?",
-              "explanation": "Motile flagellated trophozoites point to Trichomonas vaginalis. Clue cells instead support bacterial vaginosis. The trophozoite detail is supplementary for CA2.",
+              "repetitionCount": 4,
+              "text": "A woman has vaginal irritation and malodorous discharge. A saline wet mount shows motile, pear-shaped organisms with an undulating membrane. Which finding is being observed?",
+              "explanation": "Motile flagellated trophozoites point to Trichomonas vaginalis (which has no cyst stage). Clue cells instead support bacterial vaginosis, whereas budding yeast and pseudohyphae indicate Candida.",
               "options": [
                 "Candida pseudohyphae",
                 "Bacterially coated clue cells",
@@ -55798,10 +55785,9 @@
               "sources": [
                 "CA2 recall compilation (2026-12-09), slides 238, 239",
                 "FINAL_UROGENITAL_1.pdf | Microbiology MCQs | Q29 | p.124",
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment 2 | Urogenital | Q p.255, A p.256",
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | Past Exams | Q p.334, A p.335"
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment 2 | Urogenital | Q p.255, A p.256"
               ],
-              "repetitionCount": 4,
+              "repetitionCount": 3,
               "text": "Which nontreponemal syphilis test uses carbon particles to make flocculation visible to the naked eye?",
               "explanation": "The rapid plasma reagin (RPR) nontreponemal screening assay attaches charcoal carbon particles to cardiolipin-lecithin-cholesterol antigen so serum anticardiolipin antibodies produce visible black flocculation with the naked eye.",
               "options": [
@@ -55917,7 +55903,7 @@
               ],
               "repetitionCount": 5,
               "text": "Which test helps presumptively identify Candida albicans after isolation in culture?",
-              "explanation": "Incubating isolated yeast colonies in human or mammalian serum at 37 C for 2 to 3 hours induces true hyphal germ tube outgrowths characteristic of Candida albicans.",
+              "explanation": "Incubating isolated yeast colonies in human or mammalian serum at 37°C for 2 to 3 hours induces true hyphal germ tube outgrowths characteristic of Candida albicans.",
               "options": [
                 "India ink preparation",
                 "Optochin sensitivity test",
@@ -56037,7 +56023,7 @@
               ],
               "repetitionCount": 5,
               "text": "A newborn with confirmed HSV infection develops seizures and lethargy. Which HSV complication best explains these neurological findings?",
-              "explanation": "Neonatal HSV can infect the central nervous system, causing encephalitis with seizures or lethargy. Supplementary revision: ASU Part 2, p. 257, is outside the assigned pages.",
+              "explanation": "Neonatal HSV infection can progress to central nervous system disease—most seriously HSV encephalitis presenting with seizures, lethargy, or fever—typically in weeks 2–3 of life, and requires prompt empiric IV acyclovir to reduce mortality and neurologic sequelae.",
               "options": [
                 "Gastroenteritis",
                 "Osteomyelitis",
@@ -56101,7 +56087,7 @@
               ],
               "repetitionCount": 2,
               "text": "How does gonococcal antigenic variation affect serological diagnosis?",
-              "explanation": "High-frequency antigenic variation of Neisseria gonorrhoeae surface antigens (pili, Opa proteins, and LOS) prevents durable immune recognition and causes poor sensitivity and cross-reactivity, making serological diagnosis unreliable. Diagnosis relies on nucleic acid amplification testing (NAAT) or culture with antimicrobial susceptibility testing.",
+              "explanation": "High-frequency antigenic variation of Neisseria gonorrhoeae pili (pilE/pilS recombination) and phase/structural variation of Opa proteins and lipooligosaccharide (LOS) prevent durable immune recognition, cause poor sensitivity and cross-reactivity, and cannot distinguish active from past infection, making serological diagnosis unreliable. Diagnosis relies on NAAT or culture with antimicrobial susceptibility testing.",
               "options": [
                 "Antigenic variation produces permanent immunity",
                 "Serology replaces Gram stain in all cases",
@@ -56110,6 +56096,26 @@
                 "Antigenic variation makes serological diagnosis unreliable"
               ],
               "correctIndex": 4,
+              "topic": "Infections of the Genital System & STDs"
+            },
+            {
+              "id": "MUG3-CH207-MICR-9266",
+              "type": "mcq",
+              "lecture": 2,
+              "sources": [
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | Past Exams | Q p.334, A p.335"
+              ],
+              "repetitionCount": 1,
+              "text": "Which non-treponemal serological test can be used to monitor response to syphilis treatment?",
+              "explanation": "Rapid plasma reagin (RPR) is a quantitative nontreponemal flocculation test whose titers fall (typically fourfold within 6–12 months) after effective therapy, making it suitable for monitoring syphilis treatment response. TPHA and FTA-ABS are treponemal tests that remain persistently positive, while PCR and dark-field microscopy detect active organisms directly.",
+              "options": [
+                "Rapid plasma reagin (RPR)",
+                "Treponemal PCR",
+                "TPHA",
+                "FTA-ABS",
+                "Dark-field microscopy"
+              ],
+              "correctIndex": 0,
               "topic": "Infections of the Genital System & STDs"
             }
           ]
@@ -56244,6 +56250,26 @@
               ],
               "correctIndex": 3,
               "explanation": "Eggs can reach the pulmonary vessels through portosystemic shunts. The resulting inflammation and vascular remodeling increase pulmonary vascular resistance."
+            },
+            {
+              "id": "MUG3-CH208-PARA-9210",
+              "type": "mcq",
+              "lecture": 2,
+              "sources": [
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Assessment | 2020 | Q p.251, A p.252"
+              ],
+              "repetitionCount": 1,
+              "text": "A woman has vaginal itching, irritation and foul-smelling discharge. Which form of Trichomonas vaginalis is detected?",
+              "explanation": "Trichomonas vaginalis exists exclusively as a flagellated, pear-shaped trophozoite and has no cyst, egg, oocyst, or sporozoite stage. Diagnosis detects motile trophozoites exhibiting characteristic jerky motility on saline wet mount (or more sensitively via NAAT).",
+              "options": [
+                "Trophozoite",
+                "Egg",
+                "Oocyst",
+                "Sporozoite",
+                "Cyst"
+              ],
+              "correctIndex": 0,
+              "topic": "Parasites Affecting the Genital System (Trichomonas vaginalis)"
             }
           ]
         }
@@ -56872,11 +56898,11 @@
               "type": "mcq",
               "lecture": 10,
               "sources": [
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | Q p.50, A p.51"
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Past exam (unlabeled banner) | Q p.50, A p.51"
               ],
               "repetitionCount": 1,
               "text": "Which of the following is NOT a content of the spermatic cord?",
-              "explanation": "The left renal vein is the exception because it is a retroperitoneal abdominal vessel that receives the left testicular vein near the L1-L2 level, whereas the ductus deferens, testicular artery, pampiniform plexus, and genital branch of the genitofemoral nerve run inside the spermatic cord.",
+              "explanation": "The left renal vein is the exception because it is a retroperitoneal abdominal vessel that receives the left testicular vein near the L1–L2 level, whereas the ductus deferens, testicular artery, pampiniform plexus, and genital branch of the genitofemoral nerve run inside the spermatic cord.",
               "options": [
                 "Ductus deferens",
                 "Testicular artery",
@@ -56905,6 +56931,26 @@
                 "Seminal vesicle"
               ],
               "correctIndex": 0,
+              "topic": "Development of the Genital System"
+            },
+            {
+              "id": "MUG3-CH301-ANAT-9003",
+              "type": "mcq",
+              "lecture": 14,
+              "sources": [
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2023 / 2024 | Q p.119, A p.120"
+              ],
+              "repetitionCount": 1,
+              "text": "Sex cords are seen in the gonads from which week?",
+              "explanation": "Following migration of primordial germ cells, primitive sex cords proliferate in the indifferent gonad (late week 5–6) and distinctly differentiate into medullary testicular cords under SRY/TDF influence beginning in the 7th week.",
+              "options": [
+                "12th week",
+                "10th week",
+                "4th week",
+                "3rd week",
+                "7th week"
+              ],
+              "correctIndex": 4,
               "topic": "Development of the Genital System"
             }
           ]
@@ -57047,9 +57093,10 @@
               "lecture": 6,
               "sources": [
                 "💥UG Final 2 MCQ Collection.pdf-Q6",
-                "Past Exams/💥UG Final 2 MCQ Collection.pdf-Q48"
+                "Past Exams/💥UG Final 2 MCQ Collection.pdf-Q48",
+                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.129, A p.130"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "Which protein secreted by Sertoli cells helps maintain a high testosterone concentration in the seminiferous tubule?",
               "explanation": "Sertoli cells secrete androgen-binding protein into the tubular environment. It binds testosterone and helps maintain the high local concentration needed for spermatogenesis.",
               "options": [
@@ -57122,26 +57169,6 @@
               "modelAnswer": "Primary: Remain in prophase I of meiosis for ~22 days (long lifespan → easily seen). Secondary: Rapidly complete meiosis II into spermatids (very short lifespan → rarely seen)."
             },
             {
-              "id": "MUG3-CH301-HIST-9170",
-              "type": "mcq",
-              "lecture": 6,
-              "sources": [
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.129, A p.130"
-              ],
-              "repetitionCount": 1,
-              "text": "How do Sertoli cells maintain a high testosterone concentration in the seminiferous tubules?",
-              "explanation": "Under FSH stimulation, Sertoli cells secrete androgen-binding protein (ABP) into the seminiferous tubule lumen. ABP binds testosterone diffusing from interstitial Leydig cells, keeping local intratubular testosterone levels high to drive spermatogenesis.",
-              "options": [
-                "Secreting inhibin",
-                "Secreting ABP",
-                "Secreting testosterone",
-                "Stimulating LH secretion",
-                "Secreting Müllerian inhibiting hormone"
-              ],
-              "correctIndex": 1,
-              "topic": "Histology of Testis & Spermatogenesis"
-            },
-            {
               "id": "MUG3-CH301-HIST-9171",
               "type": "mcq",
               "lecture": 7,
@@ -57156,71 +57183,10 @@
                 "Restores the diploid chromosome number",
                 "Initiates spermatogenesis",
                 "Produces testosterone",
-                "Helps sperm acquire motility"
+                "Confers the capacity for forward motility"
               ],
               "correctIndex": 4,
               "topic": "Genital Ducts & Male Accessory Sex Glands"
-            },
-            {
-              "id": "MUG3-CH301-HIST-9172",
-              "type": "mcq",
-              "lecture": 7,
-              "sources": [
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.149, A p.150",
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.151, A p.152"
-              ],
-              "repetitionCount": 2,
-              "text": "What finding may be seen in otherwise normal prostatic acini in older men?",
-              "explanation": "Prostatic acini commonly contain corpora amylacea (prostatic concretions), which are small, spherical, concentric eosinophilic bodies formed from precipitated glycoproteins and sulfated glycosaminoglycans. They may calcify and increase in number with advancing age without indicating malignancy.",
-              "options": [
-                "Absence of glandular secretions",
-                "Corpora amylacea",
-                "Complete replacement by fibrous tissue",
-                "Presence of keratinized epithelium",
-                "Absence of basal cells"
-              ],
-              "correctIndex": 1,
-              "topic": "Genital Ducts & Male Accessory Sex Glands"
-            },
-            {
-              "id": "MUG3-CH301-HIST-9173",
-              "type": "mcq",
-              "lecture": 8,
-              "sources": [
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.156, A p.157"
-              ],
-              "repetitionCount": 1,
-              "text": "Which cells of the corpus luteum secrete both androstenedione and progesterone?",
-              "explanation": "Theca lutein (small luteal) cells, derived from the theca interna, express CYP17A1 and secrete androstenedione along with some progesterone. By contrast, granulosa lutein cells lack CYP17A1 and primarily secrete progesterone while aromatizing theca-derived androgens into estrogens.",
-              "options": [
-                "Granulosa cells",
-                "Theca lutein cells",
-                "Ovarian surface epithelium",
-                "Theca externa cells",
-                "Primary oocytes"
-              ],
-              "correctIndex": 1,
-              "topic": "Histology of Ovary & Folliculogenesis"
-            },
-            {
-              "id": "MUG3-CH301-HIST-9174",
-              "type": "mcq",
-              "lecture": 9,
-              "sources": [
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.166, A p.167"
-              ],
-              "repetitionCount": 1,
-              "text": "Which statement about the Fallopian tube is true?",
-              "explanation": "The fallopian tube mucosa—most prominently in the ampulla—forms elaborate branching primary, secondary, and tertiary longitudinal folds lined by simple columnar ciliated and secretory (peg) cells. This architecture maximizes surface area to nourish and transport the oocyte and early embryo.",
-              "options": [
-                "Mucosa lined by transitional epithelium",
-                "Three layers of skeletal muscle",
-                "Mucosa with no folds",
-                "Primary, secondary and tertiary mucosal folds",
-                "Keratinized stratified squamous epithelium"
-              ],
-              "correctIndex": 3,
-              "topic": "Histology of Fallopian Tube & Uterus"
             },
             {
               "id": "MUG3-CH301-HIST-9175",
@@ -57231,13 +57197,13 @@
               ],
               "repetitionCount": 1,
               "text": "Which statement describes the endocrine function of the syncytiotrophoblast?",
-              "explanation": "The multinucleated syncytiotrophoblast functions as a major placental endocrine organ: it secretes hCG (maintaining the corpus luteum in early pregnancy), human placental lactogen (hPL), estrogens, and progesterone (taking over primary progesterone production after the luteoplacental shift).",
+              "explanation": "The multinucleated syncytiotrophoblast functions as a major placental endocrine organ: it secretes human chorionic gonadotropin (hCG, maintaining the corpus luteum in early pregnancy), human placental lactogen (hPL), estrogens, and progesterone (taking over primary progesterone production after the luteoplacental shift). By contrast, prolactin is secreted by the maternal decidua (and anterior pituitary), FSH and LH by the anterior pituitary, and oxytocin by the hypothalamus/posterior pituitary.",
               "options": [
-                "Secretes prolactin alone",
+                "Secretes prolactin",
                 "Secretes hCG and progesterone",
                 "Secretes FSH and LH",
-                "Secretes testosterone only",
-                "Secretes oxytocin alone"
+                "Secretes follicle-stimulating hormone (FSH) and LH",
+                "Secretes oxytocin"
               ],
               "correctIndex": 1,
               "topic": "Placenta & Umbilical Cord Histology"
@@ -57467,7 +57433,7 @@
                 "Past Exams/💥Urogenital Assessment 1 MCQ.pdf-Q107",
                 "Past Exams/💥Urogenital Assessment 1 MCQ.pdf — PDF p. 10, Q44"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "Explain the concept of glomerulotubular balance and how changes in peritubular capillary oncotic pressure maintain fractional reabsorption.",
               "explanation": "Filtration fraction is GFR divided by renal plasma flow. A rise in GFR raises peritubular oncotic pressure through this mechanism only if the filtration fraction rises.",
               "modelAnswer": "The proximal tubule tends to reabsorb a nearly constant fraction of the filtered sodium and water. If the filtration fraction rises, the filtrate removes more water relative to renal plasma flow. The retained proteins raise efferent and peritubular capillary oncotic pressure, which favors uptake from the interstitium and helps sustain proximal reabsorption.",
@@ -57859,30 +57825,10 @@
               "explanation": "Spermatogenesis requires a testicular temperature about 2–3 °C below core body temperature. The scrotum regulates heat via cremaster and dartos muscle tone, sweat glands, and the pampiniform plexus countercurrent heat exchanger.",
               "options": [
                 "Its temperature is higher than core body temperature",
-                "Keeps the testes cooler than core body temperature for spermatogenesis",
+                "It keeps the testes cooler than core body temperature for spermatogenesis",
                 "It prevents testicular temperature regulation",
                 "It maintains a constant temperature regardless of the environment",
                 "It increases testicular temperature during spermatogenesis"
-              ],
-              "correctIndex": 1,
-              "topic": "Male Reproductive Endocrinology & Spermatogenesis"
-            },
-            {
-              "id": "MUG3-CH301-PHYS-9197",
-              "type": "mcq",
-              "lecture": 10,
-              "sources": [
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.191, A p.192"
-              ],
-              "repetitionCount": 1,
-              "text": "What effect does fetal testosterone have on the external genitalia?",
-              "explanation": "Fetal testosterone diffuses into developing external genital tissues, where local 5α-reductase type 2 converts it to dihydrotestosterone (DHT). DHT binds androgen receptors with higher affinity to drive external genital masculinization.",
-              "options": [
-                "Development of female internal genitalia",
-                "External genitalia masculinization",
-                "Inhibition of prostate development",
-                "Development of the uterus",
-                "Regression of the Wolffian ducts"
               ],
               "correctIndex": 1,
               "topic": "Male Reproductive Endocrinology & Spermatogenesis"
@@ -57900,32 +57846,12 @@
               "options": [
                 "Decreased cGMP and increased sympathetic activity",
                 "Increased cAMP and decreased nitric oxide",
-                "Increased cGMP and NO",
+                "Increased nitric oxide (NO) and cGMP",
                 "Increased endothelin secretion",
                 "Increased sympathetic stimulation"
               ],
               "correctIndex": 2,
               "topic": "Physiology of Erection, Ejaculation & Semen"
-            },
-            {
-              "id": "MUG3-CH301-PHYS-9199",
-              "type": "mcq",
-              "lecture": 13,
-              "sources": [
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.207, A p.208"
-              ],
-              "repetitionCount": 1,
-              "text": "Which change in progesterone levels contributes to menstrual bleeding?",
-              "explanation": "If fertilization does not occur, luteal regression causes a sharp fall in progesterone and estrogen. Progesterone withdrawal triggers spiral arteriole vasospasm, ischemia, prostaglandin release, and shedding of the functional endometrium (menstruation).",
-              "options": [
-                "Sustained elevation of progesterone",
-                "Gradual increase in progesterone",
-                "Rapid drop of progesterone",
-                "Sharp premenstrual rise in progesterone",
-                "Maintenance of stable progesterone levels"
-              ],
-              "correctIndex": 2,
-              "topic": "Uterine (Endometrial) Cycle & Menstruation"
             },
             {
               "id": "MUG3-CH301-PHYS-9200",
@@ -57938,11 +57864,11 @@
               "text": "What is the effect of progesterone on uterine smooth muscle contraction?",
               "explanation": "Progesterone hyperpolarizes myometrial smooth muscle cells, inhibits gap junction formation, and suppresses oxytocin receptor expression. This maintains uterine quiescence during the luteal phase and throughout pregnancy to prevent premature contractions.",
               "options": [
-                "Inhibit uterine smooth muscle contraction",
-                "Stimulate uterine smooth muscle contraction",
-                "Increase oxytocin receptors in the myometrium",
-                "Initiate milk ejection",
-                "Stimulate endometrial proliferation"
+                "Inhibits uterine smooth muscle contraction",
+                "Stimulates uterine smooth muscle contraction",
+                "Increases cervical mucus elasticity",
+                "Initiates luteolysis directly",
+                "Stimulates endometrial shedding during the luteal phase"
               ],
               "correctIndex": 0,
               "topic": "Hormonal Control of Female Reproduction"
@@ -57956,12 +57882,12 @@
               ],
               "repetitionCount": 1,
               "text": "What effect would estrogen be expected to have on serum cholesterol in a postmenopausal woman?",
-              "explanation": "Estrogen upregulates hepatic LDL receptors via ER-α, accelerating LDL clearance and lowering serum LDL and total cholesterol (while raising HDL) in postmenopausal women, though oral estrogen may raise triglycerides.",
+              "explanation": "Estrogen (especially oral therapy) upregulates hepatic LDL receptors via ER-α, accelerating LDL clearance and lowering serum LDL and total cholesterol (while raising HDL) in postmenopausal women. Oral estrogen may raise triglycerides via first-pass hepatic metabolism, whereas transdermal estrogen has a smaller lipid effect and generally avoids hypertriglyceridemia.",
               "options": [
                 "Increase serum cholesterol",
                 "Decrease serum cholesterol",
                 "Leave serum cholesterol unchanged",
-                "Increase serum cholesterol only during ovulation",
+                "Decrease HDL while raising LDL cholesterol",
                 "Increase serum cholesterol through FSH suppression"
               ],
               "correctIndex": 1,
@@ -57996,10 +57922,10 @@
               ],
               "repetitionCount": 1,
               "text": "Which statement about hCG is true?",
-              "explanation": "Syncytiotrophoblasts secrete hCG starting around implantation, appearing in maternal blood roughly 6–9 days after conception (8–9 days post-ovulation per Guyton). It maintains the corpus luteum and peaks around weeks 8–12, not at term.",
+              "explanation": "Syncytiotrophoblasts begin secreting hCG at implantation (~6 days after fertilization), making it detectable in maternal blood roughly 6–10 days post-conception (Guyton cites 8–9 days post-ovulation; standard serum assays ≥5 mIU/mL reliably detect it by ~8–11 days post-ovulation). It maintains the corpus luteum and peaks at ~8–12 weeks gestation (from LMP), not at term.",
               "options": [
                 "Secreted by the fetal pituitary",
-                "Appears in maternal blood about 6 days after conception",
+                "First detectable ~1 week after conception",
                 "Causes regression of corpus luteum",
                 "First appears after delivery",
                 "Peaks at the end of pregnancy"
@@ -58016,13 +57942,13 @@
               ],
               "repetitionCount": 1,
               "text": "Which feature may occur during breastfeeding?",
-              "explanation": "Frequent infant suckling maintains elevated prolactin, which suppresses pulsatile hypothalamic GnRH and lowers LH and FSH release. This produces lactational amenorrhea and anovulation that may last roughly six months during exclusive breastfeeding.",
+              "explanation": "Frequent infant suckling maintains elevated prolactin, which suppresses pulsatile hypothalamic GnRH and lowers LH and FSH release, causing lactational amenorrhea. Per WHO lactational amenorrhea method (LAM) criteria, reliable suppression (>98%) requires frequent, exclusive (or nearly exclusive) on-demand breastfeeding with an infant <6 months old, and ovulation may precede the first menses.",
               "options": [
                 "Milk secretion is independent of prolactin",
-                "Ovulation always occurs immediately after delivery",
+                "Ovulation typically resumes immediately after delivery",
                 "FSH and LH rise with suckling",
                 "Prolactin falls with suckling",
-                "Amenorrhea for about six months may occur"
+                "Lactational amenorrhea for about six months"
               ],
               "correctIndex": 4,
               "topic": "Parturition & Lactation Physiology"
@@ -58036,7 +57962,7 @@
               ],
               "repetitionCount": 1,
               "text": "Which change contributes to parturition in late pregnancy?",
-              "explanation": "In late pregnancy, estrogen rises more sharply than progesterone, increasing the estrogen-to-progesterone ratio. This enhances myometrial excitability, promotes gap junction and oxytocin receptor expression, and facilitates coordinated uterine contractions during parturition.",
+              "explanation": "While classic teaching (Guyton) highlights a rising estrogen-to-progesterone ratio from month 7 onward (estrogen rising steeply while progesterone plateaus), modern human obstetrics emphasizes that systemic progesterone remains high and labor is enabled by functional progesterone withdrawal (increased myometrial PR-A:PR-B isoform ratio and reduced PR-B signaling), enhancing gap junctions and oxytocin responsiveness.",
               "options": [
                 "Uterine responsiveness to oxytocin decreases",
                 "Estrogen rises at a high rate, increasing uterine excitability",
@@ -58093,11 +58019,11 @@
                 "Past Exams/practical 2018-2020.pdf-Q195",
                 "Past Exams/practical 2018-2020.pdf — PDF p. 11, Biochemistry Q3"
               ],
-              "repetitionCount": 2,
+              "repetitionCount": 3,
               "text": "How can severe liver dysfunction lower blood urea nitrogen?",
               "explanation": "Blood urea nitrogen reflects both hepatic urea production and renal clearance. Reduced production can lower it even if clearance is preserved.",
               "modelAnswer": "The liver normally converts nitrogen from amino acid metabolism into urea. Severe hepatocyte dysfunction can reduce urea synthesis and lower blood urea nitrogen. Concurrent factors such as reduced kidney function or gastrointestinal bleeding can raise the measured concentration.",
-              "topic": "Renal Regulation of Extracellular Volume & Osmolarity"
+              "topic": "Biochemical Markers of Renal Function"
             }
           ]
         },
@@ -60100,9 +60026,9 @@
               "explanation": "Cryptorchidism reflects bilateral testicular dysgenesis in many patients, so malignant germ cell transformation risk persists in the remaining normally descended contralateral testis even after removal of the undescended gonad.",
               "options": [
                 "Persistent increased risk of malignant germ cell transformation in the contralateral descended testis",
-                "Inevitable progression to secondary Addisonian crisis",
-                "Immediate severe bilateral gynecomastia requiring surgery",
-                "Loss of all testosterone synthesis resulting in complete eunuchoidism"
+                "Immediate contralateral testicular atrophy",
+                "Acute contralateral testicular torsion",
+                "Secondary bilateral hydrocele"
               ],
               "correctIndex": 0,
               "topic": "Pathology of the Testis, Epididymis & Scrotum"
@@ -60642,7 +60568,7 @@
               ],
               "repetitionCount": 1,
               "text": "Which of the following is NOT a characteristic histological component of testicular choriocarcinoma?",
-              "explanation": "Fibrous stroma is the exception because testicular choriocarcinoma lacks chorionic villi and intervening supportive tumor stroma, growing as hemorrhagic, necrotic sheets of malignant cytotrophoblasts and multinucleated β-hCG-producing syncytiotrophoblasts (a biphasic population). Fibrous septa with lymphocytes characterize seminoma instead.",
+              "explanation": "Fibrous stroma is the exception because pure testicular choriocarcinoma lacks chorionic villi and intervening supportive tumor stroma, growing as hemorrhagic, necrotic sheets of malignant cytotrophoblasts and multinucleated β-hCG-producing syncytiotrophoblasts (whereas fibrous stroma in a mixed germ cell tumor reflects adjacent components such as teratoma or regressed scar). Fibrous septa with lymphocytes characterize seminoma instead.",
               "options": [
                 "Malignant cytotrophoblasts",
                 "Fibrous stroma",
@@ -60662,7 +60588,7 @@
               ],
               "repetitionCount": 1,
               "text": "A woman has six children. Which finding raises her cervical cancer risk?",
-              "explanation": "Early onset of sexual intercourse exposes the immature cervical transformation zone to high-risk HPV, increasing persistent infection and cervical carcinoma risk. Nulliparity, late menopause, obesity, and late age at first childbirth are risk factors for endometrial rather than cervical carcinoma.",
+              "explanation": "Early onset of sexual intercourse exposes the immature cervical transformation zone to high-risk HPV, increasing persistent infection and cervical carcinoma risk. High parity (six children) is itself an established co-factor for cervical carcinoma alongside early sexual debut and persistent high-risk HPV. Nulliparity, late menopause, and obesity are risk factors for endometrial carcinoma, whereas late age at first childbirth is a risk factor for breast carcinoma (and is inversely associated with endometrial carcinoma risk).",
               "options": [
                 "Nulliparity",
                 "Early onset of sexual intercourse (first childbirth at 16 years of age)",
@@ -60683,7 +60609,7 @@
               ],
               "repetitionCount": 2,
               "text": "Why is colposcopy used in the evaluation of cervical intraepithelial neoplasia?",
-              "explanation": "Colposcopy provides illuminated magnification of the transformation zone after acetic acid application to visualize abnormal cervical epithelium (e.g., acetowhite lesions, mosaicism, punctation) and accurately direct punch biopsies for CIN grading.",
+              "explanation": "Colposcopy provides illuminated magnification of the transformation zone after acetic acid application to visualize abnormal cervical epithelium (e.g., acetowhite lesions, mosaicism, punctation) and accurately direct punch biopsies for CIN grading—essential because high-grade CIN (HSIL) carries a substantial risk of progression to invasive squamous cell carcinoma. Lugol's iodine and green-filter inspection aid visualization, and endocervical curettage (ECC) is added if the squamocolumnar junction is not fully visualized.",
               "options": [
                 "Detect ovarian malignancy directly",
                 "Examine the colon for polyps",
@@ -60703,7 +60629,7 @@
               ],
               "repetitionCount": 1,
               "text": "Which microscopic finding supports prostatic adenocarcinoma?",
-              "explanation": "Prostatic adenocarcinoma demonstrates infiltrative, small, crowded single-layered acini lacking basal cells (loss of p63 and high-molecular-weight cytokeratin) with enlarged nuclei and prominent nucleoli; preserved two-layered glands and corpora amylacea characterize benign prostate.",
+              "explanation": "Prostatic adenocarcinoma demonstrates infiltrative, small, crowded single-layered acini lacking basal cells (loss of p63 and high-molecular-weight cytokeratin, with AMACR/P504S positivity) and showing enlarged nuclei with prominent nucleoli; preserved two-layered glands (and benign fibromuscular nodules) characterize benign prostatic hyperplasia, while corpora amylacea are typically seen in benign glands rather than serving as a marker of malignancy.",
               "options": [
                 "Completely preserved basal cell layer",
                 "Two cell layers in all glands",
@@ -60723,7 +60649,7 @@
               ],
               "repetitionCount": 1,
               "text": "Which long-term complication is associated with cryptorchidism?",
-              "explanation": "Cryptorchidism impairs germ cell maturation and markedly increases the long-term risk of malignant testicular germ cell tumors (classically seminoma), as well as subfertility and testicular atrophy; orchidopexy lowers risk only partially.",
+              "explanation": "Cryptorchidism impairs germ cell maturation and markedly increases the long-term risk of malignant testicular germ cell tumors (classically seminoma), as well as subfertility and testicular atrophy; early orchidopexy (typically by 6–18 months) lowers—but does not eliminate—malignancy risk (and the contralateral descended testis also carries a modestly increased baseline risk).",
               "options": [
                 "Reduced testicular temperature",
                 "Increased fertility",
@@ -60743,7 +60669,7 @@
               ],
               "repetitionCount": 1,
               "text": "After evacuation of a hydatidiform mole with avascular villi and trophoblastic proliferation, which test is used for follow-up?",
-              "explanation": "Following evacuation of a hydatidiform mole, serial quantitative serum beta-hCG monitoring tracks regression of trophoblastic tissue and detects persistent or malignant gestational trophoblastic neoplasia (invasive mole or choriocarcinoma) early.",
+              "explanation": "Following evacuation of a hydatidiform mole, serial quantitative serum beta-hCG monitoring tracks regression of trophoblastic tissue and detects persistent or malignant gestational trophoblastic neoplasia (invasive mole or choriocarcinoma) early. Per FIGO/ACOG protocols, quantitative beta-hCG is checked every 1–2 weeks until undetectable, then continued for 1 month (partial mole) or 6 months (complete mole, suggested by avascular villi), with reliable contraception throughout surveillance so a new pregnancy does not confound rising titers.",
               "options": [
                 "Serum AFP alone",
                 "Urinary estriol alone",
@@ -60763,7 +60689,7 @@
               ],
               "repetitionCount": 1,
               "text": "Choriocarcinoma contains all of the following EXCEPT:",
-              "explanation": "Fibrous stroma is the exception because classical choriocarcinoma consists strictly of a malignant biphasic proliferation of cytotrophoblasts and syncytiotrophoblasts invading myometrium and vessels with extensive hemorrhage and necrosis, completely lacking chorionic villi and intrinsic fibrovascular stroma.",
+              "explanation": "Fibrous stroma is the exception because classical gestational (uterine) choriocarcinoma consists predominantly of a malignant biphasic proliferation of cytotrophoblasts and syncytiotrophoblasts (occasionally with admixed intermediate trophoblasts) invading myometrium and vessels with extensive hemorrhage and necrosis, completely lacking chorionic villi and intrinsic fibrovascular stroma.",
               "options": [
                 "Syncytiotrophoblasts",
                 "Cytotrophoblasts",
@@ -60917,7 +60843,7 @@
               ],
               "repetitionCount": 1,
               "text": "What is the treatment of choice for syphilis in pregnancy?",
-              "explanation": "Stage-appropriate parenteral penicillin G (benzathine penicillin G; 1 dose for early syphilis, 3 weekly doses for late latent/unknown duration) is the only proven effective regimen to treat maternal syphilis and prevent congenital syphilis. Doxycycline is contraindicated in pregnancy; penicillin-allergic patients require desensitization.",
+              "explanation": "Stage-appropriate parenteral penicillin G—benzathine penicillin G 2.4 million units IM once for early syphilis or 3 weekly doses for late latent/unknown duration (restarting if >9 days elapse between doses), or IV aqueous crystalline penicillin G for neurosyphilis—is the only proven effective therapy to treat maternal syphilis and prevent congenital syphilis. Doxycycline is contraindicated in pregnancy; patients with confirmed IgE-mediated penicillin allergy require desensitization followed by penicillin G. (Counsel about Jarisch–Herxheimer reaction, which should never delay treatment.)",
               "options": [
                 "Oral metronidazole",
                 "Oral acyclovir",
@@ -60938,12 +60864,12 @@
               ],
               "repetitionCount": 2,
               "text": "What is the effect of continuous leuprolide administration?",
-              "explanation": "Continuous administration of the GnRH agonist leuprolide desensitizes and downregulates pituitary GnRH receptors, suppressing LH and FSH secretion after an initial transient flare. It does not block alpha-1 receptors, PDE5, CYP17A1, or 5-alpha-reductase.",
+              "explanation": "Continuous administration of the GnRH agonist leuprolide desensitizes and downregulates pituitary GnRH receptors, suppressing LH and FSH secretion after an initial transient flare (often blunted in prostate cancer with short-term antiandrogen co-administration such as bicalutamide). It does not block alpha-1 receptors, PDE5, CYP17A1, or 5-alpha-reductase.",
               "options": [
                 "Blocks alpha-1 receptors",
                 "Inhibits PDE5",
-                "Suppresses gonadotropin release after continuous administration",
-                "Inhibits CYP17A directly",
+                "Suppresses pituitary gonadotropin release",
+                "Inhibits CYP17A1 directly",
                 "Inhibits 5-alpha reductase"
               ],
               "correctIndex": 2,
@@ -60957,11 +60883,11 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018 / 2019 / 2020 | Q p.530, A p.531"
               ],
               "repetitionCount": 1,
-              "text": "Which adverse effect of combined oral contraceptives is attributed to estrogen in the textbook?",
-              "explanation": "Estrogen in combined oral contraceptives stimulates hormone-sensitive breast tissue and confers a small, transient relative increase in breast cancer risk during active or recent use. Rifampicin reduces COC efficacy via CYP3A4 induction, and COCs suppress FSH and ovulation.",
+              "text": "Which adverse effect of combined oral contraceptives is classically attributed to estrogen in older pharmacology texts?",
+              "explanation": "Older pharmacology textbooks attribute a slight, transient increase in breast cancer risk with combined oral contraceptives (COCs) to estrogen-driven breast epithelial proliferation. Contemporary cohort studies (Mørch et al., NEJM 2017; Fitzpatrick et al., PLOS Med 2023) show a similar ~20–30% relative risk increase across both combined and progestogen-only contraceptives, though absolute excess risk in young women is very low and balanced by lasting reductions in ovarian, endometrial, and colorectal cancer risk. Evidence linking progestins directly to clinical depression is mixed. Rifampicin reduces COC efficacy via CYP3A4 induction, and COCs suppress FSH and ovulation.",
               "options": [
-                "Depression attributed to progesterone",
-                "Increased risk of breast cancer attributed to estrogen",
+                "Depression / mood changes",
+                "Small, transient increase in breast cancer risk",
                 "Increased efficacy with rifampicin",
                 "Ovulation induction",
                 "Increased follicular FSH secretion"
@@ -61112,33 +61038,13 @@
               ],
               "repetitionCount": 1,
               "text": "What is one possible infectious explanation for a biologically false-positive VDRL result?",
-              "explanation": "VDRL detects nontreponemal anti-cardiolipin (reagin) antibodies rather than treponemal antigens, so acute or chronic non-syphilitic infections (such as HIV, hepatitis B/C, EBV, tuberculosis, leprosy, or malaria) can trigger biological false-positive reactions. The other options represent true syphilis stages.",
+              "explanation": "VDRL detects nontreponemal antibodies against cardiolipin-lecithin-cholesterol (lipoidal/reagin) antigens rather than treponemal-specific antibodies, so acute or chronic non-syphilitic infections (e.g., HIV, hepatitis B/C, EBV, tuberculosis, leprosy, malaria)—as well as autoimmune conditions such as SLE or APS and pregnancy—can cause biological false-positive reactions. Reactive nontreponemal tests require confirmation with a treponemal-specific test (e.g., TPPA, FTA-ABS, or EIA/CIA). The other options represent true syphilis stages.",
               "options": [
                 "Primary syphilis",
                 "Secondary syphilis",
                 "Latent syphilis",
                 "Infection other than syphilis",
                 "Neurosyphilis"
-              ],
-              "correctIndex": 3,
-              "topic": "Infections of the Genital System & STDs"
-            },
-            {
-              "id": "MUG3-CH301-MICR-9002",
-              "type": "mcq",
-              "lecture": 2,
-              "sources": [
-                "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2018/2019/2020 | Q p.267, A p.268"
-              ],
-              "repetitionCount": 1,
-              "text": "A man with a painful genital ulcer has multinucleated giant cells and intranuclear inclusion bodies in the lesion sample. What is the causative virus?",
-              "explanation": "Herpes simplex virus (HSV) causes painful genital vesicles and ulcers whose scrapings (Tzanck smear) classically show multinucleated giant cells with nuclear molding and eosinophilic Cowdry type A intranuclear inclusions. The other listed viruses do not produce this genital ulcer presentation.",
-              "options": [
-                "Rubella virus",
-                "Parvovirus B19",
-                "Human papillomavirus",
-                "Herpes simplex virus (HSV)",
-                "Hepatitis B virus"
               ],
               "correctIndex": 3,
               "topic": "Infections of the Genital System & STDs"
@@ -61152,7 +61058,7 @@
               ],
               "repetitionCount": 1,
               "text": "Which virus can cause nongonococcal urethritis?",
-              "explanation": "Herpes simplex virus (HSV) is a recognized viral cause of nongonococcal urethritis (NGU), often accompanied by meatitis, dysuria, or urethral/genital ulceration, alongside Chlamydia trachomatis and Mycoplasma genitalium. HPV, rubella, parvovirus B19, and hepatitis B virus do not typically cause acute NGU.",
+              "explanation": "Herpes simplex virus (classically HSV-2, though HSV-1 can also cause it) is a recognized viral cause of nongonococcal urethritis (NGU)—distinct from bacterial causes such as Chlamydia trachomatis and Mycoplasma genitalium—and is often accompanied by meatitis, dysuria, or urethral/genital ulceration. HPV, rubella, parvovirus B19, and hepatitis B virus do not typically cause acute NGU.",
               "options": [
                 "Human papillomavirus",
                 "Rubella virus",
@@ -61173,7 +61079,7 @@
               ],
               "repetitionCount": 2,
               "text": "What is the role of lactic acid produced by normal vaginal flora?",
-              "explanation": "Normal vaginal Lactobacillus flora ferment glycogen into lactic acid, maintaining a low, acidic vaginal pH (~3.8–4.5) that suppresses overgrowth of pathogenic anaerobes, Gardnerella, and other opportunists. It neither damages normal vaginal epithelium nor makes the vagina alkaline.",
+              "explanation": "In reproductive-age women, estrogen promotes glycogen deposition in vaginal epithelium, which normal Lactobacillus species metabolize into lactic acid. This maintains an acidic vaginal pH (~3.8–4.5) that suppresses overgrowth of pathogenic anaerobes, Gardnerella, and other opportunists (loss of lactobacilli raises pH >4.5, as in bacterial vaginosis). It neither damages normal vaginal epithelium nor makes the vagina alkaline.",
               "options": [
                 "Promotes pathogenic overgrowth",
                 "Destroys all vaginal epithelial cells",
@@ -61194,7 +61100,7 @@
               ],
               "repetitionCount": 2,
               "text": "A smear from the base of a painful genital vesicle shows which characteristic finding in herpes?",
-              "explanation": "A Giemsa-stained Tzanck smear scraped from the base of a painful genital vesicle shows multinucleated giant cells and intranuclear inclusions characteristic of herpesvirus infection. Acid-fast bacilli indicate mycobacteria, diplococci indicate gonorrhea, germ tubes indicate Candida, and trophozoites indicate Trichomonas.",
+              "explanation": "A Giemsa-stained Tzanck smear scraped from the base of a painful genital vesicle shows multinucleated giant cells (nuclear molding/ground-glass nuclei; Cowdry A inclusions are better seen on H&E/Pap stains) characteristic of herpesvirus (HSV/VZV), though HSV PCR is preferred per CDC 2021 guidelines because Tzanck smear has low sensitivity and cannot type HSV-1/2 or distinguish VZV. Acid-fast bacilli indicate mycobacteria, Gram-negative intracellular diplococci indicate Neisseria gonorrhoeae, germ tubes indicate Candida albicans, and motile trophozoites indicate Trichomonas vaginalis.",
               "options": [
                 "Acid-fast bacilli",
                 "Multinucleated giant cells on Giemsa-stained Tzanck smear",
@@ -61214,7 +61120,7 @@
               ],
               "repetitionCount": 1,
               "text": "Which statement about rubella vaccination and pregnancy is correct?",
-              "explanation": "The rubella (MMR) vaccine is a live attenuated viral vaccine and is contraindicated during pregnancy because of theoretical fetal infection risk; women should avoid pregnancy for 28 days after vaccination. It prevents congenital rubella rather than treating established fetal or neonatal disease.",
+              "explanation": "The rubella (MMR) vaccine is a live attenuated viral vaccine and is contraindicated during pregnancy because of theoretical fetal infection risk; women should avoid pregnancy for 28 days after vaccination. It prevents congenital rubella rather than treating established fetal or neonatal disease. However, inadvertent vaccination during pregnancy or conception within 28 days is not an indication to terminate the pregnancy, as surveillance registries have documented no cases of congenital rubella syndrome attributable to the vaccine strain.",
               "options": [
                 "Live attenuated rubella vaccine is contraindicated during pregnancy",
                 "Vaccine is indicated to treat neonatal cataract",
@@ -61234,7 +61140,7 @@
               ],
               "repetitionCount": 1,
               "text": "Which organism exhibits characteristic tumbling motility?",
-              "explanation": "Listeria monocytogenes exhibits characteristic tumbling motility in wet mounts when grown at room temperature (20–25°C) due to peritrichous flagella, whereas motility is markedly reduced at 37°C. The other listed organisms—including Streptococcus agalactiae and Haemophilus ducreyi—are non-motile.",
+              "explanation": "Listeria monocytogenes exhibits characteristic tumbling motility in wet mounts when grown at room temperature (20–25°C) due to peritrichous flagella, whereas flagellar expression is downregulated at 37°C (where it uses intracellular ActA-mediated actin motility). The other listed organisms lack flagellar/tumbling motility: Streptococcus agalactiae and Haemophilus ducreyi are non-motile, Candida albicans is a non-motile yeast, and Neisseria gonorrhoeae lacks flagella (exhibiting only Type IV pilus-mediated twitching motility).",
               "options": [
                 "Haemophilus ducreyi",
                 "Listeria monocytogenes",
@@ -61253,8 +61159,8 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2023 / 2024 | Q p.326, A p.327"
               ],
               "repetitionCount": 1,
-              "text": "Low birth weight, microcephaly and cataract suggest which congenital infection?",
-              "explanation": "Low birth weight (IUGR), microcephaly, and congenital cataracts strongly suggest congenital rubella syndrome (CRS), caused by transplacental rubella infection during early pregnancy. The classic CRS triad comprises cataracts, sensorineural hearing loss, and congenital heart defects such as patent ductus arteriosus.",
+              "text": "Low birth weight, microcephaly, and cataract suggest which congenital infection?",
+              "explanation": "Low birth weight (often reflecting intrauterine growth restriction), microcephaly, and congenital cataracts strongly suggest congenital rubella syndrome (CRS), caused by first-trimester transplacental rubella infection. The classic CRS triad comprises cataracts, sensorineural hearing loss, and congenital heart defects such as patent ductus arteriosus and branch pulmonary artery stenosis.",
               "options": [
                 "Neonatal candidiasis",
                 "Congenital HPV infection",
@@ -61300,7 +61206,7 @@
               ],
               "repetitionCount": 1,
               "text": "Which complication may occur in a pregnant woman with trichomoniasis?",
-              "explanation": "Trichomonas vaginalis infection during pregnancy triggers genital tract inflammation associated with premature labor, preterm delivery, premature rupture of membranes (PROM), and low birth weight. Oral metronidazole is the standard treatment for symptomatic pregnant patients and their sexual partners.",
+              "explanation": "Trichomonas vaginalis infection during pregnancy triggers genital tract inflammation associated with premature labor, preterm delivery, PROM, and low birth weight. Oral metronidazole (500 mg twice daily for 7 days in pregnant women—safe in any trimester; single 2 g dose for male partners) is standard therapy for symptomatic pregnant patients and their sexual partners; tinidazole is avoided in pregnancy. The distractors reflect rubella (cataract), HPV 6/11 (laryngeal papillomas), GTD (hydatidiform mole), and parvovirus B19 (fetal hydrops).",
               "options": [
                 "Congenital cataract",
                 "Premature labor",
@@ -61319,12 +61225,12 @@
                 "Urogenital_Final_Part_2_Past_Exams.pdf | Final 2 | 2023 / 2024 | Q p.249, A p.250"
               ],
               "repetitionCount": 1,
-              "text": "Which factor is listed in the textbook as predisposing to symptomatic Trichomonas vaginalis infection?",
-              "explanation": "Unlike normal Lactobacillus flora, acidic vaginal pH, circumcision, or abstinence—all protective against infection—oral contraceptive pills are classically listed in textbooks as a potential predisposing factor for symptomatic Trichomonas vaginalis due to hormonal effects on the vaginal epithelium, though modern epidemiological data are mixed.",
+              "text": "According to the ASU Urogenital Module textbook, which factor predisposes to symptomatic Trichomonas vaginalis infection?",
+              "explanation": "Unlike protective Lactobacillus flora, acidic vaginal pH, male circumcision (~48% lower risk in female partners in the Rakai RCT), or abstinence, older textbooks list oral contraceptive pills (OCPs) as a predisposing factor for symptomatic trichomoniasis. However, modern CDC/StatPearls evidence does not recognize OCPs as an independent risk factor once sexual behavior and condom use are controlled for.",
               "options": [
-                "Normal lactobacillus flora as a protective factor",
+                "Normal Lactobacillus-dominant flora",
                 "Absence of sexual exposure",
-                "Low vaginal pH as a protective factor",
+                "Low (acidic) vaginal pH",
                 "Male circumcision",
                 "Oral contraceptive pills"
               ],

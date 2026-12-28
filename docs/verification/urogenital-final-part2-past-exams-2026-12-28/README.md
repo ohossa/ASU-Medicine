@@ -56,3 +56,35 @@ CI run `5211880` failed solely because `src/app/generated/bankManifest.json` had
 - **Existing cross-chapter note:** Previously imported `Final 2` duplicates already living in `ch 201–207` were left in place to preserve stable IDs and chapter history (per `QUESTION_IMPORT_WORKFLOW.md` §8.5, §8.7).
 - **Text quality limitation:** Two minor institutional/course-scoping notes (`FP2-110` textbook vs mixed modern data for OCPs & trichomoniasis; `FP2-080` merged into existing `"slightly acidic"` `MUG3-CH203-PHYS-0117`) are documented transparently in explanations.
 - **UI/Device check:** Automated loader/grading/integration tests and production build executed; live browser visual QA is outside this CLI step.
+
+
+## Pass 2 Adversarial 6-Angle Audit & Fixes (2026-12-28)
+All 6 audit angles completed (4 independent subagent reports: Raw PDF Fidelity, Merge Fidelity 197/197, Medical Part A 27/27, Medical Part B 23/23; plus deterministic Duplicate & Taxonomy/Hygiene sweeps across the full bank after 2 subagents hit transient HTTP 429 quota limits).
+
+- **Updated `MUG-3.json` SHA-256:** `df1789159e01d958f4e013f591dc595674d8cc1d343f3297272b7fc9f5c0bb13` (`3,631,339` bytes)
+- **Net reconciliation (250 / 250):**
+  - `ADDED_NEW`: `50 → 45` (`-9` missed duplicates merged into existing survivors, `+4` false merges restored as new Past Exams MCQs)
+  - `MERGED_EXISTING`: `181 → 186`
+  - `MERGED_INTERNAL_TO_EXISTING`: `10`, `MERGED_INTERNAL_TO_NEW`: `6` (`16` total; internal ledger target IDs resolved to canonical bank IDs)
+  - `EXCLUDED`: `3` (`FP2-027`, `FP2-163`, `FP2-231`)
+- **Post-Pass-2 `MUG-3.json` counts:**
+  - Total: `3,514 → 3,509` (`2,323` MCQ + `1,186` essay)
+  - Practice (`ch 1–8`): **`2,697` (unchanged)**
+  - Past Exams: `817 → 812`
+    - `ch 103`: `135 → 134` (`MUG3-CH205-PATH-0046` Assessment 2 Leydig cell tumor relocated to `ch 205 pathology L7`)
+    - `ch 201`: `44` (`-1` `FP2-046` merged to `MUG3-CH1-ANAT-0729`, `+1` `MUG3-CH203-PHYS-0036` relocated from `ch 205 pathology L15`)
+    - `ch 202`: `17` (`-1` `FP2-062` merged to `MUG3-CH2-HIST-9064`, `+1` `FP2-071` restored as `MUG3-CH202-HIST-9151`)
+    - `ch 203`: `24`
+    - `ch 205`: `44` (`-1` `PHYS-0036`, `+1` `PATH-0046`)
+    - `ch 206`: `12`
+    - `ch 207`: `33 → 34` (`+1` `FP2-151` restored as `MUG3-CH207-MICR-9266`)
+    - `ch 208`: `5 → 6` (`+1` `FP2-111` restored as `MUG3-CH208-PARA-9210`)
+    - `ch 209`: `10` (unchanged)
+    - `ch 301`: `292 → 286` (`-7` duplicate consolidations, `+1` `FP2-052` restored as `MUG3-CH301-ANAT-9003`)
+- **Key Pass 2 fixes:**
+  - **9 missed duplicates consolidated:** `FP2-046 → MUG3-CH1-ANAT-0729`, `FP2-056 → MUG3-CH301-HIST-0001`, `FP2-062 → MUG3-CH2-HIST-9064`, `FP2-065 (+FP2-066) → MUG3-CH202-HIST-9126`, `FP2-068 → MUG3-CH202-HIST-9135`, `FP2-073 → MUG3-CH2-HIST-9026`, `FP2-084 → MUG3-CH3-PHYS-7033`, `FP2-091 → MUG3-CH3-PHYS-7031`, `FP2-118 → MUG3-CH7-MICR-0328`.
+  - **4 false merges restored as new Past Exams MCQs:** `FP2-052 → MUG3-CH301-ANAT-9003`, `FP2-071 → MUG3-CH202-HIST-9151`, `FP2-111 → MUG3-CH208-PARA-9210`, `FP2-151 → MUG3-CH207-MICR-9266` (removed each occurrence's source tag from the old target).
+  - **Medical & explanation fixes:** Corrected `FP2-175` (`MUG3-CH301-PATH-9382`: late age at first childbirth is a *breast* carcinoma risk factor, high parity is a cervical carcinoma co-factor); tightened option cueing & evidence notes on `FP2-054`, `055`, `064`, `075`, `079`, `083`, `086`, `088`, `097`, `101`, `105`, `107`, `108`, `109`, `110`, `114`, `129`, `134`, `135`, `137`, `145`, `146`, `147`, `148`, `157`, `177`, `198`, `201`, `207`, `212`, `215`, `218`, `220`, `241` (`CYP17A1`), `243` (Mørch NEJM 2017 / Fitzpatrick PLOS Med 2023), and `249`.
+  - **Provenance honesty:** `FP2-021` (`MUG3-CH301-ANAT-9001`, blank template banner) relabeled `"Past exam (unlabeled banner)"` with en-dash `L1–L2`.
+  - **Survivor & global hygiene fixes:** `26` existing survivor defects fixed (including `3` leaked `"Supplementary revision:"` / CA2 meta-notes removed in `MUG3-CH205-PATH-0288`, `MUG3-CH203-PHYS-0130`, `MUG3-CH207-MICR-9260`; `HGPIN`, `anabolic steroids`, `meiosis I`, `phyllodes`, `37°C`, `Müllerian`, and lowercase option capitalization — fixing option indices on `MUG3-CH203-PHYS-9182` and `MUG3-CH201-ANAT-9078`), `2` chapter moves (`MUG3-CH203-PHYS-0036`, `MUG3-CH205-PATH-0046`), `5` stale `topic` labels synced, `27` `repetitionCount < len(sources)` fixed, and `6` Cyrillic homoglyphs normalized in `occurrences_parsed.json` (`FP2-168`).
+- **Verification note:** `src/app/generated/bankManifest.json` regenerated to match the new SHA-256; see final validation, test, build, and CI status in the commit summary.

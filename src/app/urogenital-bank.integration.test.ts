@@ -51,7 +51,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(bank.meta.moduleCode).toBe('MUG-3');
     expect(bank.meta.creditPoints).toBe(10);
     expect(bank.meta.totalMarks).toBe(200);
-    expect(rawQuestions.length).toBe(3514);
+    expect(rawQuestions.length).toBe(3509);
   });
 
   it('guarantees unique and well-formatted question IDs', () => {
@@ -112,7 +112,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     );
 
     expect(practiceCount).toBe(2697);
-    expect(pastCount).toBe(817);
+    expect(pastCount).toBe(812);
     expect(practiceCount + pastCount).toBe(rawQuestions.length);
   });
 
@@ -357,7 +357,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(smokerCase?.subQuestions?.[2]?.modelAnswer).toMatch(/Copper IUD/i);
     expect(smokerCase?.subQuestions?.[2]?.modelAnswer).toMatch(/avoid POP/i);
 
-    const enza = addedOnly.find((q) => /carries a risk of SEIZURES/i.test(q.text));
+    const enza = addedOnly.find((q) => /carries a notable risk of seizures/i.test(q.text));
     expect(enza?.explanation).toMatch(/Abiraterone.*prednisone/i);
 
     const trichPreg = addedOnly.find((q) => /Trichomonas vaginalis infection be treated during pregnancy/i.test(q.text));
@@ -493,9 +493,9 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     }
     expect(findQuestionById(newCases.find((c) => /Case 15/.test(c.text))!.id)?.chapter.id).toBe(7);
 
-    // Zero duplicate IDs and valid ch 301 parasitology addition (38 new Final 2 MCQs added Dec 28)
+    // Zero duplicate IDs and valid ch 301 parasitology addition (32 net Final 2 MCQs added Dec 28 after Pass 2 audit)
     const ch301 = bank.chapters.find((c) => c.id === 301)!;
-    expect(ch301.subjects.reduce((sum, s) => sum + s.questions.length, 0)).toBe(292);
+    expect(ch301.subjects.reduce((sum, s) => sum + s.questions.length, 0)).toBe(286);
     expect(ch301.subjects.find((s) => s.id === 'parasitology')!.questions).toHaveLength(3);
 
     // Pass 2 adversarial 6-agent audit regressions (dedup, routing, medical accuracy, formatting)
@@ -536,7 +536,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     expect(findQuestionById('MUG3-CH1-ANAT-0106')?.question.modelAnswer).toMatch(/External iliac artery and vein[\s\S]*Obliterated umbilical/);
   });
 
-  it('verifies December 2026 Urogenital_Final_Part_2_Past_Exams import (50 unique Past Exams MCQs, blind-audited)', () => {
+  it('verifies December 2026 Urogenital_Final_Part_2_Past_Exams import (45 net unique Past Exams MCQs after Pass 2 6-angle audit)', () => {
     const srcPrefix = 'Urogenital_Final_Part_2_Past_Exams.pdf';
     const touched = rawQuestions.filter((q) =>
       Array.isArray(q.sources) && q.sources.some((s: string) => s.startsWith(srcPrefix)),
@@ -546,7 +546,7 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     const added = rawQuestions.filter((q) =>
       Array.isArray(q.sources) && q.sources[0]?.startsWith(srcPrefix),
     );
-    expect(added).toHaveLength(50);
+    expect(added).toHaveLength(45);
 
     // Every new question must reside in bankSection === 'past-exams' (ch 201-208 or ch 301), never practice ch 1-8
     const pastExamIds = new Set(
@@ -566,6 +566,11 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
       expect(checkAnswerCorrect(q as any, q.correctIndex!), `${q.id} grading`).toBe(true);
     }
 
+    // Zero leaked editorial meta-notes anywhere in MUG-3
+    for (const q of rawQuestions) {
+      expect(JSON.stringify(q), `${q.id} meta-note leak`).not.toMatch(/Supplementary revision:|outside the assigned (?:CA2 )?pages|detail is supplementary for CA2/i);
+    }
+
     // Excluded flawed/ambiguous source items must NOT appear in the student bank
     expect(rawQuestions.some((q) => /true regarding Prostatic cancer/i.test(q.text))).toBe(false);
     expect(rawQuestions.some((q) => /androgen receptor blocker is listed as needing corticosteroids/i.test(q.text))).toBe(false);
@@ -574,15 +579,26 @@ describe('Integrated Urogenital question bank (MUG-3)', () => {
     // Existing clean prostate fluid wording preserved (not overwritten with 'alkaline')
     expect(findQuestionById('MUG3-CH203-PHYS-0117')?.question.options?.[0]).toMatch(/slightly acidic/i);
 
-    // Key new items spot-checked across CA-2 and Final 2 (ch 301)
+    // Key new, merged, restored, relocated & Pass 2-fixed items verified
     expect(findQuestionById('MUG3-CH202-HIST-9148')?.question.options?.[1]).toBe('23 dyad chromosomes');
-    expect(findQuestionById('MUG3-CH202-HIST-9149')?.question.options?.[3]).toBe('Pseudostratified columnar epithelium with stereocilia');
-    expect(findQuestionById('MUG3-CH301-HIST-9172')?.question.options?.[1]).toBe('Corpora amylacea');
+    expect(findQuestionById('MUG3-CH202-HIST-9126')?.question.options?.[4]).toBe('Corpora amylacea');
+    expect(findQuestionById('MUG3-CH301-HIST-9172')).toBeNull();
+    expect(findQuestionById('MUG3-CH301-ANAT-9003')?.chapter.id).toBe(301);
+    expect(findQuestionById('MUG3-CH202-HIST-9151')?.chapter.id).toBe(202);
+    expect(findQuestionById('MUG3-CH208-PARA-9210')?.chapter.id).toBe(208);
+    expect(findQuestionById('MUG3-CH207-MICR-9266')?.chapter.id).toBe(207);
     expect(findQuestionById('MUG3-CH301-PARA-9001')?.chapter.id).toBe(301);
     expect(findQuestionById('MUG3-CH301-PHAR-9423')?.chapter.id).toBe(301);
     expect(findQuestionById('MUG3-CH301-MICR-9006')?.chapter.id).toBe(301);
     expect(findQuestionById('MUG3-CH301-PATH-9384')?.chapter.id).toBe(301);
     expect(findQuestionById('MUG3-CH206-PHAR-9404')?.chapter.id).toBe(206);
+    expect(findQuestionById('MUG3-CH301-PATH-9382')?.question.explanation).toMatch(/breast carcinoma/i);
+    expect(rawQuestions.find((q) => q.id === 'MUG3-CH301-ANAT-9001')?.sources?.[0]).toContain('Past exam (unlabeled banner)');
+    expect(findQuestionById('MUG3-CH203-PHYS-0036')?.chapter.id).toBe(201);
+    expect(findQuestionById('MUG3-CH205-PATH-0046')?.chapter.id).toBe(205);
+    expect(findQuestionById('MUG3-CH203-PHYS-9182')?.question.options?.[1]).toBe('Progesterone');
+    expect(findQuestionById('MUG3-CH203-PHYS-9182')?.question.options?.[2]).toBe('Luteinizing hormone');
+    expect(findQuestionById('MUG3-CH201-ANAT-9078')?.question.options?.[1]).toBe('Clitoris');
   });
 
   it('allows question retrieval by ID across the entire bank', () => {
