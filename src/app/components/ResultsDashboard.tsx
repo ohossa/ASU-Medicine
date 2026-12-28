@@ -1,3 +1,4 @@
+import { studentFeedback } from '../utils/studentFeedback';
 import {topicScores,questionScore,type TopicScore} from '../learning/customPractice';
 import './topic-practice.css';
 import { ReportQuestionButton } from '../reports/ReportQuestion';
@@ -775,6 +776,7 @@ export function ResultsDashboard({
           </div>
         ) : (
           visible.map(({ q, i }) => {
+          const feedback = studentFeedback(q);
             const ans = answers[i];
             const correct = correctness[i];
             const isFlagged = flaggedQuestions.has(i);
@@ -809,9 +811,9 @@ export function ResultsDashboard({
                 {renderAnswerReview(q, ans)}
 
                 {/* Toggle collapsers */}
-                {(q.explanation || q.keyConcept) && (
+                {(feedback.explanation || feedback.keyConcept) && (
                   <div className="mt-5 flex flex-wrap gap-2 border-t border-gray-200 dark:border-white/[0.05] pt-4">
-                    {q.explanation && (
+                    {feedback.explanation && (
                       <button
                         onClick={() => toggleSet(setOpenExplanations, i)}
                         className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer btn-press ${
@@ -823,7 +825,7 @@ export function ResultsDashboard({
                         <Lightbulb size={13} /> Explanation
                       </button>
                     )}
-                    {q.keyConcept && (
+                    {feedback.keyConcept && (
                       <button
                         onClick={() => toggleSet(setOpenConcepts, i)}
                         className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer btn-press ${
@@ -838,20 +840,20 @@ export function ResultsDashboard({
                   </div>
                 )}
 
-                {q.explanation && openExplanations.has(i) && (
+                {feedback.explanation && openExplanations.has(i) && (
                   <div className="mt-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.03] dark:bg-amber-500/[0.05] p-4 transition-all">
                     <p className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-400">
                       <Lightbulb size={13} /> Explanation
                     </p>
-                    <p className="text-sm leading-relaxed text-gray-700 dark:text-white/75">{q.explanation}</p>
+                    <p className="text-sm leading-relaxed text-gray-700 dark:text-white/75">{feedback.explanation}</p>
                   </div>
                 )}
-                {q.keyConcept && openConcepts.has(i) && (
+                {feedback.keyConcept && openConcepts.has(i) && (
                   <div className="mt-3 rounded-xl border border-sky-500/20 bg-sky-500/[0.03] dark:bg-sky-500/[0.05] p-4 transition-all">
                     <p className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
                       <Bookmark size={13} /> Key Concept
                     </p>
-                    <p className="text-sm leading-relaxed text-gray-700 dark:text-white/75">{q.keyConcept}</p>
+                    <p className="text-sm leading-relaxed text-gray-700 dark:text-white/75">{feedback.keyConcept}</p>
                   </div>
                 )}
               </div>

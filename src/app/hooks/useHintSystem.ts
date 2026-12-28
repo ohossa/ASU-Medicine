@@ -1,3 +1,4 @@
+import { studentFeedback } from '../utils/studentFeedback';
 /**
  * useHintSystem.ts
  *
@@ -86,8 +87,7 @@ export function useHintSystem({
             questionText: question.text,
             options: question.options,
             correctIndex: question.correctIndex,
-            explanation: question.explanation,
-            keyConcept: question.keyConcept,
+            ...studentFeedback(question),
             subject: question.subjectColor,
             chapter: question.chapterTitle,
             previousAttempts: 1, // always >=1 since triggered after wrong answer

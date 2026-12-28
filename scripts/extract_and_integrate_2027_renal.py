@@ -11,6 +11,10 @@ departmental model answers, deduplicates against src/imports/year-3/semester-1/M
 integrates new verified questions, updates review ledger and manifest, and verifies all gates.
 """
 
+# Historical replay only. Its templates and one-off writes violate the current review workflow.
+if __name__ == "__main__":
+    raise SystemExit("Retired question writer. Use QUESTION_IMPORT_WORKFLOW.md and scripts/question_drop.py.")
+
 import os
 import re
 import json

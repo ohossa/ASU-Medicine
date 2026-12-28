@@ -1,3 +1,4 @@
+import { lectureNumber, syllabusNumber } from '../../shared/lecture';
 function readTrackerStorage(key: string): string | null {
   try { return typeof window === 'undefined' ? null : localStorage.getItem(key); }
   catch { return null; }
@@ -107,7 +108,7 @@ const lookupModule = (mCode: string): ModuleInfo | null => {
 };
 
 const lectureKeys = (subject: SubjectData): string[] =>
-  Array.from({ length: Math.max(0, subject.lectureCount) }, (_, i) => `${subject.id}_L${i + 1}`);
+  Array.from({ length: Math.max(0, subject.lectureCount) }, (_, i) => `${subject.id}_L${syllabusNumber(subject, lectureNumber(subject, i))}`);
 
 const emptyChapterState = (): ChapterState => ({
   studied: false,
@@ -701,7 +702,7 @@ export function SyllabusTrackerPage({ userButton }: { userButton?: React.ReactNo
                                   <div className="lec-checks">
                                     <button
                                       className={`micro studied ${ls.studied ? 'on' : ''}`}
-                                      onClick={() => toggleLecture(activeChapter.id, sub.id, li + 1, 'studied')}
+                                      onClick={() => toggleLecture(activeChapter.id, sub.id, syllabusNumber(sub, lectureNumber(sub, li)), 'studied')}
                                     >
                                       <span className="box">
                                         <Check size={11} strokeWidth={3} />
@@ -710,7 +711,7 @@ export function SyllabusTrackerPage({ userButton }: { userButton?: React.ReactNo
                                     </button>
                                     <button
                                       className={`micro revised ${ls.revised ? 'on' : ''}`}
-                                      onClick={() => toggleLecture(activeChapter.id, sub.id, li + 1, 'revised')}
+                                      onClick={() => toggleLecture(activeChapter.id, sub.id, syllabusNumber(sub, lectureNumber(sub, li)), 'revised')}
                                     >
                                       <span className="box">
                                         <Check size={11} strokeWidth={3} />

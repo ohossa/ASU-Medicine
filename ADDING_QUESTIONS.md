@@ -1,5 +1,13 @@
 # Adding questions to ASU Medical Portal
 
+Set `BATCH` to the exact approved JSON file inside its module’s `_ready` folder before running any selected import. Use an absolute path or a path relative to the repository root. Use `--only "$BATCH"` for both preview and any authorized write. Omitting `--only` selects the entire queue. Never move a draft or review record into that queue.
+
+To recheck local work, run `npm run verify:questions` from the portal root. It runs intake fixtures, checks student feedback, regenerates the bank manifest, tests the app, typechecks and builds the site. It does not import or publish.
+
+For mixed folders or downloaded ZIPs, start with [local intake](question-workflow/LOCAL_INTAKE.md). Choose **Question Intake → Modules → year → semester → module → 00 Drop Here**. Use the top-level **Drop Here** for unfiled downloads. Open the resulting job’s **START HERE.html**. Resume from its manifest and review queue before converting to website JSON.
+
+For every new parent and child, give the student one or two plain sentences explaining the decisive feature, mechanism or exception. Include a contrast only when it helps. Keep original wording, answer keys, citations, textbook and faculty names, page references and confidence notes in the private ledger. Omit headings, Markdown wrappers, answer echoes, generic filler and redundant key concepts. Hold the item if the evidence cannot support a reason.
+
 Use **[CONVERSION_PROMPTS_MASTER.md](./CONVERSION_PROMPTS_MASTER.md)**, Portable v3. It is a single self-contained prompt for any capable AI chat, including one without this repository or our conversation.
 
 For your exact upload-to-live sequence and ready-to-copy requests, use **[START_TO_FINISH.md](./question-workflow/START_TO_FINISH.md)**.
@@ -23,14 +31,14 @@ For your exact upload-to-live sequence and ready-to-copy requests, use **[START_
 Run from the repository after inspecting current code, runner availability and the intended queued files:
 
 ```sh
-npx tsx data-format-v2/scripts/import-ready.ts --dry-run --strict
+npx tsx data-format-v2/scripts/import-ready.ts --only "$BATCH" --dry-run --strict
 npx tsx data-format-v2/scripts/validate-banks.ts
 npx vitest run src/app/git-assessment2-intake.test.ts src/app/git-ca2-intake.test.ts src/app/git-bank.integration.test.ts src/app/urogenital-bank.integration.test.ts
 npm test
 npm run build
 ```
 
-After a satisfactory staged result, backup and authorization to import, the bulk mutation command is `npx tsx data-format-v2/scripts/import-ready.ts --strict`. It scans every `_ready` folder; do not run it blindly on historical files. The single-batch importer writes directly and needs equivalent staging/backup precautions.
+After a satisfactory staged result, backup and authorization to import, the bulk mutation command is `npx tsx data-format-v2/scripts/import-ready.ts --only "$BATCH" --strict`. Omitting the selector scans every `_ready` folder. Do not run it blindly on historical files. The single-batch importer writes directly and needs equivalent staging/backup precautions.
 
 Verify actual routes, preserved fields, duplicate handling and every `needsReview` entry. “Strict” and a zero exit code do not establish that every incoming item was accepted. Do not change existing question IDs, delete unrelated content, or reorder existing lecture indices as an incidental import effect.
 

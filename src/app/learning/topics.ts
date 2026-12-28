@@ -1,3 +1,4 @@
+import { lectureNumber } from '../../../shared/lecture';
 import type { SubjectData } from "../types";
 export function studyTopics(subject: SubjectData) {
   if (!subject.lectureNames?.length)
@@ -7,8 +8,8 @@ export function studyTopics(subject: SubjectData) {
   return subject.lectureNames
     .map((name, i) => ({
       name,
-      lecture: i + 1,
-      questions: subject.questions.filter((q) => (q.lecture ?? 1) === i + 1),
+      lecture: lectureNumber(subject, i),
+      questions: subject.questions.filter((q) => (q.lecture ?? 1) === lectureNumber(subject, i)),
     }))
     .filter((t) => t.questions.length);
 }

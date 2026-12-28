@@ -841,9 +841,14 @@
           "name": "Biostatistics & Research Methodology",
           "iconName": "Stethoscope",
           "lectures": "Practical 2",
-          "lectureCount": 1,
+          "lectureCount": 2,
           "lectureNames": [
-            "Estimation & Central Limit Theorem"
+            "Estimation & Central Limit Theorem",
+            "Estimation & Central Limit Theorem \u00b7 MCQ practice"
+          ],
+          "lectureNumbers": [
+            1,
+            2
           ],
           "questions": [
             {
@@ -1681,9 +1686,14 @@
           "name": "Biostatistics & Research Methodology",
           "iconName": "Stethoscope",
           "lectures": "Practical 3",
-          "lectureCount": 1,
+          "lectureCount": 2,
           "lectureNames": [
-            "Hypothesis Testing Concepts & Decision Rules"
+            "Hypothesis Testing Concepts & Decision Rules",
+            "Hypothesis Testing Concepts & Decision Rules \u00b7 MCQ practice"
+          ],
+          "lectureNumbers": [
+            1,
+            3
           ],
           "questions": [
             {

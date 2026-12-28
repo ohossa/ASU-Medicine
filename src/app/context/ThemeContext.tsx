@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState, useCallback } from 'react';
-import { triggerCloudSync } from '../hooks/useCloudSync';
+import { triggerCloudSync } from '../services/cloudSyncTrigger';
 import { STARLIGHT_STORAGE_KEY } from '../config/secretThemes';
 export { ThemeContext } from './ThemeContextValue';
 import { ThemeContext } from './ThemeContextValue';
@@ -58,10 +58,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const update = (event: StorageEvent) => {
-      if (event.key === 'theme' || event.key === null) {
+      if (event.key === 'theme' || event.key == null) {
         setIsDark(readTheme());
       }
-      if (event.key === STARLIGHT_STORAGE_KEY || event.key === null) {
+      if (event.key === STARLIGHT_STORAGE_KEY || event.key == null) {
         setIsStarlight(readStarlight());
       }
     };
@@ -71,8 +71,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggleTheme = useCallback(() => {
     setIsStarlight(false);
-    setIsDark(d => !d);
-  }, []);
+    setIsDark(dark => !(isStarlight || dark));
+  }, [isStarlight]);
 
   const toggleStarlight = useCallback(() => {
     setIsStarlight(s => !s);

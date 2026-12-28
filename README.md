@@ -11,27 +11,32 @@
 
 ## Overview
 
-A-Plus is a high-speed, altruistic medical training portal built to solve fragmented PDF question banks. It provides chapter-by-chapter MCQs, clinical spotters, detailed explanations, and spaced repetition.
+A-Plus is a free, independent student project built and maintained by Omar Hossam. Students can practise questions, inspect clinical specimens, resume sessions and review progress in English and Arabic.
 
-- **29,864+ Medically Audited Questions** across 42 modules (Years 1–3).
-- **100% Free & Altruistic** — Zero paywalls, zero ads, zero corporate tracking.
-- **Independent Student Initiative** — Built and maintained by Omar Hossam (Ain Shams Medical Student).
-- **Apple Studio UI/UX** — Designed under [Apple Human Interface Guidelines](.agents/skills/apple-design/SKILL.md) for focus and high-contrast clinical scanning.
+Check the [module catalog](src/app/data.ts) and [bank manifest](src/app/generated/bankManifest.json) for current availability. Medical review status depends on the source and release records for each bank.
 
 ---
 
+See [the local handoff](PROJECT.md) for AI guidance, module sheets, guest previews and checkout checks.
+
+## Local question intake
+
+Start with the [drop folder guide](question-workflow/LOCAL_INTAKE.md) for mixed downloads. Use the [review and import workflow](QUESTION_IMPORT_WORKFLOW.md) to verify the selected source packet. Run `npm run verify:questions` on a machine with the intake dependencies. The standard Node 24 test command also refreshes the bank manifest and checks for visible feedback templates before running the application tests.
+
 ## Technology Stack
 
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, Framer Motion
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, Motion
 - **Database & Sync:** Cloudflare D1 for relational records and R2 for account progress blobs
 - **Authentication:** Clerk sessions and server-side authorization
-- **AI Medical Tutor:** Deployment-configured provider and model. See the [tutor model runbook](docs/AI_TUTOR_MODEL_MIGRATION.md).
+- **AI Medical Tutor:** Deployment-configured provider and model. See the [tutor adapter guide](AI_HINT_SETUP.md).
 - **Deployment:** Vercel serves asu.codes and the APIs. GitHub Actions also builds and deploys the static Pages mirror.
 - **Testing:** Vitest, TypeScript, the Vite production build, and browser smoke checks
 
 ---
 
 ## Quick Start
+
+Use Node.js 24.x as specified in [package.json](package.json). The development and build hooks regenerate the manifest, version files and sitemap. Inspect generated changes before staging.
 
 ```bash
 # Install dependencies
@@ -51,10 +56,11 @@ npm run build
 
 ## Documentation & Maintainer Guides
 
+- [Project instructions](AGENTS.md) and [workflow directory](docs/AGENT_SKILLS_AND_MEMORY_PLAYBOOK.md)
 - [Question intake and verified release](QUESTION_IMPORT_WORKFLOW.md)
 - [Website navigation, Apple design and release checks](WEBSITE_UI_WORKFLOW.md)
 - [My Progress, session restoration and sync recovery](docs/LEARNING_PROGRESS_XP.md)
 - [Cloudflare, Vercel and storage operations](docs/CLOUDFLARE_MIGRATION.md)
 - [Brand identity specification & design system](docs/BRANDING.md)
-- [Master architecture encyclopedia](docs/ARCHITECTURE_ENCYCLOPEDIA.md)
+- [Architecture and verification map](docs/ARCHITECTURE_ENCYCLOPEDIA.md)
 - [Question schema & importer specification](data-format-v2/schema.md)

@@ -6,7 +6,12 @@
   "scripts": {
     "build": "npm run typecheck && vite build && node scripts/prerender-seo-shells.mjs",
     "dev": "vite",
+    "preview:study": "npm run dev -- --host 127.0.0.1 --port 5184 --strictPort",
+    "context": "node scripts/project-context.mjs",
+    "context:check": "node --test scripts/test-project-context.mjs && node scripts/project-context.mjs --check",
+    "pretest": "node scripts/generate-bank-manifest.mjs && node scripts/audit-student-feedback.ts --check",
     "test": "vitest run",
+    "verify:questions": "python3 scripts/test_question_drop.py && python3 scripts/test_module_library.py && python3 scripts/test_package_question_workflow.py && node --test scripts/test-explanation-handoff.mjs && npm test && npm run context:check && npm run build",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.api.json",

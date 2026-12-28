@@ -10,7 +10,7 @@ export interface QuizSession {
   flaggedQuestions: Set<number>;
 }
 
-function isAnswered(q: Question, a: unknown): boolean {
+export function isAnswered(q: Question, a: unknown): boolean {
   if (a === undefined || a === null) return false;
   switch (q.type) {
     case 'essay':

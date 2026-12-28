@@ -1,3 +1,4 @@
+import { lectureNumber, syllabusNumber } from '../../../shared/lecture';
 import {useUser} from '@clerk/clerk-react';
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { Check, Edit3, X, Calendar, ChevronDown, ChevronUp, BookOpen, Layers, Target, GraduationCap } from 'lucide-react';
@@ -71,7 +72,7 @@ const emptyChapterState = (): ChapterState => ({
 });
 
 const lectureKeys = (subject: SubjectData): string[] =>
-  Array.from({ length: Math.max(0, subject.lectureCount) }, (_, i) => `${subject.id}_L${i + 1}`);
+  Array.from({ length: Math.max(0, subject.lectureCount) }, (_, i) => `${subject.id}_L${syllabusNumber(subject, lectureNumber(subject, i))}`);
 
 const BASE_FIELDS: { field: BaseField; labelKey: string; Icon: typeof BookOpen }[] = [
   { field: 'studied', labelKey: 'studied', Icon: BookOpen },
@@ -637,13 +638,13 @@ export function SyllabusTracker({ moduleCode, moduleName, chapters, onClose }: P
                                                             checked={ls.studied}
                                                             color={subject.id}
                                                             text={label('studied')}
-                                                            onToggle={() => toggleLecture(chapter.id, subject.id, i + 1, 'studied')}
+                                                            onToggle={() => toggleLecture(chapter.id, subject.id, syllabusNumber(subject, lectureNumber(subject, i)), 'studied')}
                                                           />
                                                           <CheckBox
                                                             checked={ls.revised}
                                                             color={subject.id}
                                                             text={label('revised')}
-                                                            onToggle={() => toggleLecture(chapter.id, subject.id, i + 1, 'revised')}
+                                                            onToggle={() => toggleLecture(chapter.id, subject.id, syllabusNumber(subject, lectureNumber(subject, i)), 'revised')}
                                                           />
                                                         </span>
                                                       </div>

@@ -25,14 +25,14 @@ export default async function handler(req:any,res:any){
     const entry=entries.find((e:any)=>String(e.question.id)===qId);
     if(!entry)return res.status(404).json({error:'Question not found.'});
     const bank=await readQuestionBank(moduleCode);
-    const chapters=bank.chapters?.map((c:any)=>({id:c.id,title:c.title,subjects:c.subjects?.map((s:any)=>({id:s.id,name:s.name,lectureCount:s.lectureCount,lectureNames:s.lectureNames}))}))??[];
+    const chapters=bank.chapters?.map((c:any)=>({id:c.id,title:c.title,subjects:c.subjects?.map((s:any)=>({id:s.id,name:s.name,lectureCount:s.lectureCount,lectureNames:s.lectureNames,lectureNumbers:s.lectureNumbers}))}))??[];
     return res.status(200).json({entry,chapters});
    }
    const entries=await service.list(token,moduleCode),search=String(query.search??'').toLowerCase().slice(0,200);
    const offset=Number(query.offset??0);if(!Number.isSafeInteger(offset)||offset<0||offset>100000)throw new ReportError(400,'Invalid page.');
    const filtered=entries.filter((e:any)=>!search||[e.question.text,e.question.id,e.subjectName,e.chapterTitle].some(v=>String(v).toLowerCase().includes(search)));
    const bank=await readQuestionBank(moduleCode);
-   const chapters=bank.chapters.map((c:any)=>({id:c.id,title:c.title,subjects:c.subjects.map((s:any)=>({id:s.id,name:s.name,lectureCount:s.lectureCount,lectureNames:s.lectureNames}))}));
+   const chapters=bank.chapters.map((c:any)=>({id:c.id,title:c.title,subjects:c.subjects.map((s:any)=>({id:s.id,name:s.name,lectureCount:s.lectureCount,lectureNames:s.lectureNames,lectureNumbers:s.lectureNumbers}))}));
    return res.status(200).json({questions:filtered.slice(offset,offset+25),total:filtered.length,chapters});
   }
   if(!['PATCH','POST','DELETE'].includes(req.method)){res.setHeader('Allow','GET, PATCH, POST, DELETE');return res.status(405).json({error:'Method not allowed.'});}

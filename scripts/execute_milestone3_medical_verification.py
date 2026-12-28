@@ -4,6 +4,10 @@ ASU Medical Portal: Milestone 3 Master Execution Engine
 Comprehensive Medical Key Verification, Rationale Grounding & Review Ledger Synchronization.
 """
 
+# Historical replay only. Its templates and one-off writes violate the current review workflow.
+if __name__ == "__main__":
+    raise SystemExit("Retired question writer. Use QUESTION_IMPORT_WORKFLOW.md and scripts/question_drop.py.")
+
 import os
 import sys
 import json

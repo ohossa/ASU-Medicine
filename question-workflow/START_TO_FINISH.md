@@ -1,6 +1,8 @@
 # From your PDFs to questions working on asu.codes
 
-The main prompt to upload first is **CONVERSION_PROMPTS_MASTER.md** (Portable v3, 2026-09-12). Its essential extraction, Pulse review, chapter organization, JSON format and integration instructions are embedded. A chat does not need this repository or our conversation to begin. At the later book stage, use the standalone **[CHAPTER_ORGANIZATION_PROMPT.md](./CHAPTER_ORGANIZATION_PROMPT.md)** for the detailed organization protocol; the master still works on its own.
+For mixed folders or downloaded ZIPs, start with [local intake](LOCAL_INTAKE.md). Choose **Question Intake → Modules → year → semester → module → 00 Drop Here**. Use the top-level **Drop Here** for unfiled downloads. Open the resulting job’s **START HERE.html**. Resume from its manifest and review queue before converting to website JSON.
+
+The main prompt to upload first is **CONVERSION_PROMPTS_MASTER.md** (Portable v3, 2026-12-27). Its essential extraction, Pulse review, chapter organization, JSON format and integration instructions are embedded. A chat does not need this repository or our conversation to begin. At the later book stage, use the standalone **[CHAPTER_ORGANIZATION_PROMPT.md](./CHAPTER_ORGANIZATION_PROMPT.md)** for the detailed organization protocol; the master still works on its own.
 
 No prompt can create unavailable vision, storage, repository or publishing access. Use a chat with PDF/image viewing for page reading; use a repository-capable agent for the final site changes. Keep the downloadable job files between stages rather than relying on chat memory.
 

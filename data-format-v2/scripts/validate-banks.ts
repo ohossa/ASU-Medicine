@@ -1,3 +1,4 @@
+import { hasLecture } from '../../shared/lecture';
 import { questionQualityIssues } from './question-quality';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -51,6 +52,7 @@ interface Subject {
   lectures: string;
   lectureCount: number;
   lectureNames?: string[];
+  lectureNumbers?: number[];
   questions: Question[];
 }
 
@@ -157,6 +159,15 @@ export function validateModuleFile(bank: QuestionBankFile): string[] {
         errors.push(`${subPrefix}: "name" must be a non-empty string.`);
       }
 
+      const numbers = subject.lectureNumbers;
+      if (numbers !== undefined && (
+        !Array.isArray(numbers) || !Array.isArray(subject.lectureNames) ||
+        numbers.length !== subject.lectureCount || new Set(numbers).size !== numbers.length ||
+        numbers.some(n => !Number.isSafeInteger(n) || n < 0)
+      )) {
+        errors.push(`${subPrefix}: "lectureNumbers" must give one unique nonnegative integer per named topic.`);
+      }
+
       // lectureNames validation
       if (subject.lectureNames) {
         if (!Array.isArray(subject.lectureNames)) {
@@ -205,6 +216,8 @@ export function validateModuleFile(bank: QuestionBankFile): string[] {
         // Lecture check
         if (typeof q.lecture !== 'number' || !Number.isInteger(q.lecture)) {
           errors.push(`${qLoc}: "lecture" must be an integer.`);
+        } else if (Array.isArray(subject.lectureNames) && (numbers === undefined || Array.isArray(numbers)) && !hasLecture(subject, q.lecture)) {
+          errors.push(`${qLoc}: "lecture" is not a declared topic.`);
         }
 
         // Type checks

@@ -1,13 +1,18 @@
 import { writeFileSync } from "node:fs";
-import { it, expect } from "vitest";
+import { beforeAll, it, expect } from "vitest";
 import {
   ensureDataLoaded,
   SYLLABUS_MODULES,
   getChaptersForModuleAndMode,
 } from "../data";
 import { buildSearchEntries, searchEntries } from "./engine";
-it("indexes the real published catalog and records broad-query costs", async () => {
+
+// Cold Vite transforms of the bank fixtures are setup, outside the search timing.
+beforeAll(async () => {
   await ensureDataLoaded();
+}, 15_000);
+
+it("indexes the real published catalog and records broad-query costs", () => {
   const start = performance.now();
   const sources = Object.entries(SYLLABUS_MODULES).flatMap(([y, sems]) =>
     Object.entries(sems).flatMap(([sem, mods]) =>

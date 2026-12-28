@@ -1,5 +1,7 @@
 # 🏥 ASU Medical Portal — Improvement Roadmap
 
+> Historical June 2026 snapshot. Start with [PROJECT.md](PROJECT.md) for current tasks and checks. Verify every finding again before acting.
+
 > **Purpose:** The best possible website to help ASU medical students in their journey.  
 > **Status:** Planning document — no code changed.  
 > **Last updated:** 2026-06-14  

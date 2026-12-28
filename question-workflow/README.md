@@ -1,5 +1,7 @@
 # ASU portable question workflow
 
+For mixed folders or downloaded ZIPs, start with [local intake](LOCAL_INTAKE.md). Choose **Question Intake → Modules → year → semester → module → 00 Drop Here**. Use the top-level **Drop Here** for unfiled downloads. Open the resulting job’s **START HERE.html**. Resume from its manifest and review queue before converting to website JSON.
+
 **Main prompt:** `../CONVERSION_PROMPTS_MASTER.md` — Portable v3. It is self-contained and can be attached to another AI chat. The essential adapted Pulse rules and website incoming JSON contract are inside; the original Pulse files are not runtime dependencies.
 
 **User guide:** `START_TO_FINISH.md` — what to upload and the exact sequence from PDFs to a verified live release.
@@ -32,4 +34,8 @@ The new user instruction to organize later supersedes the earlier chapter-first 
 
 `backups/2026-09-12/` contains the original website instructions. `backups/2026-09-12-portable-rewrite/` preserves the preceding combined version before the portable rewrite. `backups/2026-09-12-chapter-specialist/` preserves the guide/master before adding the standalone chapter prompt. Old backups are not active instructions.
 
-This update changes prompt/documentation artifacts only. It does not extract existing teaching/question PDFs, import questions, fix application code, or publish the website. Application-specific support must be checked by the integrating agent at import time.
+The portable package contains workflow instructions and destination metadata. Its local intake command creates review packets. Website imports and publication are separate steps. Application-specific support must be checked by the integrating agent at import time.
+
+## Refresh the portable workflow
+
+From the website checkout, run `python3 scripts/package_question_workflow.py /private/path/new-workflow.zip`. This refreshes the offline map from the local banks and packages the active workflow with a file checksum list. Use a new filename and keep private review jobs separate. Verify current hashes at import time.

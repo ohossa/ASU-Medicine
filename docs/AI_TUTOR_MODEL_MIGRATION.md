@@ -1,5 +1,7 @@
 # AI tutor model migration (2026-10-08)
 
+> Historical provider observations and pricing. Use [the current adapter guide](../AI_HINT_SETUP.md) and inspect the actual deployment before any authorized change.
+
 Codex development and design models are independent of the live tutor. Use the tutor provider settings below only for a requested student-facing model change. Report triage has separate provider settings.
 
 Both `meta/llama-3.1-8b-instruct` and `meta/llama-3.3-70b-instruct` returned HTTP 410 on production. Documentation pages persisted after retirement; the live `https://integrate.api.nvidia.com/v1/models` catalog excludes both endpoints.

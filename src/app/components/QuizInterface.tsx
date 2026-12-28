@@ -1,3 +1,4 @@
+import { studentFeedback } from '../utils/studentFeedback';
 import { examChoiceOrder } from '../preferences/examChoiceOrder';
 import { committedAnswerValue } from '../learning/committedAnswer';
 import { parseQuestionTable } from '../utils/questionTable';
@@ -226,6 +227,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
   const [revealedSubEssays, setRevealedSubEssays] = useState<Record<string, boolean>>({});
   const lastFocusedSubQ = useRef<string | null>(null);
   const question = questions[current];
+  const feedback = question && studentFeedback(question);
   const total = questions.length;
   useEffect(()=>{if(!childAnchor)return;const node=[...document.querySelectorAll<HTMLElement>('[data-case-child]')].find(n=>n.dataset.caseChild===childAnchor);node?.focus({preventScroll:true});node?.scrollIntoView({block:'center',behavior:'instant'});},[childAnchor,current]);
   
@@ -321,7 +323,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
       const lang = language === 'ar' ? 'ar' : 'en';
       const partLabel = `${lang === 'ar' ? 'السؤال' : 'Question'} ${current + 1}, ${lang === 'ar' ? 'الجزء' : 'part'} ${childIndex + 1}. `;
       setAnnouncement(partLabel + (correct
-        ? `${lang === 'ar' ? 'صحيح' : 'Correct'}. ${child.explanation?.slice(0, 80) || ''}`
+        ? `${lang === 'ar' ? 'صحيح' : 'Correct'}. ${studentFeedback(child).explanation.slice(0, 80) || ''}`
         : `${lang === 'ar' ? 'خاطئ' : 'Incorrect'}. ${lang === 'ar' ? 'الإجابة الصحيحة كانت' : 'The correct answer was'} ${reference || ''}`));
     }
   }, [answers, current, question, playSound, language]);
@@ -451,7 +453,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
       : checkAnswerCorrect(question, answers[current]);
     const correctLabel = question.options?.[question.correctIndex ?? -1] ?? '';
     const msg = answerIsCorrect
-      ? `${lang === 'ar' ? 'صحيح' : 'Correct'}. ${question.explanation?.slice(0, 80) || ''}`
+      ? `${lang === 'ar' ? 'صحيح' : 'Correct'}. ${feedback.explanation?.slice(0, 80) || ''}`
       : question.type === 'essay'
         ? `${lang === 'ar' ? 'خاطئ. راجع الإجابة النموذجية.' : 'Incorrect. Review the model answer.'}`
         : `${lang === 'ar' ? 'خاطئ' : 'Incorrect'}. ${lang === 'ar' ? 'الإجابة الصحيحة كانت' : 'The correct answer was'} ${correctLabel}`;
@@ -842,12 +844,12 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
             </div>
             <FormattedAnswer text={question.modelAnswer ?? ''} />
 
-            {question.keyConcept && (
+            {feedback.keyConcept && (
               <div className="rounded-lg border border-sky-500/15 bg-sky-50/50 dark:bg-sky-500/[0.03] p-3 flex items-start gap-2.5">
                 <Bookmark size={15} className="text-sky-500 dark:text-sky-400 shrink-0 mt-0.5" />
                 <div>
                   <span className="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider block mb-0.5">Key Concept</span>
-                  <p className="text-xs text-gray-700 dark:text-white/70 leading-relaxed">{question.keyConcept}</p>
+                  <p className="text-xs text-gray-700 dark:text-white/70 leading-relaxed">{feedback.keyConcept}</p>
                 </div>
               </div>
             )}
@@ -1028,6 +1030,7 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
 
         <div className="space-y-6">
           {(q.subQuestions ?? []).map((subQ) => {
+            const subFeedback = studentFeedback(subQ);
             const subVal = subAns[subQ.id];
             const isCompleted = subQ.type === 'fillblank'
             ? asFillBlankAnswer(subVal)?.submitted === true
@@ -1236,12 +1239,12 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
                     )}
                   </div>
                 )}
-                {(isCompleted || revealedSubEssays[subQ.id]) && subQ.explanation && !isRedundantEssayExplanation(subQ.explanation, subQ.modelAnswer, subQ.type) && (
+                {(isCompleted || revealedSubEssays[subQ.id]) && subFeedback.explanation && !isRedundantEssayExplanation(subFeedback.explanation, subQ.modelAnswer, subQ.type) && (
                   <div className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-500/[0.03] p-3">
                     <Lightbulb size={14} className="mt-0.5 shrink-0 text-emerald-500 dark:text-emerald-400" />
                     <div className="min-w-0">
                       <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Explanation</p>
-                      <p className="text-xs leading-relaxed text-gray-700 dark:text-white/70">{subQ.explanation}</p>
+                      <p className="text-xs leading-relaxed text-gray-700 dark:text-white/70">{subFeedback.explanation}</p>
                     </div>
                   </div>
                 )}
@@ -1521,21 +1524,21 @@ export function QuizInterface({ chapter, subject, moduleCode, studyMode, questio
               {/* Explanations & key concept box (Shown once user answered the question) */}
               {answered && (
                 <div className="mt-6 space-y-4 border-t border-gray-200 dark:border-white/[0.06] pt-6 text-start">
-                  {question.explanation && !isRedundantEssayExplanation(question.explanation, question.modelAnswer, question.type) && (
+                  {feedback.explanation && !isRedundantEssayExplanation(feedback.explanation, question.modelAnswer, question.type) && (
                     <div className="flex items-start gap-3 rounded-xl border border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-500/[0.03] p-4">
                       <Lightbulb size={16} className="text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
                       <div>
                         <div className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1">Explanation</div>
-                        <p className="text-xs text-gray-700 dark:text-white/70 leading-relaxed">{question.explanation}</p>
+                        <p className="text-xs text-gray-700 dark:text-white/70 leading-relaxed">{feedback.explanation}</p>
                       </div>
                     </div>
                   )}
-                  {question.keyConcept && question.type !== 'essay' && (
+                  {feedback.keyConcept && question.type !== 'essay' && (
                     <div className="flex items-start gap-3 rounded-xl border border-sky-500/20 bg-sky-50/50 dark:bg-sky-500/[0.03] p-4">
                       <Bookmark size={16} className="text-sky-500 dark:text-sky-400 shrink-0 mt-0.5" />
                       <div>
                         <span className="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider block mb-0.5">Key Concept</span>
-                        <p className="text-xs text-gray-700 dark:text-white/70 leading-relaxed">{question.keyConcept}</p>
+                        <p className="text-xs text-gray-700 dark:text-white/70 leading-relaxed">{feedback.keyConcept}</p>
                       </div>
                     </div>
                   )}

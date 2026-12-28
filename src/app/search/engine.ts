@@ -1,3 +1,5 @@
+import { lectureName } from '../../../shared/lecture';
+import { studentFeedback } from '../utils/studentFeedback';
 import { isPastExamSection } from '../lib/practiceOrder';
 import type { Question, ChapterData } from "../types";
 import { choiceAnswerIndex } from "../utils/quiz";
@@ -104,7 +106,7 @@ export function buildSearchEntries(sources: SearchSource[]) {
               parent,
               childId,
               chapterTitle:
-                s.lectureNames?.[(parent.lecture ?? 1) - 1] ?? c.title,
+                lectureName(s, parent.lecture ?? 1) ?? c.title,
               chapterId: c.id,
               chapterKey: s.lectureNames?.length
                 ? `${src.moduleCode}:${c.id}:${s.id}:${parent.lecture ?? 1}`
@@ -123,9 +125,9 @@ export function buildSearchEntries(sources: SearchSource[]) {
               fields: [
                 question.text,
                 question.options?.join(" ") ?? "",
-                question.explanation ?? "",
+                studentFeedback(question).explanation,
                 answerText(question),
-                `${c.title} ${s.lectureNames?.[(parent.lecture ?? 1) - 1] ?? ""} ${s.name} ${src.moduleName} ${src.moduleCode} ${question.tags?.join(" ") ?? ""}`,
+                `${c.title} ${lectureName(s, parent.lecture ?? 1) ?? ""} ${s.name} ${src.moduleName} ${src.moduleCode} ${question.tags?.join(" ") ?? ""}`,
               ].map((text) => canonical(normalizeSearch(text))),
             });
           add(parent);
@@ -192,6 +194,7 @@ export function searchEntries(
         (filters.status === "unattempted" && attempted.has(identity))
       )
         return [];
+      if (!tokens.length) return [{ entry: e, score: 0 }];
       const fields = e.fields;
       const all = fields.join(" ");
       if (tokens.some((t) => !all.includes(t))) return [];
@@ -231,7 +234,7 @@ export function highlightParts(text: string, query: string) {
   return parts.length ? parts : [{ text, match: false }];
 }
 export const studyUrl = (e: SearchEntry) =>
-  `/year-${e.year}/${e.moduleCode.toLowerCase()}/mixed?${new URLSearchParams({ chapter: String(e.chapterId), subject: e.subjectId, ...(e.lectureNum ? { lecture: String(e.lectureNum) } : {}), question: String(e.parent.id), ...(e.childId ? { child: e.childId } : {}) })}`;
+  `/year-${e.year}/${e.moduleCode.toLowerCase()}/mixed?${new URLSearchParams({ chapter: String(e.chapterId), subject: e.subjectId, ...(e.lectureNum !== undefined ? { lecture: String(e.lectureNum) } : {}), question: String(e.parent.id), ...(e.childId ? { child: e.childId } : {}) })}`;
 
 /** Availability ignores the selected collection and text query to avoid a filter trap. */
 export function availableSearchCollections(entries: SearchEntry[], filters: SearchFilters): string[] {

@@ -1,3 +1,4 @@
+import { lectureName } from '../shared/lecture.js';
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
@@ -60,6 +61,7 @@ export async function resolveReportQuestion(
           id: string;
           name: string;
           lectureNames?: string[];
+          lectureNumbers?: number[];
           questions?: Array<any>;
         }>;
       }> = bank.chapters || [];
@@ -147,7 +149,7 @@ export async function resolveReportQuestion(
           subjectName: destSubject.name,
           topicName:
             typeof question.lecture === "number"
-              ? destSubject.lectureNames?.[question.lecture - 1]
+              ? lectureName(destSubject, question.lecture)
               : undefined,
           version: createHash("sha256")
             .update(JSON.stringify(question))

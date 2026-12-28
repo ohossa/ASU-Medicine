@@ -1,3 +1,4 @@
+import { hasLecture, lectureNumber } from '../../../shared/lecture';
 import type {ChapterData,Question,SubjectData,QuizAnswer} from '../types';
 import type {QuizResult} from '../utils/storage';
 import {checkAnswerCorrect} from '../utils/quiz';
@@ -7,8 +8,11 @@ export function practiceTopics(chapter:ChapterData,moduleCode=''):PracticeTopic[
  return chapter.subjects.flatMap((subject,index)=>{
  const group=(title:string,questions:Question[],suffix:string)=>({key:JSON.stringify([moduleCode,chapter.id,index,suffix]),title,subjectName:subject.name,questions,subjectIndex:index,lectureNum:suffix==='subject'?subject.lectureNum:suffix==='other'?undefined:Number(suffix)});
  if(subject.lectureNum!==undefined || !subject.lectureNames?.length)return [group(subject.name,subject.questions,'subject')];
- const topics=subject.lectureNames.map((title,i)=>group(title,subject.questions.filter(q=>q.lecture===i+1),String(i+1)));
- const extra=subject.questions.filter(q=>!Number.isInteger(q.lecture)||q.lecture<1||q.lecture>subject.lectureNames!.length);
+ const topics=subject.lectureNames.map((title,i)=>{
+  const number=lectureNumber(subject,i);
+  return group(title,subject.questions.filter(q=>q.lecture===number),String(number));
+ });
+ const extra=subject.questions.filter(q=>!hasLecture(subject,q.lecture));
  if(extra.length)topics.push(group(subject.name+' · Other questions',extra,'other'));
  return topics;
  });

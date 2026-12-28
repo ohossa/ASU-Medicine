@@ -1,6 +1,6 @@
 # Report triage and design implementation
 
-Status: deployed in `ecf2579`; production inspected 11 October 2026. Operating mode remains **shadow**. Nine report groups exist, all closed, with zero owner labels. No completed owner-labelled pilot is claimed. See [current release status](RELEASE_STATUS.md).
+Status: deployed in `ecf2579`; production inspected 11 October 2026. The recorded mode at that time was **shadow**. Verify current mode separately. Nine report groups exist, all closed, with zero owner labels. No completed owner-labelled pilot is claimed. See [current release status](RELEASE_STATUS.md).
 
 ## What students and the owner get
 

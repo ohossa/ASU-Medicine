@@ -3,6 +3,10 @@
 Applies final 9 essay reconstructions to src/imports/year-3/semester-1/MUG-3.json
 """
 
+# Historical replay only. Its templates and one-off writes violate the current review workflow.
+if __name__ == "__main__":
+    raise SystemExit("Retired question writer. Use QUESTION_IMPORT_WORKFLOW.md and scripts/question_drop.py.")
+
 import json
 
 BANK_PATH = "src/imports/year-3/semester-1/MUG-3.json"

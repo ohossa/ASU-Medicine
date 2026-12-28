@@ -1,6 +1,6 @@
 ---
 name: supabase-postgres-best-practices
-description: "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide — schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query."
+description: "PostgreSQL reference only for explicitly requested legacy PostgreSQL schema or query work. Excludes A-Plus Cloudflare D1, R2, Clerk and Vercel API tasks."
 license: MIT
 metadata:
   author: supabase
@@ -16,7 +16,9 @@ Comprehensive performance optimization guide for Postgres, maintained by Supabas
 
 ## When to Apply
 
-Reference these guidelines when:
+Use only for explicitly requested legacy PostgreSQL work. For the active portal, follow the [architecture map](../../../docs/ARCHITECTURE_ENCYCLOPEDIA.md). D1 uses SQLite semantics. Keep authorization in Vercel API and server code using Clerk identity. This reference grants no permission to connect to a database or modify records.
+
+PostgreSQL topics include the following.
 - Writing SQL queries or designing schemas
 - Implementing indexes or query optimization
 - Reviewing database performance issues

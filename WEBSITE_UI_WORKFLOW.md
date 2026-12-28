@@ -1,6 +1,8 @@
 # Website UI and release workflow
 
-Updated 13 October 2026. Apply the repository's [Apple design skill](.agents/skills/apple-design/SKILL.md) and its relevant references to UI work. Translate the guidance to React and the web; do not claim whole-site compliance from a few screenshots.
+Review the dashboard, university portal dialog, quiz, results, flags, history and search in both languages with reduced motion, increased text and light/dark themes. Keep keyboard focus and account-scoped drafts intact. Use the shared student feedback formatter on read-only surfaces. Keep the unmodified version for grading, owner edits and reports. Measure entry assets separately from deferred route downloads. See [university access](docs/ASU_INTEGRATION.md).
+
+Updated 27 December 2026. Apply the repository's [Apple design skill](.agents/skills/apple-design/SKILL.md) and its relevant references to UI work. Translate the guidance to React and the web; do not claim whole-site compliance from a few screenshots.
 
 ## Study navigation
 
@@ -14,13 +16,19 @@ Updated 13 October 2026. Apply the repository's [Apple design skill](.agents/ski
 
 ## Persistent design rules
 
-- Use the shared study surfaces in `src/styles/study-workspace.css`. The study desk puts saved practice first when a draft has module and mode metadata. Older drafts still use My Progress and the module's existing resume flow. Preserve the existing saved question versions, order and account boundaries.
+- Preserve the existing saved question versions, order and account boundaries.
 - Keep mobile and desktop paths visible at 320px and regular widths. Verify the keyboard focus order, 44px primary actions, color contrast in both appearances, and layout at increased text sizes. Prefer static surfaces and short state transitions during quizzes.
 
 - Never reintroduce the subject colour-coding guide box.
 - Quiz sound controls show the icon only. Keep accessible action/state labels and pressed state.
 - Use semantic surfaces/text in light and dark appearances, visible focus, at least 44px action targets, readable hierarchy and reduced-motion support.
 - Keep phone dialogs and path menus within the viewport. Check long topic names, empty searches and small remaining batches.
+
+## Local design review
+
+Run `npm run context` for the local preview index and review sheet. Start Vite with `npm run preview:study` on port 5184. Add `?__preview=1` to a study route to review the interface with local quiz data. Open the same root URL without the flag to review the Clerk sign-in screen. Use a separate local checkout and port for a previous build when comparing changes.
+
+Review the dashboard, year and semester library, format selection, topic picker, quiz, results and My Progress as one journey. Review the shared navigation through search, flags, Anki, marks, support and legal pages. A local quiz writes a local draft or result. Account sync, personalized progress and owner-only actions require their normal server authorization.
 
 ## Verification and publication
 

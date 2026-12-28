@@ -4,7 +4,8 @@ import { validateModuleFile } from '../../data-format-v2/scripts/validate-banks'
 import { ensureModuleDataLoaded, isModuleActive } from './data';
 import { checkAnswerCorrect } from './utils/quiz';
 
-const canonical = bank.chapters.flatMap((c) => c.subjects.flatMap((s) => s.questions));
+const typedBank = bank as Parameters<typeof validateModuleFile>[0];
+const canonical = typedBank.chapters.flatMap((c) => c.subjects.flatMap((s) => s.questions));
 
 describe('R-3 Scientific Research Bank Integration', () => {
   beforeAll(async () => {
@@ -12,7 +13,7 @@ describe('R-3 Scientific Research Bank Integration', () => {
   });
 
   it('passes strict schema validation', () => {
-    const errors = validateModuleFile(bank as Parameters<typeof validateModuleFile>[0]);
+    const errors = validateModuleFile(typedBank);
     expect(errors).toEqual([]);
   });
 

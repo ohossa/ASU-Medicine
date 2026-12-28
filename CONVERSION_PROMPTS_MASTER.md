@@ -1,6 +1,14 @@
 # ASU Question Bank — Portable Master Prompt v3
 
-Edition: 2026-09-12. Copy or attach this whole file to the AI processing the files. This prompt is self-contained: no previous conversation, repository, memory, or separate Pulse prompt is needed to begin. The user's current instructions take precedence. Actual source files, later book(s), and current website destination data are inputs, not facts an AI can invent.
+Set `BATCH` to the exact approved JSON file inside its module’s `_ready` folder before running any selected import. Use an absolute path or a path relative to the repository root. Use `--only "$BATCH"` for both preview and any authorized write. Omitting `--only` selects the entire queue. Never move a draft or review record into that queue.
+
+To recheck local work, run `npm run verify:questions` from the portal root. It runs intake fixtures, checks student feedback, regenerates the bank manifest, tests the app, typechecks and builds the site. It does not import or publish.
+
+For mixed downloads, inventory and group question sources, reference material and uncertain files separately. Preserve paths, hashes, archive members, duplication and the decision for each file. Use native text and selective OCR with visual reconciliation. A local intake packet contains drafts. Never mark its pages read by default.
+
+For every new parent and child, give the student one or two plain sentences explaining the decisive feature, mechanism or exception. Include a contrast only when it helps. Keep original wording, answer keys, citations, textbook and faculty names, page references and confidence notes in the private ledger. Omit headings, Markdown wrappers, answer echoes, generic filler and redundant key concepts. Hold the item if the evidence cannot support a reason.
+
+Edition: 2026-12-27. Copy or attach this whole file to the AI processing the files. This prompt is self-contained: no previous conversation, repository, memory, or separate Pulse prompt is needed to begin. The user's current instructions take precedence. Actual source files, later book(s), and current website destination data are inputs, not facts an AI can invent.
 
 ---
 
@@ -120,7 +128,7 @@ For newly generated MCQs inspect the options-only test, grammar, comparable deta
 
 Any proposed repair is a new version with original text/key, change reason and source evidence retained. Re-review it. Key discrepancies and material source conflicts require explicit resolution before acceptance; a fresh answer matching the model's expectation is not sufficient. Stable IDs must distinguish occurrence, accepted version and later website ID.
 
-Preserve provided explanations, key concepts and essay model answers. When missing, write only what designated teaching evidence supports, labeled as newly written in the audit record. Explanations should answer why the key is right and discuss plausible distractors only when supported; never pad to a length quota or invent a mechanism. A key alone does not justify a full medical rationale. No placeholder such as “Review the related lecture material.” Missing required support keeps the item out of ready JSON. Keep source-printed and reviewer-derived answers distinct.
+Preserve provided explanations, key concepts and essay model answers verbatim in the source record. When missing, write only what designated teaching evidence supports, labeled as newly written in the audit record. Explanations should answer why the key is right and discuss plausible distractors only when supported; never pad to a length quota or invent a mechanism. A key alone does not justify a full medical rationale. No placeholder such as “Review the related lecture material.” Missing required support keeps the item out of ready JSON. Keep source-printed and reviewer-derived answers distinct.
 
 **Acceptance gate:** clear transcription, resolved key, adequate designated-source support, completed independent review (or an explicitly accepted alternative review arrangement), no unresolved blocking issue, and a stable accepted version. A self-review is not silently promoted to independent PASS.
 
@@ -165,7 +173,7 @@ Two formats exist; never interchange them:
 | `lecture` | Verified integer index/convention for that subject, normally 1-based |
 | `type` | Exactly `mcq`, `truefalse`, `matching`, `essay`, `case`, or `fillblank` |
 | `text` | Complete accepted stem or shared case text; not options/key/audit metadata |
-| `explanation` | Nonempty source-supported rationale or preserved source explanation |
+| `explanation` | Short, reviewed, source-supported reason without evidence labels or citations |
 | `keyConcept` | Optional source-supported concise takeaway; omit if not supported |
 
 If a bank legitimately lacks a lecture outline, the integrating agent must establish an explicit valid mapping convention before export. Do not fabricate `topic` or silently use chapter ID as lecture. Do not put `null`, UNKNOWN, pending markers, or placeholders into a file labeled import-ready.
@@ -243,20 +251,20 @@ A repository-capable agent first reads current project instructions/code and wor
 
 Known mechanics: JSON discovery under `src/imports`, canonical binding by `meta.moduleCode`; modes derive from types. MCQ mode includes true/false, matching and blanks; essay mode includes cases; cases count once at top level. Year 3–5 dashboard activation and some lecture-card views may need separate checks. For MINF-1 and some MSS-2 chapters, exact lecture indices affect question visibility.
 
-**Inspect current importer pitfalls before use:** topic/content auto-routing can precede explicit chapter fallback; invalid answers may be clamped/defaulted; duplicate matching may remove existing cross-chapter questions and ignore answer differences; some metadata/media/blank-answer fields may be dropped; strict mode may not reject every `needsReview` item, provide whole-run transactions, or return a reliable failure exit for every failed batch. Reports accidentally inside `_ready` can be treated as incoming batches. Verify the actual chosen single/bulk path; do not assume they preserve the same fields.
+**Inspect current importer behavior.** Verify the deployed version of the tooling. The revised local batch and bulk paths reject unresolved rows, unsupported keys and recognized filler. Bulk preflights the queue before writing. Check placement against the approved map, fields and answer identity after every conversion, including metadata, variants and case children. Isolate all intended batches. File operations across banks, reports and archives can still fail independently.
 
 Work on a staged bank copy and intended batch set first. Back up the real target before authorized writes. Record both additions and any proposed changes/removals to existing items. Adding questions does not authorize unrelated cleanup; avoid incidental deletions or present them as a separate change for resolution. Do not blindly run a bulk importer against all historical queued files.
 
 The established repository commands, to be checked for availability/current behavior, are:
 
 ```sh
-npx tsx data-format-v2/scripts/import-ready.ts --dry-run --strict
+npx tsx data-format-v2/scripts/import-ready.ts --only "$BATCH" --dry-run --strict
 npx tsx data-format-v2/scripts/validate-banks.ts
 npm test
 npm run build
 ```
 
-The bulk mutation command is `npx tsx data-format-v2/scripts/import-ready.ts --strict`, **only after** the intended queue/staged result is checked and a local import is authorized. `import-batch.ts INPUT TARGET` selects one batch but may lack bulk backup/strict protections; use it on a staged copy and validate before applying. Do not assume a TypeScript runner exists or that the build performs type checking. Install/use necessary trusted tooling only within the environment's authorization rules.
+The bulk mutation command is `npx tsx data-format-v2/scripts/import-ready.ts --only "$BATCH" --strict`, **only after** the intended queue/staged result is checked and a local import is authorized. `import-batch.ts INPUT TARGET` selects one batch but may lack bulk backup/strict protections; use it on a staged copy and validate before applying. Do not assume a TypeScript runner exists or that the build performs type checking. Install/use necessary trusted tooling only within the environment's authorization rules.
 
 Compare staged actual routes with the crosswalk for **every added item**. If auto-routing overrides the intended location or a field is lost, stop that item's release and repair/use a verified integration path within authorized scope; do not declare a damaged import successful. Require zero unexamined `needsReview` items. An archived batch or SUCCESS label is not proof all inputs were imported.
 

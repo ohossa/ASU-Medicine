@@ -1,7 +1,7 @@
 # ASU Medical Portal — Cloudflare Complete Migration Architecture
 
 > **Release Version:** 2026.11.15-cloudflare-v1  
-> **Status:** Live & Production Ready  
+> **Status:** Historical migration record. Check the [current architecture](ARCHITECTURE_ENCYCLOPEDIA.md) and [recovery procedures](LEARNING_PROGRESS_XP.md) before operating on data.
 > **Primary Cloud Infrastructure:** Cloudflare D1 (Serverless Relational SQL) + Cloudflare R2 (Zero-Egress Object Storage)
 
 ---
@@ -11,10 +11,10 @@
 The ASU Medical Portal previously utilized Supabase for database operations and user progress synchronization. Due to heavy traffic from medical students studying 42 module question banks, daily practical specimens, and real-time XP leaderboards, Supabase's strict free plan egress limit (5 GB/month) was severely exceeded (32.75 GB egress, resulting in an overage of 27.75 GB and total platform lockout with HTTP 402 `Payment Required: Egress Exceeded`).
 
 ### Architectural Solution
-We completely removed Supabase and transitioned 100% of the portal's backend infrastructure to **Cloudflare**:
+The migration moved core storage to Cloudflare. Vercel still serves API handlers, Clerk manages identity and some legacy Redis paths remain.
 1. **Cloudflare R2 Object Storage (`a-plus-storage`)**: Zero-egress object storage for bulky student progress JSON blobs (`users/${userId}/progress.json`). S3-compatible, ultra-low latency, and charges $0.00 for data transfer out.
 2. **Cloudflare D1 Serverless SQL (`a-plus-db`)**: Zero-egress serverless relational database built on SQLite/Cloudflare Workers edge. Houses 23 production tables and indices covering student learning profiles, XP leaderboards, question attempt entries, bug reports, admin replies, question edit audits, presence, and AI hint logs.
-3. **100% Student Progress Preservation**: All student XP, streaks, levels, and leaderboards are guaranteed zero data loss via self-healing reconciliation.
+3. **Progress preservation** depends on valid receipts, retries, reconciliation and recoverable backups. Check partially acknowledged submissions before recovery.
 4. **Bandwidth Improvements**: Fast 3s sync debounce (down from 5s), 30s real-time presence ping (down from 180s), and high-resolution pinch-to-zoom for practical histology specimens and clinical case figures.
 
 ---

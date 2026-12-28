@@ -1,61 +1,23 @@
 # ASU Portal Batch Import Workflow
 
-This workflow solves the recurring update case: an existing module bank already has hundreds of mixed questions, then a new batch arrives and should be added with minimal manual work.
+Set `BATCH` to the exact approved JSON file inside its module’s `_ready` folder before running any selected import. Use an absolute path or a path relative to the repository root. Use `--only "$BATCH"` for both preview and any authorized write. Omitting `--only` selects the entire queue. Never move a draft or review record into that queue.
 
-## Recommended folder layout
+To recheck local work, run `npm run verify:questions` from the portal root. It runs intake fixtures, checks student feedback, regenerates the bank manifest, tests the app, typechecks and builds the site. It does not import or publish.
 
-Place incoming batches in each module's organized intake folder:
+Use [local intake](../question-workflow/LOCAL_INTAKE.md) for raw material. Follow the [full review workflow](../QUESTION_IMPORT_WORKFLOW.md) for source reconciliation, medical acceptance, destination mapping and release. Historical one-off writers for old bank snapshots are retired. Never replay them to regenerate answers or add citation templates.
 
-```text
-data-format-v2/question-intake/year-{N}/semester-{N}/{moduleCode} [{moduleName}]/_ready/{moduleCode}_batch_{YYYY-MM-DD}_{source}_{questionCount}.json
-```
+## Preflight
 
-Example:
+Keep the intended reviewed batches under `data-format-v2/question-intake/year-N/semester-N/CODE [Name]/_ready/`. Inspect every queued JSON file. The bulk command scans all modules when the selector is omitted. The direct command targets one staged file. Run from the project root.
 
-```text
-data-format-v2/question-intake/year-2/semester-2/MCNS-2 [Central Nervous System]/_ready/MCNS-2_batch_2026-06-11_neuro-final-revision_200.json
-```
+    npx tsx data-format-v2/scripts/import-ready.ts --only "$BATCH" --dry-run --strict
+    npx tsx data-format-v2/scripts/import-batch.ts --dry-run incoming.json staged-module.json
 
-Run:
+Both commands return a failure for unresolved records or invalid proposals. Neither dry run writes files. Validation is always required. Bulk preflights the selected queue in memory before changing banks. Remove `--dry-run` only for an authorized write after comparing staged results. Existing bank duplicates are preserved. Track incoming duplicate decisions in the job ledger.
 
-```bash
-npx tsx data-format-v2/scripts/import-batch.ts "data-format-v2/question-intake/year-2/semester-2/MCNS-2 [Central Nervous System]/_ready/MCNS-2_batch_2026-06-11_neuro-final-revision_200.json" src/imports/year-2/semester-2/MCNS-2.json
-```
+Bulk writes backups, reports and the manifest. A failed preflight leaves all banks unchanged, marks valid peers SKIPPED and can move failed files with `--move-rejected`. Successful batches move to _imported. Direct import writes a sibling .import-report.json and needs a separate backup. Check disk errors and verify hashes after any interruption. Each changed bank uses a sibling .pending file, sync to disk, a check against the original bytes and a rename. Duplicate-only targets stay byte-identical. A previous .pending file blocks a second writer. After a crash, first confirm that no import is active, then preserve the pending file outside src/imports and compare it with the backup and target. Reconcile any incomplete write before retrying. The bank, archive and manifest operations do not form a cross-file transaction.
 
-The script appends questions to the canonical module file and writes a review report beside the incoming batch.
-
-### Bulk Import Pipeline (`import-ready.ts`)
-
-Instead of importing individual files one by one, you can run the bulk importer to automatically process all pending batches in all module `_ready` folders:
-
-```bash
-npx tsx data-format-v2/scripts/import-ready.ts [flags]
-```
-
-**Supported Flags:**
-- `--dry-run`: Runs the full pipeline, validation, and reports without writing any changes to the canonical JSON files.
-- `--strict`: Fails the run and rolls back if any imported files fail schema or data validation.
-- `--move-rejected`: Automatically moves files that failed parsing or routing validation from `_ready/` to a sibling `_rejected/` directory for manual troubleshooting.
-
-### Assessment 2 GIT Pipeline (`scripts/import_git_assessment2.py` & `scripts/import_git_ca2.py`)
-
-Specialized automated intake for Year 3 Semester 1 GIT (`MGL-3`):
-1. **Assessment 2 Practice Import** (`scripts/import_git_assessment2.py`): Ingested 114 unique questions into practice chapters 1–8 with 1,061 audited source pages.
-2. **Continuous Assessment 2 Past Exams** (`scripts/import_git_ca2.py`): Audited 539 pages from `Past Exams - Assessement 2.pdf`, extracted 254 question-answer pairs, filtered 6 internal duplicates and 1 CA-1 duplicate, and partitioned past exams into:
-   - **Continuous 1 (CA-1)**: Chapters 101–108 (`examPeriod: "ca-1"`, 670 questions).
-   - **Continuous 2 (CA-2)**: Chapters 201–209 (`examPeriod: "ca-2"`, 247 questions).
-   - Produced full ledgers and audit reports under `docs/verification/git-ca2-import-2026-10-27/`.
-
-### Urogenital Intake & Partition Pipeline (`scripts/import_urogenital_full.py`)
-
-Specialized intake pipeline for Year 3 Semester 1 Urogenital System (`MUG-3`):
-- Audited 51 files across Past Exams, Formatives, and 8 Subject Folders.
-- Ingested **957 unique verified questions** into canonical `src/imports/year-3/semester-1/MUG-3.json`.
-- Implements two-tier partition:
-  - **Practice Bank**: Chapters 1–8 (`bankSection: "practice"`, 698 questions).
-  - **Past Exams Bank**: Chapters 101–108 (`ca-1`), 201–208 (`ca-2`), and 301 (`Finals`) (`bankSection: "past-exams"`, 259 questions).
-- Produces full audit ledgers under `docs/verification/urogenital-import-2026-11-13/` (`extraction-ledger.json`, `master-page-ledger.json`, `deduplication-ledger.json`, `exclusion-ledger.json`, `intake-verification-report.md`).
-- Verified with vitest suite `src/app/urogenital-bank.integration.test.ts` (8/8 passing).
+The optional external intake-agent requires explicit provider authorization and INTAKE_MODEL. It holds generated output in _drafts. It rejects inputs longer than 180,000 characters. Never send private drops automatically. Only a reviewed export can enter _ready.
 
 ## Accepted incoming batch format
 
@@ -82,14 +44,9 @@ The batch can contain mixed question types. It does not need canonical IDs.
 
 ## What the importer does automatically
 
-- **Smart Auto-Routing**: If the target module JSON file includes a `lectureNames` array under its subjects (e.g. `MSS-2.json` for Special Senses), the importer automatically matches the incoming question's `topic` field against it (exact match first, then substring match). It places the question in the correct chapter and subject, and assigns the correct 1-based lecture number.
-  - *Note: If an explicit `subject` is specified in the question, routing logic restricts the search to that subject ID to avoid cross-subject misrouting.*
-- **Content-Based Routing Fallback**: If the `topic` is missing or doesn't match, the importer scans the question text itself against all `lectureNames`. It tokenizes the question, scores each lecture by significant word matches, and requires ≥50% match with ≥2 hits (or 1 hit for single-word lecture names ≥6 characters).
-  - *Note: Like smart routing, content routing respects the explicit `subject` constraint if provided.*
-- **Chapter & Subject Fallback**: If content-based routing fails, the system falls back to matching by explicit `chapterId` or fuzzy `chapterTitle`, then infers the subject (e.g. from the `subject` field, falling back to chapter keywords matching).
-- **Review Needed**: If all of the above fail, the question is routed to a `needsReview` queue in the import report and is not imported.
+- A supplied chapter ID or exact normalized title limits the search. Conflicting or ambiguous chapters are held. Explicit lecture indices take precedence and must be within the selected subject’s range. A single lecture can be selected directly.
+- Topic and content matches help resolve incomplete placement. Verify every destination against the approved organization ledger. Check past exams separately from practice.
 
-**Full Routing Chain:** `resolveSmartRouting` → `resolveContentRouting` → `resolveChapter` + `inferSubject` → `needsReview`
 - Finds the target module from the destination file.
 - Creates a missing subject inside an existing chapter when needed.
 - Converts `correctAnswer` letters to 0-indexed `correctIndex`.
@@ -97,7 +54,7 @@ The batch can contain mixed question types. It does not need canonical IDs.
   - `MCNS2-CH3-ANAT-0501`
   - `MCNS2-CH3-MICR-0001`
 - Preserves all six question types: `mcq`, `truefalse`, `matching`, `essay`, `case`, `fillblank`.
-- Deduplicates by normalized question text and options.
+- Checks duplicates using normalized content. Reconcile each reported decision.
 - Skips exact duplicates and reports them.
 - Writes a JSON report with added, skipped, and review-needed items.
 
@@ -125,4 +82,4 @@ For every new batch, ask the AI that generates it to include these fields per qu
 - `explanation`
 - `keyConcept` when available
 
-With those fields, imports should be nearly automatic.
+For every new parent and child, give the student one or two plain sentences explaining the decisive feature, mechanism or exception. Include a contrast only when it helps. Keep original wording, answer keys, citations, textbook and faculty names, page references and confidence notes in the private ledger. Omit headings, Markdown wrappers, answer echoes, generic filler and redundant key concepts. Hold the item if the evidence cannot support a reason.

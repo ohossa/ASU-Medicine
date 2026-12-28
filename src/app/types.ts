@@ -155,6 +155,7 @@ export interface SubjectData {
   lectures: string;
   lectureCount: number;
   lectureNames?: string[];
+  lectureNumbers?: number[];
   questions: Question[];
   lectureNum?: number; // Added for virtual subjects in Infection Module
 }

@@ -1,3 +1,4 @@
+import { lectureName } from '../shared/lecture.js';
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
@@ -52,7 +53,7 @@ export async function learningBank(
             chapterId: ch.id,
             chapterTitle: ch.title,
             subjectName: s.name,
-            topicName: s.lectureNames?.[(q.lecture ?? 1) - 1],
+            topicName: lectureName(s, q.lecture ?? 1),
             version,
             assessmentVersion,
             question: q,

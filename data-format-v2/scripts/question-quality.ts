@@ -1,6 +1,6 @@
 /** Shared intake safeguards. Never infer medical answers or erase charge/decimal notation. */
 export type QuestionContent = {
- type?: string; text?: string; question?: string; options?: string[];
+ needsReview?: boolean; reviewReason?: string; type?: string; text?: string; question?: string; options?: string[];
  correctIndex?: number; correctAnswer?: string; modelAnswer?: string | null;
  explanation?: string; keyConcept?: string; pairs?: {premise:string;target:string}[];
  blanks?: string[]; acceptedAnswers?: string[][]; subQuestions?: QuestionContent[];
@@ -18,15 +18,21 @@ export function resolveAnswerIndex(q:Pick<QuestionContent,'correctIndex'|'correc
  return index;
 }
 export function contentFingerprint(q:QuestionContent):string {
+ return fingerprint(q,true);
+}
+export function questionIdentity(q:QuestionContent):string {
+ return fingerprint(q,false);
+}
+function fingerprint(q:QuestionContent,includeChoiceAnswer:boolean):string {
  const type=q.type??(q.options?.length?'mcq':'essay'),stem=normalizeContent(q.text??q.question??'');
  if(type==='mcq'||type==='truefalse'){
   const options=q.options??(type==='truefalse'?['True','False']:[]);
   const index=resolveAnswerIndex(q,options),values=options.map(normalizeContent);
   const dependent=options.some(v=>/\b(?:both|either|neither|only|options?|choices?|statements?)\s*(?:\(?[a-e]\)?|[1-5])\b|\b[a-e]\s*(?:and|&|\+)\s*[a-e]\b|\b(?:above|below|preceding)\b/i.test(v));
-  return JSON.stringify([type,stem,dependent?values:[...values].sort(),values[index]]);
+  return JSON.stringify([type,stem,dependent?values:[...values].sort(),includeChoiceAnswer?values[index]:null]);
  }
  if(type==='essay')return JSON.stringify([type,stem,normalizeContent(q.modelAnswer??'')]);
- if(type==='case')return JSON.stringify([type,stem,(q.subQuestions??[]).map(contentFingerprint)]);
+ if(type==='case')return JSON.stringify([type,stem,(q.subQuestions??[]).map(child=>fingerprint(child,includeChoiceAnswer))]);
  if(type==='matching')return JSON.stringify([type,stem,(q.pairs??[]).map(p=>[normalizeContent(p.premise),normalizeContent(p.target)]).sort()]);
  return JSON.stringify([type,stem,q.blanks?.map(normalizeContent),q.acceptedAnswers]);
 }
@@ -65,4 +71,51 @@ export function questionQualityIssues(q:QuestionContent):string[]{
  }
  for(const child of q.subQuestions??[])errors.push(...questionQualityIssues(child).map(e=>'Child: '+e));
  return errors;
+}
+
+// New intake policy is separate from audits of historical bank content.
+const citation = /https?:\/\/|www\.|\b(?:doi|pmid|pubmed|ncbi|et al)\b|\b(?:pp?\.|pages?|chapters?|lecture|slide)\s*\d|\[\d+(?:[\s,–-]+\d+)*\]/i;
+const attribution = /\b(?:references?|refs?|sources?|evidence|citations?|attribution)\s*[:&–—-]|\b(?:textbooks?|lecture (?:notes?|slides?|handouts?)|answer keys?|past exams?|ain shams|according to|as per|cited (?:in|from)|adapted from|as (?:noted|stated|described|reported) (?:in|by)|faculty (?:guide|key|notes?|lectures?)|course book|guyton|robbins|ganong|harrison's|gray's anatomy)\b/i;
+const template = /\b(?:reference answer above|structured reference answer|structured sub-questions|faculty model answer|scoring rubric|high[- ]yield (?:exam )?pearl|core educational objective|this (?:question|item) (?:tests|assesses|examines|evaluates)|verified (?:finding|fact)|designated incorrect|represents the (?:correct|designated)|governs the tested|established diagnostic feature|recurring examination target|correct answer\s*:|(?:clinical|physiological) (?:mechanism|rationale)\s*:)/i;
+const placeholder = /\bplaceholder\b|^(?:flag|ready|see above|pending|to be added|tbd|todo|n\/?a|unknown|none|null|explanation|rationale|not (?:available|provided)|no (?:explanation|rationale)(?: available| provided)?|[-–—.?\s]+)$|(?:review|see|refer to) (?:the )?(?:related )?(?:lecture|material|notes)|needs? (?:manual )?review/i;
+
+export function incomingQuestionIssues(q: QuestionContent): string[] {
+  const issues: string[] = [];
+  if (q.needsReview) issues.push('needsReview: ' + (q.reviewReason || 'resolve before import.'));
+  if (q.acceptedAnswers && q.acceptedAnswers.length !== q.blanks?.length) {
+    issues.push('acceptedAnswers length must match blanks.');
+  }
+  const answers = [q.modelAnswer, ...(q.blanks ?? []), ...(q.acceptedAnswers?.flat() ?? []), ...(q.pairs?.map(p => p.target) ?? [])];
+  if (q.type === 'mcq' || q.type === 'truefalse' || (!q.type && q.options?.length)) {
+    const options = q.options ?? (q.type === 'truefalse' ? ['True', 'False'] : []);
+    try {
+      const index = resolveAnswerIndex(q, options);
+      answers.push(options[index], String.fromCharCode(65 + index));
+    } catch (err) {
+      issues.push((err as Error).message);
+    }
+  }
+  for (const field of ['explanation', 'keyConcept'] as const) {
+    const value = q[field];
+    if (field === 'keyConcept' && value === undefined) continue;
+    if (typeof value !== 'string' || !value.trim()) {
+      issues.push(field + ' is missing or blank.');
+      continue;
+    }
+    const text = normalizeContent(value.replace(/\*\*|<\/?[a-z][^>]*>/gi, ''));
+    const echo = text.replace(/^["'“”]|["'“”]$/g, '')
+      .replace(/^(?:the )?(?:correct )?(?:answer|option|choice)(?: is)?[:\s]+/, '')
+      .replace(/^(?:option|choice) /, '').replace(/^\(?[a-z][.):–-]\s+/, '')
+      .replace(/ is (?:the )?(?:correct|right)(?: answer| option| choice)?$/, '');
+    if (citation.test(text) || attribution.test(text)) issues.push(field + ' contains a citation or attribution. Keep evidence in the review ledger.');
+    else if (!text || placeholder.test(text)) issues.push(field + ' contains a placeholder.');
+    else if (template.test(text)) issues.push(field + ' contains a generic template.');
+    else if (/^[a-z]$/i.test(echo)
+      || answers.some(a => typeof a === 'string' && normalizeContent(a) === echo)) issues.push(field + ' echoes the answer. Explain why.');
+  }
+  q.subQuestions?.forEach((child, i) => {
+    if (child.type && !['mcq', 'essay', 'fillblank'].includes(child.type)) issues.push('Child ' + (i + 1) + ': invalid type.');
+    for (const issue of incomingQuestionIssues(child)) issues.push('Child ' + (i + 1) + ': ' + issue);
+  });
+  return issues;
 }

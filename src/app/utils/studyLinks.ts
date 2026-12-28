@@ -1,3 +1,4 @@
+import { lectureName } from '../../../shared/lecture';
 import type { ChapterData } from "../types";
 export function resolveStudyLink(
   chapters: ChapterData[],
@@ -36,7 +37,7 @@ export function resolveStudyLink(
         ? {
             ...subject,
             name:
-              subject.lectureNames?.[Number(params.get("lecture")) - 1] ??
+              lectureName(subject, Number(params.get("lecture"))) ??
               subject.name,
             questions,
           }

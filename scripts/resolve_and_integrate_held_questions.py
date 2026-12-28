@@ -17,6 +17,10 @@ Resolves the remaining 1,947 held questions for the Urogenital Module (MUG-3):
 4. Updates bankManifest.json, integration test files, and manifest metadata.
 """
 
+# Historical replay only. Its templates and one-off writes violate the current review workflow.
+if __name__ == "__main__":
+    raise SystemExit("Retired question writer. Use QUESTION_IMPORT_WORKFLOW.md and scripts/question_drop.py.")
+
 import os
 import re
 import glob

@@ -1,3 +1,4 @@
+import { lectureName } from '../../shared/lecture';
 import { useState, useEffect, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import {
@@ -130,7 +131,7 @@ export default function LearningHub({
                         chapterId: c.id,
                         subject: subject.name,
                         topic:
-                          subject.lectureNames?.[(q.lecture ?? 1) - 1] ??
+                          lectureName(subject, q.lecture ?? 1) ??
                           c.title,
                       };
                   }
@@ -168,7 +169,7 @@ export default function LearningHub({
           (topic) => topic.name === t.name && s.name === t.subject,
         );
         if (topic)
-          return `/year-${year}/${t.code.toLowerCase()}/mixed?chapter=${c.id}&subject=${s.id}${topic.lecture ? `&lecture=${topic.lecture}` : ""}`;
+          return `/year-${year}/${t.code.toLowerCase()}/mixed?chapter=${c.id}&subject=${s.id}${topic.lecture !== undefined ? `&lecture=${topic.lecture}` : ""}`;
       }
     return `/year-${year}/${t.code.toLowerCase()}/mcq`;
   };
@@ -473,7 +474,7 @@ export default function LearningHub({
                                         topic.questions,
                                         learning.data?.entries ?? [],
                                       );
-                                      const link = `/year-${year}/${m.code.toLowerCase()}/mixed?chapter=${c.id}&subject=${subject.id}${topic.lecture ? `&lecture=${topic.lecture}` : ""}`;
+                                      const link = `/year-${year}/${m.code.toLowerCase()}/mixed?chapter=${c.id}&subject=${subject.id}${topic.lecture !== undefined ? `&lecture=${topic.lecture}` : ""}`;
                                       return (
                                         <div
                                           key={

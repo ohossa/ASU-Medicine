@@ -1,9 +1,9 @@
 # Startup and semester defaults
 
-Years 1, 2 and 3 open on Semester 1. The same default is used for other years. Explicit `?semester=2` navigation remains valid; students can still switch semesters manually.
+[YearModules](../src/pages/YearModules.tsx) selects a valid `?semester=` from the current year’s catalog. If omitted or invalid, the first available semester opens. Keep explicit Semester 2 navigation and switching intact. The module filter applies within the selected semester.
 
-The academic-year cloud read begins during the existing vitals animation, alongside question-bank loading. That animation waits for first-device preference loading instead of giving way to a second saved-year screen. Dashboard and year-selection views are warmed while it runs.
+[PortalEntry](../src/PortalEntry.tsx) loads public pages separately from the study app. [LoadingScreen](../src/app/components/LoadingScreen.tsx) shows a status label during loading. [RouteDataGate](../src/app/loading/RouteDataGate.tsx) handles module readiness, practical data and retry. Do not tie navigation to a decorative animation.
 
-Returning users immediately see their own account-scoped cached year. Cloud refresh runs in the background; simultaneous hooks share a request and a recently confirmed identical preference avoids repeated reads for 60 seconds. Legacy shared year data is not trusted. A new cloud preference replaces the cache; a deleted preference triggers reconfirmation. Late replies cannot undo a year saved while they were in flight. Cloud errors preserve this account's cached year and expose retry; new-device failures also leave the loader and expose recovery rather than waiting forever.
+[useAcademicYear](../src/app/preferences/useAcademicYear.ts) reads the account’s cached year, shares pending cloud reads and reuses identical recent reads for 60 seconds. A late reply must preserve a newer save. Errors keep the account cache and expose retry. [App](../src/app/App.tsx) handles year selection and dismissal fallbacks. Distinguish a local fallback from a confirmed cloud preference.
 
-Verification: 443 Vitest tests across 61 files; strict application/Node/API TypeScript checks and production Vite/PWA build passed. New tests cover all three year defaults, explicit Semester 2, cache-first rendering, concurrent reads, account isolation and save/read races. No claimed timing benchmark or physical-device validation. XP/progress feature changes are excluded from this release.
+Check [semester behavior](../src/pages/YearModules.test.tsx), [account preference races](../src/app/preferences/useAcademicYear.test.ts), [route loading](../src/app/loading/RouteDataGate.test.tsx) and [public entry](../src/PortalEntry.test.tsx) in the current checkout.

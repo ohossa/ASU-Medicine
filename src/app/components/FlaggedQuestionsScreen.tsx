@@ -1,3 +1,4 @@
+import { studentFeedback } from '../utils/studentFeedback';
 import { ReportQuestionButton } from '../reports/ReportQuestion';
 import React, { useState } from 'react';
 import { ArrowLeft, ChevronRight, Trash2, Flag, Check, X, Eye, EyeOff, AlertCircle } from 'lucide-react';
@@ -133,6 +134,7 @@ export function FlaggedQuestionsScreen({ onBack, onPracticeQuiz, userButton }: F
           <div className="space-y-6 pb-20">
             {flaggedItems.map((item) => {
               const q = item.question;
+              const feedback = studentFeedback(q);
               const isRevealed = revealedAnswers[item.id] || false;
               const selectedOpt = selectedMcqAnswers[item.id];
 
@@ -279,18 +281,18 @@ export function FlaggedQuestionsScreen({ onBack, onPracticeQuiz, userButton }: F
                       )}
 
                       {/* Key Concept / Explanation */}
-                      {(q.keyConcept || q.explanation) && (
+                      {(feedback.keyConcept || feedback.explanation) && (
                         <div className="border-t pt-4 space-y-3">
-                          {q.keyConcept && (
+                          {feedback.keyConcept && (
                             <div>
                               <div className="font-bold text-xs uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">Key Concept</div>
-                              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">{q.keyConcept}</p>
+                              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">{feedback.keyConcept}</p>
                             </div>
                           )}
-                          {q.explanation && (
+                          {feedback.explanation && (
                             <div>
                               <div className="font-bold text-xs uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">Explanation</div>
-                              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{q.explanation}</p>
+                              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{feedback.explanation}</p>
                             </div>
                           )}
                         </div>

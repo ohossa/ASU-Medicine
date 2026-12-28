@@ -1,3 +1,4 @@
+import { syllabusNumber } from '../../../shared/lecture';
 import {ChevronRight,CheckCircle2} from 'lucide-react';
 import type {ChapterData,Question,SubjectData} from '../types';
 import type {PracticeTopic} from '../learning/customPractice';
@@ -26,7 +27,7 @@ export function ChapterTopicList({chapter,topics,history,lectures,moduleCode,onS
     const active=topic.questions.length>0;
     const progress={attempted:topic.questions.filter(q=>currentAttempted.has(String(q.id))).length,total:topic.questions.length};
     const latest=latestTopicResult(history,chapter.id,topic.title,moduleCode,topic.key,practiceTopics(chapter,moduleCode).filter(t=>t.title===topic.title).length===1);
-    const syllabus=topic.lectureNum===undefined?undefined:lectures[`${source.id}_L${topic.lectureNum}`];
+    const syllabus=topic.lectureNum===undefined?undefined:lectures[`${source.id}_L${syllabusNumber(source, topic.lectureNum)}`];
     const completed=active&&progress.attempted===topic.questions.length;
     return <button key={topic.key} type="button" disabled={!active}
      aria-label={active?`${rtl?'تدرب على':'Practice'} ${topic.title}, ${questionCountLabel(topic.questions.length,rtl)}`:`${topic.title}, ${rtl?'لا توجد أسئلة في هذا النمط':'no questions in this mode'}`}

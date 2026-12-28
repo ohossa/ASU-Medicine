@@ -60,6 +60,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 4",
           "lectureCount": 1,
+          "lectureNames": [
+            "Developmental Psychology"
+          ],
+          "lectureNumbers": [
+            4
+          ],
           "questions": [
             {
               "id": "P32-CH4-CLIN-0001",
@@ -192,6 +198,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 5",
           "lectureCount": 1,
+          "lectureNames": [
+            "Personality"
+          ],
+          "lectureNumbers": [
+            5
+          ],
           "questions": [
             {
               "id": "P32-CH5-CLIN-0001",
@@ -308,6 +320,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 6",
           "lectureCount": 1,
+          "lectureNames": [
+            "Psychology of Learning"
+          ],
+          "lectureNumbers": [
+            6
+          ],
           "questions": [
             {
               "id": "P32-CH6-CLIN-0001",
@@ -424,6 +442,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 7",
           "lectureCount": 1,
+          "lectureNames": [
+            "Attention & Perception"
+          ],
+          "lectureNumbers": [
+            7
+          ],
           "questions": [
             {
               "id": "P32-CH7-CLIN-0001",
@@ -495,6 +519,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 8",
           "lectureCount": 1,
+          "lectureNames": [
+            "Psychology of Memory"
+          ],
+          "lectureNumbers": [
+            8
+          ],
           "questions": [
             {
               "id": "P32-CH8-CLIN-0001",
@@ -654,6 +684,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 10",
           "lectureCount": 1,
+          "lectureNames": [
+            "Intelligence"
+          ],
+          "lectureNumbers": [
+            10
+          ],
           "questions": [
             {
               "id": "P32-CH10-CLIN-0001",
@@ -738,6 +774,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 11",
           "lectureCount": 1,
+          "lectureNames": [
+            "Psychology of Language"
+          ],
+          "lectureNumbers": [
+            11
+          ],
           "questions": [
             {
               "id": "P32-CH11-CLIN-0001",
@@ -870,6 +912,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 12",
           "lectureCount": 1,
+          "lectureNames": [
+            "Psychology of Sleep"
+          ],
+          "lectureNumbers": [
+            12
+          ],
           "questions": [
             {
               "id": "P32-CH12-CLIN-0001",
@@ -959,6 +1007,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 15",
           "lectureCount": 1,
+          "lectureNames": [
+            "Psychology of Emotions"
+          ],
+          "lectureNumbers": [
+            15
+          ],
           "questions": [
             {
               "id": "P32-CH15-CLIN-0001",
@@ -1045,6 +1099,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 16",
           "lectureCount": 1,
+          "lectureNames": [
+            "Psychology of Stress"
+          ],
+          "lectureNumbers": [
+            16
+          ],
           "questions": [
             {
               "id": "P32-CH16-CLIN-0001",
@@ -1115,6 +1175,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 17",
           "lectureCount": 1,
+          "lectureNames": [
+            "Frustration & Defensive Mechanisms"
+          ],
+          "lectureNumbers": [
+            17
+          ],
           "questions": [
             {
               "id": "P32-CH17-CLIN-0001",
@@ -1281,6 +1347,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 19",
           "lectureCount": 1,
+          "lectureNames": [
+            "Social Psychology"
+          ],
+          "lectureNumbers": [
+            19
+          ],
           "questions": [
             {
               "id": "P32-CH19-CLIN-0001",
@@ -1369,6 +1441,12 @@
           "iconName": "Stethoscope",
           "lectures": "Lecture 20",
           "lectureCount": 1,
+          "lectureNames": [
+            "Psychology of Aggression and Violence"
+          ],
+          "lectureNumbers": [
+            20
+          ],
           "questions": [
             {
               "id": "P32-CH20-CLIN-0001",

@@ -121,8 +121,7 @@ export function useQuizSession() {
       const key = getKey(chapterId, subjectName, userId);
       localStorage.removeItem(key);
       // Also clear matching local drafts
-      const draftsKey = getDraftsKey(chapterId, subjectName, userId);
-      localStorage.removeItem(draftsKey);
+      clearLocalDrafts(chapterId, subjectName, userId);
       triggerCloudSync();
     } catch { /* no-op */ }
   }, [userId]);

@@ -1,3 +1,4 @@
+import { lectureName, lectureNumber } from '../../../shared/lecture';
 import { useState, useEffect } from "react";
 import { useAuth } from "@clerk/clerk-react";
 import {
@@ -79,7 +80,7 @@ export function InlineQuestionEditor({
   const [chapters, setChapters] = useState<any[]>(initialChapters || []);
   const [selectedChapterId, setSelectedChapterId] = useState<number>(chapterId);
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(subjectId || "");
-  const [selectedLecture, setSelectedLecture] = useState<number>(question.lecture || 1);
+  const [selectedLecture, setSelectedLecture] = useState<number>(question.lecture ?? 1);
   const [initialRouting, setInitialRouting] = useState<{
     chapterId: number;
     subjectId: string;
@@ -89,7 +90,7 @@ export function InlineQuestionEditor({
   }>({
     chapterId,
     subjectId: subjectId || "",
-    lecture: question.lecture || 1,
+    lecture: question.lecture ?? 1,
   });
 
   const [activeRevision, setActiveRevision] = useState<number>(revision);
@@ -260,7 +261,7 @@ export function InlineQuestionEditor({
         id: String(question.id),
         text: stem.trim(),
         explanation: explanation.trim(),
-        lecture: selectedLecture || question.lecture || 1,
+        lecture: selectedLecture,
         type: question.type || "mcq",
       };
 
@@ -337,7 +338,7 @@ export function InlineQuestionEditor({
       if (onSaved) {
         const destCh = chapters.find((c) => c.id === selectedChapterId);
         const destSub = destCh?.subjects?.find((s: any) => s.id === selectedSubjectId);
-        const topicName = destSub?.lectureNames?.[selectedLecture - 1];
+        const topicName = lectureName(destSub, selectedLecture);
         onSaved(updatedQuestion, nextRev, {
           chapterId: selectedChapterId,
           chapterTitle: destCh?.title || `Chapter ${selectedChapterId}`,
@@ -461,7 +462,8 @@ export function InlineQuestionEditor({
                     const cId = Number(cIdStr);
                     setSelectedChapterId(cId);
                     setSelectedSubjectId(sId);
-                    setSelectedLecture(1);
+                    const dest = chapters.find(c => c.id === cId)?.subjects.find((s: any) => s.id === sId);
+                    setSelectedLecture(dest ? lectureNumber(dest, 0) : 1);
                   }}
                   disabled={busy}
                   className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-white/95 px-3 py-2 text-xs font-medium text-stone-800 shadow-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
@@ -498,8 +500,8 @@ export function InlineQuestionEditor({
                   className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-white/95 px-3 py-2 text-xs font-medium text-stone-800 shadow-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
                 >
                   {currentSubjectObj.lectureNames.map((name: string, idx: number) => (
-                    <option key={idx} value={idx + 1}>
-                      {idx + 1}. {name}
+                    <option key={idx} value={lectureNumber(currentSubjectObj, idx)}>
+                      {lectureNumber(currentSubjectObj, idx)}. {name}
                     </option>
                   ))}
                 </select>
@@ -534,8 +536,8 @@ export function InlineQuestionEditor({
                   <span className="font-bold underline">
                     {currentSubjectObj?.name || `Chapter ${selectedChapterId}`}
                     {" "}(Lec {selectedLecture}
-                    {currentSubjectObj?.lectureNames?.[selectedLecture - 1]
-                      ? `: ${currentSubjectObj.lectureNames[selectedLecture - 1]}`
+                    {lectureName(currentSubjectObj, selectedLecture)
+                      ? `: ${lectureName(currentSubjectObj, selectedLecture)}`
                       : ""}
                     )
                   </span>

@@ -6,6 +6,10 @@ Extracts, deduplicates, enriches, auto-sorts, and validates questions from:
 into 'src/imports/year-3/semester-1/MGL-3.json'.
 """
 
+# Historical replay only. Its templates and one-off writes violate the current review workflow.
+if __name__ == "__main__":
+    raise SystemExit("Retired question writer. Use QUESTION_IMPORT_WORKFLOW.md and scripts/question_drop.py.")
+
 import os
 import sys
 import json

@@ -1,9 +1,15 @@
 # ASU Medical Portal: complete question intake and release workflow
 
-**Repository:** `/Users/omarhossa/Documents/Medcine ASU/ASU-Medical-Portal`
+Set `BATCH` to the exact approved JSON file inside its module’s `_ready` folder before running any selected import. Use an absolute path or a path relative to the repository root. Use `--only "$BATCH"` for both preview and any authorized write. Omitting `--only` selects the entire queue. Never move a draft or review record into that queue.
+
+To recheck local work, run `npm run verify:questions` from the portal root. It runs intake fixtures, checks student feedback, regenerates the bank manifest, tests the app, typechecks and builds the site. It does not import or publish.
+
+For mixed folders or downloaded ZIPs, start with [local intake](question-workflow/LOCAL_INTAKE.md). Choose **Question Intake → Modules → year → semester → module → 00 Drop Here**. Use the top-level **Drop Here** for unfiled downloads. Open the resulting job’s **START HERE.html**. Resume from its manifest and review queue before converting to website JSON.
+
+**Repository:** Use the authorized ASU-Medical-Portal checkout. Confirm its path and revision before writing.
 **Production:** https://asu.codes
 **GitHub:** https://github.com/ohossa/ASU-Medicine
-**Workflow updated:** 13 October 2026
+**Workflow updated:** 27 December 2026
 
 This is the operating procedure for taking user-designated PDFs or question files through extraction, source reconciliation, medical review, organization, website integration, testing, and an authorized production release. It records the safeguards learned from the GIT, iNerd, Year 1, and History Taking imports. Inspect the current implementation before each job: the paths and behavior below describe the repository at the recorded date, not a promise that future code is unchanged.
 
@@ -278,7 +284,7 @@ Do not silently delete the archival record. Give each excluded occurrence an exp
 
 ### Short useful explanations
 
-Aim for one or two concise sentences, usually about 15–50 words. This is guidance, not a rigid word quota.
+For every new parent and child, give the student one or two plain sentences explaining the decisive feature, mechanism or exception. Include a contrast only when it helps. Keep original wording, answer keys, citations, textbook and faculty names, page references and confidence notes in the private ledger. Omit headings, Markdown wrappers, answer echoes, generic filler and redundant key concepts. Hold the item if the evidence cannot support a reason.
 
 Good explanations explain **why** the answer is correct: a mechanism, anatomical relation, histological feature, biochemical pathway, or decisive distinction. They should not simply repeat the correct option or say “review the lecture.” For negative/EXCEPT questions, explain why the selected statement is the exception. For essays, use short model answers with required points instead of a long generic paragraph.
 
@@ -387,9 +393,9 @@ The flat intake batch schema is different from this complete canonical bank. Ins
 
 These require inspection and regression tests during a future import, not blind trust:
 
-- The bulk importer can clamp out-of-range answers and default a missing answer to index `0`. Reject such inputs **before** conversion and assert the converted key matches the accepted review key.
-- Converter explanations may fall back to “Review the related lecture material for the rationale.” Reject that fallback for a medically verified release.
-- Parent fillblank conversion can drop `acceptedAnswers`. Compare before/after and use an explicitly reviewed adapter or repair if needed.
+- Both revised import paths reject absent, out-of-range or conflicting MCQ keys. Convert actual printed labels to accepted zero-based positions before import. Verify answer text after conversion.
+- Both importers block missing explanations, obvious answer echoes, recognized source attributions and filler. Review meaning and brevity separately.
+- Verify parent and child fillblank `acceptedAnswers`. Compare before/after and use an explicitly reviewed adapter or repair if needed.
 - Case child conversion recognizes only some types and can default others to MCQ. Validate each child after conversion.
 - The current runtime case-child transformation may omit `blanks` and `acceptedAnswers`, although schema definitions allow them. A schema pass does not establish playable case blanks. Fix and test the authorized support or hold those items.
 - Current blank grading uses ordered per-slot accepted values. It does not automatically enforce an unordered distinct pool. A six-slot rubric must not accept `DNA | DNA | NAD+ | NAD+ | cAMP | cAMP` when three distinct pairs are required. Alias duplicates need concept-level handling too.
@@ -415,7 +421,7 @@ Canonical changes must be reviewable before publication.
 Current commands, run from the repository root:
 
 ```bash
-npx tsx data-format-v2/scripts/import-ready.ts --dry-run --strict
+npx tsx data-format-v2/scripts/import-ready.ts --only "$BATCH" --dry-run --strict
 npx tsx data-format-v2/scripts/validate-banks.ts src/imports/year-1/semester-1/IBM-1.json
 npm run typecheck
 npm test
@@ -426,10 +432,10 @@ The `IBM-1` path is an example for the next designated intake; do not run a muta
 
 ### What these commands do not guarantee
 
-- Bulk `import-ready` scans all queued `_ready` batches, not just the module you have in mind. Isolate or explicitly inspect the queue first.
+- Without `--only`, bulk `import-ready` scans all queued `_ready` batches, not just the module you have in mind. Isolate or explicitly inspect the queue first.
 - `--dry-run` currently avoids canonical writes, backups, archival moves, and report writes. Capture the console output or create your own staged audit report; do not promise a report file it did not create.
-- `--strict` is not medical validation. It can permit `needsReview` and does not make the whole multi-batch run transactional. Earlier batches may be changed before a later batch fails.
-- Direct `import-batch.ts INPUT TARGET` writes its target. Use a staged target and a backup; inspect its current arguments before use.
+- The local bulk importer preflights the selected queue and rejects unresolved items even without `--strict`. A rejected batch blocks all bank writes. Filesystem errors during writes can still cause partial changes. Check reports and backups. Medical review remains separate.
+- Use `import-batch.ts --dry-run INPUT TARGET` before any write. Direct `import-batch.ts INPUT TARGET` writes its target after validation. Use a staged target and a backup; inspect its current arguments before use.
 - Automatic topic/content routing is a suggestion. It does not replace approved subject/chapter assignments.
 - Structural validators cannot detect every multi-answer ambiguity, wrong source citation, or empty-but-nonzero rubric.
 
@@ -523,10 +529,10 @@ Run **every applicable category** before declaring any bank intake, repair batch
 - [ ] `case` sub-questions validate per child (`mcq`, `essay`, `fillblank`) with unique globally-scoped `subQuestion.id`s.
 
 #### Category F — Medical Accuracy & Explanation Pedigree
-- [ ] Every released new parent & child has a medically verified mechanism-based explanation (~15–60 words or structured rubric) explaining **why** the answer is right and **why** major distractors are wrong.
+- [ ] Every released new parent and child has a concise, reviewed reason. Include a distractor only if a specific distinction is useful.
 - [ ] Zero generic placeholder explanations (`Review the related lecture material`, `This question evaluates essential clinical competencies...` without specific mechanism).
 - [ ] For `NOT` / `EXCEPT` stems, explanation explicitly confirms why the keyed answer is the exception while distractors fit the rule.
-- [ ] No textbook-footer mismatches (e.g., citing a Pathology lecture inside an Anatomy lumbosacral trunk question, or a kidney corpuscle answer on a blood-testis barrier essay).
+- [ ] No citation footers, textbook names or model-generated verification claims appear in student feedback. Link evidence to the reviewed version in the private decision record.
 - [ ] Biochemistry & Pharmacology precision check: enzyme/cofactor identity, rate-limiting step, direction of shift, toxicity/antidote, drug class, and receptor selectivity verified against curriculum/reference.
 
 #### Category G — Taxonomy, Routing, Deduplication & Owner-Overlay Conservation

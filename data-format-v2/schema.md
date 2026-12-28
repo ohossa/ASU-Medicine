@@ -50,12 +50,15 @@ Each file contains one complete module question bank across all supported questi
 | `iconName` | `string` | Yes | Lucide icon component name used by the UI. |
 | `lectures` | `string` | Yes | Human-readable lecture labels. |
 | `lectureCount` | `number` | Yes | Non-negative integer count. |
-| `lectureNames` | `string[]` | Yes | List of official lecture names in syllabus/textbook order. Used for smart auto-routing. |
+| `lectureNames` | `string[]` | Yes | Ordered lecture or study topic labels. Use the syllabus order when documented. |
+| `lectureNumbers` | `number[]` | No | For legacy topic groups only. One distinct nonnegative source number per label. Without it, numbers run from 1 through `lectureCount`. |
 | `questions` | `Question[]` | Yes | Questions for this subject. Use `[]` when none exist yet. |
 
 ### Smart Routing with `lectureNames`
 
-The `lectureNames` array serves as the module's official syllabus index. When importing questions, the system automatically checks if the incoming question's `topic` (or `subject` or `chapterTitle`) matches any of the entries in `lectureNames` (performing case-insensitive exact and substring matches, guarded against generic subject titles). If a match is found, the question is routed directly to that chapter and subject, and its `lecture` number is automatically set to the 1-based index of the matching lecture in `lectureNames`. If no match is found, the system falls back to content-based routing.
+For legacy groups with `lectureNumbers`, pair each label with the number at the same position. Never renumber questions to fit array positions. These labels describe existing study groups and do not certify an official lecture title. MCNS-2 uses chapter, subject and question content, including histology essay group 0. P3-2 uses its chapter titles and original chapter numbers. R-3 practicals 2 and 3 retain their original topics and identify their separate MCQ sets. Use a reviewed source number or an exact topic label for these groups. The importer skips fuzzy and stem-based matching for them.
+
+For conventional subjects, `lectureNames` is the ordered syllabus index. When importing questions, the system automatically checks if the incoming question's `topic` (or `subject` or `chapterTitle`) matches any of the entries in `lectureNames` (performing case-insensitive exact and substring matches, guarded against generic subject titles). If a match is found, the question is routed directly to that chapter and subject, and its `lecture` number is automatically set to the 1-based index of the matching lecture in `lectureNames`. If no match is found, the system falls back to content-based routing.
 
 > [!NOTE]
 > **Explicit Subject Constraint**: Both smart routing and content-based routing respect the incoming question's explicit `subject` field, if specified. If a subject is provided (e.g., "Anatomy"), the routing logic will only match against `lectureNames` under subjects matching that specific subject ID, preventing cross-subject misrouting (such as routing an anatomy question to a physiology lecture of the same name).
@@ -104,9 +107,9 @@ All top-level question objects include these fields:
 | `type` | `mcq | truefalse | matching | essay | case | fillblank` | Yes | Exactly one of the six canonical values. |
 | `lecture` | `number` | Yes | Integer lecture number. |
 | `text` | `string` | Yes | The question prompt. |
-| `explanation` | `string` | Yes | Always present. Use a concise rationale when no extended explanation exists. |
+| `explanation` | `string` | Yes | Required. Give the decisive reason in plain language. Keep sources and review records separate. |
 | `keyConcept` | `string` | Optional | High-yield learning point. |
-| `repetitionCount` | `number` | Optional | Auto-managed by the importer. Tracks how many times a question has been seen across batches. When a duplicate is detected during import, the existing question's `repetitionCount` is incremented automatically. Do not set manually. |
+| `repetitionCount` | `number` | Optional | The importer increments this only for a duplicate of a question newly added in the same batch. Previously stored questions stay unchanged to protect owner edits bound to their exact content. Record every source occurrence separately. Omit this field from incoming files. |
 
 ## MCQ question
 
@@ -150,7 +153,7 @@ Case sub-question types can be `mcq`, `essay`, or `fillblank`. Each sub-question
 | `modelAnswer` | `string` | Required for `essay` | Essay answer. |
 | `blanks` | `string[]` | Required for `fillblank` | Correct answers in order. |
 | `acceptedAnswers` | `string[][]` | Optional | For `fillblank` sub-questions: each inner array holds accepted alternatives for the corresponding blank. |
-| `explanation` | `string` | Yes | Always present. |
+| `explanation` | `string` | Yes | Required. Apply the same student explanation rule as the parent. |
 | `keyConcept` | `string` | Optional | High-yield learning point. |
 
 ## Fillblank question

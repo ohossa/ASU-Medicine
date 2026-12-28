@@ -94,7 +94,8 @@ import LoadingScreen from './components/LoadingScreen';
 import { QuizSkeleton } from './components/skeletons/QuizSkeleton';
 import { LearningHubSkeleton } from './components/skeletons/LearningHubSkeleton';
 import { AdminAnalyticsSkeleton } from './components/skeletons/AdminAnalyticsSkeleton';
-import { useQuizSession, clearLocalDrafts } from './hooks/useQuizSession';
+import { useQuizSession } from './hooks/useQuizSession';
+import { isAnswered } from './hooks/useQuizEngine';
 import type { QuizSessionSave } from './hooks/useQuizSession';
 import QuizResumeCard from './components/QuizResumeCard';
 import { useCloudSync } from './hooks/useCloudSync';
@@ -595,7 +596,8 @@ function MainApp() {
   // Quiz states
   const [selectedChapter, setSelectedChapter] = useState<ChapterData | null>(null);
   const [quizPayload, setQuizPayload] = useState<QuizPayload | null>(null);
-  const [resumePayload, setResumePayload] = useState<QuizSessionSave | null>(null);
+  const [resumePrompt, setResumePrompt] = useState<{ saved: QuizSessionSave; questions: Question[] } | null>(null);
+  const resumePayload = resumePrompt?.saved;
   const [resultPayload, setResultPayload] = useState<ResultPayload | null>(null);
 
   const transformedChapter = useMemo(() => {
@@ -796,7 +798,7 @@ function MainApp() {
     }
     const saved = findTopicPracticeSession(subject,questions,key=>loadQuizSession(transformedChapter!.id,key));
     if (saved && !saved.finished && (saved.questionIds ? sessionMatchesQuestions(questions, saved) : selectedModule?.code !== 'MGL-3')) {
-      setResumePayload(saved);
+      setResumePrompt({ saved, questions: saved.questionIds ? restoreQuestionOrder(questions, saved.questionIds)! : questions });
       return;
     }
     transitionTo(() => {
@@ -812,7 +814,7 @@ function MainApp() {
     }
     const saved = loadQuizSession(transformedChapter!.id, 'all');
     if (saved && !saved.finished && (saved.questionIds ? sessionMatchesQuestions(questions, saved) : selectedModule?.code !== 'MGL-3')) {
-      setResumePayload(saved);
+      setResumePrompt({ saved, questions: saved.questionIds ? restoreQuestionOrder(questions, saved.questionIds)! : questions });
       return;
     }
     transitionTo(() => {
@@ -940,7 +942,6 @@ function MainApp() {
     });
 
     clearQuizSession(quizPayload!.chapter.id, quizPayload!.subject?.sessionKey ?? quizPayload!.subject?.name ?? 'all');
-    clearLocalDrafts(quizPayload!.chapter.id, quizPayload!.subject?.sessionKey ?? quizPayload!.subject?.name ?? 'all');
 
     transitionTo(() => {
       setResultPayload({
@@ -1037,7 +1038,6 @@ function MainApp() {
     const subject = missedPracticeSubject(resultPayload.subject, questions, resultPayload.chapter.accentColor);
     if(questions.some(q=>q.practiceTopic))subject.sessionKey=selectedPractice(resultPayload.chapter,practiceTopics(resultPayload.chapter,selectedModule?.code),new Set(questions.map(q=>String(q.id)))).subject.sessionKey;
     clearQuizSession(resultPayload.chapter.id, subject.sessionKey??subject.name);
-    clearLocalDrafts(resultPayload.chapter.id, subject.sessionKey??subject.name);
     transitionTo(() => {
       setIsFromHistory(false);
       setQuizPayload({chapter: resultPayload.chapter, subject, questions, savedSession: undefined});
@@ -1051,7 +1051,6 @@ function MainApp() {
     const current=publishedPractice(quizPayload.questions);if(!current.length){window.alert('These questions are no longer published. Your historical score is preserved.');return;}
     transitionTo(() => {
       clearQuizSession(quizPayload.chapter.id, quizPayload.subject?.sessionKey ?? quizPayload.subject?.name ?? 'all');
-      clearLocalDrafts(quizPayload.chapter.id, quizPayload.subject?.sessionKey ?? quizPayload.subject?.name ?? 'all');
       const custom=current.some(q=>q.practiceTopic)?selectedPractice(quizPayload.chapter,practiceTopics(quizPayload.chapter,selectedModule?.code),new Set(current.map(q=>String(q.id)))):null;
       setQuizPayload({ ...quizPayload, subject:custom?.subject??quizPayload.subject, savedSession: undefined, questions: prepareQuestions(custom?.questions??current) });
       setScreen('quiz');
@@ -1431,28 +1430,22 @@ function MainApp() {
           <Route path="*" element={<Suspense fallback={<LoadingScreen compact label="Locating page…" />}><NotFoundPage /></Suspense>} />
         </Routes></RouteDataGate>
 
-        {resumePayload && (
+        {resumePrompt && resumePayload && (
           <QuizResumeCard
             open={!!resumePayload}
             current={resumePayload.current}
-            total={(() => {
-              if(resumePayload.questionIds)return resumePayload.questionIds.length;
-              const sub = transformedChapter?.subjects.find(s => s.name === resumePayload?.subjectName);
-              if (sub) return sub.questions.length;
-              return transformedChapter?.subjects.flatMap(s => s.questions).length ?? 0;
-            })()}
+            total={resumePrompt.questions.length}
             elapsedSeconds={resumePayload.elapsedSeconds}
-            answeredCount={Object.values(resumePayload.answers).filter(a => a !== undefined && a !== null).length}
+            answeredCount={resumePrompt.questions.filter((question, index) => isAnswered(question, resumePayload.answers[index])).length}
             onResume={() => {
               if (!resumePayload || !transformedChapter) return;
               const custom = (transformedChapter.id === 0
                 ? resumeMultiChapterPractice(activeChapters, resumePayload, selectedModule?.code, language)
                 : resumeCustomPractice(transformedChapter, resumePayload, selectedModule?.code)) ?? resumeMultiChapterPractice(activeChapters, resumePayload, selectedModule?.code, language);
               const subject = custom?.subject??transformedChapter.subjects.find(s => s.name === resumePayload.subjectName) ?? null;
-              const questions = custom?.questions??(subject ? subject.questions : transformedChapter.subjects.flatMap(s => s.questions));
               transitionTo(() => {
-                setQuizPayload({ chapter: transformedChapter, subject, questions: resumePayload.questionIds ? restoreQuestionOrder(questions, resumePayload.questionIds)! : questions, savedSession: resumePayload });
-                setResumePayload(null);
+                setQuizPayload({ chapter: transformedChapter, subject, questions: resumePrompt.questions, savedSession: resumePayload });
+                setResumePrompt(null);
                 setScreen('quiz');
               });
             }}
@@ -1464,13 +1457,13 @@ function MainApp() {
                 : resumeCustomPractice(transformedChapter, resumePayload, selectedModule?.code)) ?? resumeMultiChapterPractice(activeChapters, resumePayload, selectedModule?.code, language);
               const subject = custom?.subject??transformedChapter.subjects.find(s => s.name === resumePayload.subjectName) ?? null;
               const questions = custom?.questions??(subject ? subject.questions : transformedChapter.subjects.flatMap(s => s.questions));
-              setResumePayload(null);
+              setResumePrompt(null);
               transitionTo(() => {
                 setQuizPayload({ chapter: transformedChapter, subject, questions: prepareQuestions(questions) });
                 setScreen('quiz');
               });
             }}
-            onCancel={() => setResumePayload(null)}
+            onCancel={() => setResumePrompt(null)}
           />
         )}
 

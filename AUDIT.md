@@ -1,5 +1,7 @@
 # ASU Medical Portal — Code Audit Report
 
+> Historical June 2026 snapshot. Start with [PROJECT.md](PROJECT.md) for current tasks and checks. Verify every finding again before acting.
+
 > Generated during ferment: Medical Portal Code Audit (019ec3dd-07ab-7378-a1bc-6ab62e5ce4f3)
 > Audit date: 2026-06-14
 

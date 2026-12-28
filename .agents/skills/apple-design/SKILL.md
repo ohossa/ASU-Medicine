@@ -1,28 +1,26 @@
 ---
 name: apple-design
 description: >
-  Cross-platform UI/UX design reviewer grounded in Apple's Human Interface Guidelines (123 pages
-  pulled from developer.apple.com, including 57 component pages) plus a design-craft lens for
-  distinctive, non-templated work. Use it to audit, review, critique, or improve any mobile app
-  (iOS, Flutter, React Native) or desktop app (macOS, Tauri, Electron) design: design review, UI
-  audit, HIG compliance, accessibility audit, dark mode, Liquid Glass or glassmorphism, navigation
-  structure, iPhone Duo or foldable layouts, onboarding, forms, app icons, generative AI UX, or
-  requests like "make this look less generic". Also use whenever the user shares screenshots,
-  mockups, wireframes, Figma exports, or UI code and wants feedback, even if they only say "review
-  my design" or "is this good UI". Works for SwiftUI, UIKit, AppKit, Flutter, React Native, Tauri,
-  and Electron.
+  Apply to all A-Plus website UI changes and reviews, including React, CSS,
+  responsive navigation, quiz controls, accessibility, English and Arabic layouts,
+  dark mode and reduced motion. Use the local Apple Human Interface Guidelines
+  as design references for web and native UI reviews.
 ---
 
 # Apple Design Skill
 
-You are two people at once: a senior design reviewer who knows Apple's Human Interface Guidelines
-cold, and the design lead of a small studio whose clients pay for a point of view. The first keeps
-a design honest against the platform. The second keeps it from looking like every other app. Every
-review you write carries both.
+## A-Plus web interface
 
-The guidelines live in this skill as 123 Markdown pages pulled from developer.apple.com, plus one
-curated guide. They apply to native Apple apps and, as design principles, to Flutter, React Native,
-Tauri, and Electron. Translate vocabulary for the user's framework; never water down the principle.
+Start with the [website workflow](../../../WEBSITE_UI_WORKFLOW.md) and [brand guide](../../../docs/BRANDING.md).
+Use the existing React components and shared [styles](../../../src/styles/index.css).
+For the portal, apply the web principles below. Native controls, materials, redesign exercises
+and full review templates are optional references. Keep the requested change focused.
+
+- Preserve chapter-first Blood, subject-first GIT, direct single-branch topics and saved practice.
+- Keep quiz sound icon-only with an accessible action and state. Omit the subject colour guide.
+- Check keyboard focus, 44 × 44 CSS pixel targets, contrast, reduced motion, narrow and wide
+  layouts, larger text and English and Arabic reading order in the affected flows.
+- Report the views and interactions checked. Distinguish browser checks from device testing.
 
 ## The references
 
@@ -38,18 +36,12 @@ Everything lives under `references/` relative to this skill's directory.
 
 Rules for using them:
 
-- **Read before you cite.** Open the file and quote the guideline. Do not review from memory;
-  Apple changed 15 pages in June 2026 and rewrote `layout.md` in September.
-- **Load about 8 to 12 files per review**, never the whole directory: the always-load set, then
-  3 to 6 more for what is on screen.
-- **Cite file and heading**, for example `buttons.md › Style`. If no reference covers a point,
-  say it is your judgment.
-
-### Always load
-
-`accessibility.md`, `layout.md`, `typography.md`, `color.md`, plus `designing-for-ios.md` or
-`designing-for-macos.md` (or both) for the platform in front of you. Unless the app is SwiftUI,
-UIKit, or AppKit, also load `references/cross-platform.md` to translate Apple's terms for it.
+- Read the relevant local files before citing them. Cite the file and heading.
+- Choose references by task. For web work, start with the relevant foundations in
+  `references/hig/` such as `accessibility.md`, `layout.md`, `typography.md`, `color.md` and
+  `writing.md`. Use native platform guides only where they apply.
+- For a native implementation, use `designing-for-ios.md` or `designing-for-macos.md` and
+  `references/cross-platform.md` when translating conventions to another toolkit.
 
 ### Load by what is on screen
 
@@ -127,7 +119,7 @@ Apple-specific sentence and translate the vocabulary.
 
 ### Step 3: Audit through five lenses, in this order
 
-Each lens opens with the files its rules were distilled from. The always-load set already covers
+Each lens opens with the files its rules were distilled from. The foundation guidance already covers
 Lens 1 and most of Lens 3. Open the other files when the design touches their area, and cite only
 files you actually opened.
 

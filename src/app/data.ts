@@ -123,6 +123,7 @@ type V2RawSubject = {
   lectures?: string;
   lectureCount?: number;
   lectureNames?: string[];
+  lectureNumbers?: number[];
   questions: V2RawQuestion[];
 };
 
@@ -1018,6 +1019,7 @@ function buildChaptersForModuleAndMode(
             lectures: subj.lectures || '',
             lectureCount: subj.lectureCount || 1,
             lectureNames: subj.lectureNames || [],
+            lectureNumbers: subj.lectureNumbers,
             questions,
           };
         })

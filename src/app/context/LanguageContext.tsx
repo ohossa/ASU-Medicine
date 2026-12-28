@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { triggerCloudSync } from '../hooks/useCloudSync';
+import { triggerCloudSync } from '../services/cloudSyncTrigger';
 
 // Re-export for consumers that import from this file
 export { LanguageContext } from './LanguageContextValue';
@@ -310,21 +310,22 @@ const translations: Record<Language, Record<string, string>> = {
   },
 };
 
+function readLanguage(): Language {
+  try {
+    return localStorage.getItem('language') === 'ar' ? 'ar' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>(() => {
-    try {
-      const pref = localStorage.getItem('language');
-      return pref === 'ar' ? 'ar' : 'en';
-    } catch {
-      return 'en';
-    }
-  });
+  const [language, setLanguage] = useState<Language>(readLanguage);
 
   useEffect(() => {
-    const prev = localStorage.getItem('language');
     document.documentElement.dir = 'ltr';
     document.documentElement.lang = language;
     try {
+      const prev = localStorage.getItem('language');
       localStorage.setItem('language', language);
       if (prev !== language) {
         triggerCloudSync();
@@ -335,9 +336,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [language]);
 
   useEffect(() => {
-    const handleStorageChange = () => {
-      const pref = localStorage.getItem('language');
-      setLanguage(pref === 'ar' ? 'ar' : 'en');
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key === 'language' || event.key == null) {
+        setLanguage(readLanguage());
+      }
     };
     window.addEventListener('storage', handleStorageChange);
     return () => window.removeEventListener('storage', handleStorageChange);

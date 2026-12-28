@@ -4,6 +4,10 @@ Applies Batch C2 repairs (all 85 questions) to src/imports/year-3/semester-1/MUG
 Merges PART1_REPAIRS and PART2_REPAIRS.
 """
 
+# Historical replay only. Its templates and one-off writes violate the current review workflow.
+if __name__ == "__main__":
+    raise SystemExit("Retired question writer. Use QUESTION_IMPORT_WORKFLOW.md and scripts/question_drop.py.")
+
 import json
 from scripts.batch_c2_data_part1 import PART1_REPAIRS
 from scripts.batch_c2_data_part2 import PART2_REPAIRS

@@ -1,3 +1,4 @@
+import { hasLecture } from '../shared/lecture';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { validateModuleFile } from '../data-format-v2/scripts/validate-banks';
@@ -40,13 +41,13 @@ export function auditBankDeep(file: string, bank: any): DeepAuditFinding[] {
         const expl = String(q?.explanation ?? '').trim();
         const opts: string[] = Array.isArray(q?.options) ? q.options.map(String) : [];
 
-        if (!isPastExam && lectureCount > 0 && (typeof q?.lecture !== 'number' || q.lecture < 1 || q.lecture > lectureCount)) {
+        if (!isPastExam && lectureCount > 0 && !hasLecture(subj, q?.lecture)) {
           findings.push({
             file,
             questionId: qid,
             severity: 'warning',
             code: 'LECTURE_OUT_OF_RANGE',
-            message: `lecture=${q?.lecture} outside 1..${lectureCount} for "${subj?.name}".`,
+            message: `lecture=${q?.lecture} outside the declared lecture numbers for "${subj?.name}".`,
           });
         }
 

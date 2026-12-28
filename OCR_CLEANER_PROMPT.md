@@ -1,5 +1,7 @@
 # ASU PDF/OCR Medical Text Cleaner — Faithful Extraction Stage
 
+Preserve printed explanations and references in the source transcript. Apply the student explanation rules in CONVERSION_PROMPTS_MASTER.md during reviewed conversion only. For mixed downloads, start with the local intake packet and check every original.
+
 Updated 12 September 2026 for Portable Master v3. This helper can be used for faithful extraction on its own; the main prompt embeds these essential rules and the complete later QC/organization/import workflow. Extract question files first, even if no teaching book or website repository is available. Preserve original headings; final book chapters and website destinations stay pending until their sources arrive. Do not require the book before page reading. The older cleaner is retained only as a backup.
 
 ## Mission and source scope
